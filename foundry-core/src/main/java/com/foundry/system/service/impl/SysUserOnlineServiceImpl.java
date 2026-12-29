@@ -5,7 +5,7 @@ import java.util.Date;
 import java.util.Deque;
 import java.util.List;
 import org.apache.shiro.cache.Cache;
-import org.apache.shiro.cache.ehcache.EhCacheManager;
+import org.apache.shiro.cache.CacheManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.foundry.common.constant.ShiroConstants;
@@ -27,7 +27,7 @@ public class SysUserOnlineServiceImpl implements ISysUserOnlineService
     private SysUserOnlineMapper userOnlineDao;
 
     @Autowired
-    private EhCacheManager ehCacheManager;
+    private CacheManager ehCacheManager;
 
     /**
      * 通过会话序号查询信息

@@ -6,7 +6,7 @@ import java.io.InputStream;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.apache.commons.io.IOUtils;
-import org.apache.shiro.cache.ehcache.EhCacheManager;
+import com.foundry.framework.cache.EhcacheCacheManager;
 import org.apache.shiro.config.ConfigurationException;
 import org.apache.shiro.lang.codec.Base64;
 import org.apache.shiro.lang.io.ResourceUtils;
@@ -164,20 +164,14 @@ public class ShiroConfig
      * 缓存管理器 使用Ehcache实现
      */
     @Bean
-    public EhCacheManager getEhCacheManager()
+    public EhcacheCacheManager getEhCacheManager()
     {
         net.sf.ehcache.CacheManager cacheManager = net.sf.ehcache.CacheManager.getCacheManager("foundry");
-        EhCacheManager em = new EhCacheManager();
         if (StringUtils.isNull(cacheManager))
         {
-            em.setCacheManager(new net.sf.ehcache.CacheManager(getCacheManagerConfigFileInputStream()));
-            return em;
+            cacheManager = new net.sf.ehcache.CacheManager(getCacheManagerConfigFileInputStream());
         }
-        else
-        {
-            em.setCacheManager(cacheManager);
-            return em;
-        }
+        return new EhcacheCacheManager(cacheManager);
     }
 
     /**
@@ -209,7 +203,7 @@ public class ShiroConfig
      * 自定义Realm
      */
     @Bean
-    public UserRealm userRealm(EhCacheManager cacheManager)
+    public UserRealm userRealm(org.apache.shiro.cache.CacheManager cacheManager)
     {
         UserRealm userRealm = new UserRealm();
         userRealm.setAuthorizationCacheName(Constants.SYS_AUTH_CACHE);

@@ -12,11 +12,11 @@ Foundry 是一套面向二次开发的**管理后台脚手架**，基于 Spring 
 | 层次 | 技术 |
 |------|------|
 | 核心框架 | Spring Boot 4.2.1 / Spring Framework 7 / Tomcat 11（Java 21，虚拟线程） |
-| 安全框架 | Apache Shiro 2.2.1（Session + RememberMe + 验证码 + 踢出/在线会话控制） |
+| 安全框架 | Apache Shiro 3.0.2（原生 Jakarta EE / Spring Boot 4 支持，Session + RememberMe + 验证码 + 踢出/在线会话控制） |
 | 模板引擎 | Thymeleaf（含 Shiro 方言） |
 | 持久层 | MyBatis 4.1.0 + PageHelper + Druid 连接池 |
 | 数据库 | MySQL 8.0+ |
-| 缓存 | EhCache（Shiro 权限/会话）；Redis Starter 已内置，供业务扩展 |
+| 缓存 | Ehcache（Shiro 权限/会话，经 EhcacheCacheManager 桥接 Shiro 3 CacheManager 接口）；Redis Starter 已内置，供业务扩展 |
 | 对象映射 | Lombok |
 
 ## 模块结构

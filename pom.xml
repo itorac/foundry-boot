@@ -17,7 +17,8 @@
         <java.version>21</java.version>
         <maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
         <spring-boot.version>4.2.1</spring-boot.version>
-        <shiro.version>2.2.1</shiro.version>
+        <shiro.version>3.0.2</shiro.version>
+        <ehcache.version>2.6.11</ehcache.version>
         <mybatis-spring-boot.version>4.1.0</mybatis-spring-boot.version>
         <thymeleaf.extras.shiro.version>2.1.0</thymeleaf.extras.shiro.version>
         <druid.version>1.2.28</druid.version>
@@ -58,18 +59,16 @@
                 <version>${kaptcha.version}</version>
             </dependency>
 
-            <!-- Shiro核心框架 -->
+            <!-- Shiro核心框架（3.x 原生 Jakarta EE，无需 classifier） -->
             <dependency>
                 <groupId>org.apache.shiro</groupId>
                 <artifactId>shiro-core</artifactId>
-                <classifier>jakarta</classifier>
                 <version>${shiro.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>org.apache.shiro</groupId>
                 <artifactId>shiro-web</artifactId>
-                <classifier>jakarta</classifier>
                 <version>${shiro.version}</version>
             </dependency>
 
@@ -77,22 +76,14 @@
             <dependency>
                 <groupId>org.apache.shiro</groupId>
                 <artifactId>shiro-spring</artifactId>
-                <classifier>jakarta</classifier>
                 <version>${shiro.version}</version>
-                <!-- 排除仍使用了javax.servlet的依赖 -->
-                <exclusions>
-                    <exclusion>
-                        <groupId>org.apache.shiro</groupId>
-                        <artifactId>shiro-web</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
 
-            <!-- Shiro使用EhCache缓存框架 -->
+            <!-- 本地内存缓存引擎（Shiro 3 官方转向 JCache 移除 shiro-ehcache 模块，通过轻量适配桥接保留原 TTL 配置） -->
             <dependency>
-                <groupId>org.apache.shiro</groupId>
-                <artifactId>shiro-ehcache</artifactId>
-                <version>${shiro.version}</version>
+                <groupId>net.sf.ehcache</groupId>
+                <artifactId>ehcache-core</artifactId>
+                <version>${ehcache.version}</version>
             </dependency>
 
             <!-- thymeleaf模板引擎和shiro框架的整合 -->

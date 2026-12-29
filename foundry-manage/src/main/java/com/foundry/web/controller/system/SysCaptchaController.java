@@ -55,6 +55,10 @@ public class SysCaptchaController extends BaseController
             response.setContentType("image/jpeg");
 
             String type = request.getParameter("type");
+            if (type == null || type.isBlank())
+            {
+                type = "math";
+            }
             String capStr = null;
             String code = null;
             BufferedImage bi = null;

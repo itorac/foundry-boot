@@ -47,7 +47,7 @@ public class GlobalExceptionHandler
         log.warn("请求地址'{}',权限校验失败'{}'", requestURI, e.getMessage());
         if (ServletUtils.isAjaxRequest(request))
         {
-            return AjaxResult.error(PermissionUtils.getMsg(e.getMessage()));
+            return AjaxResult.error(HttpStatus.FORBIDDEN.value(), PermissionUtils.getMsg(e.getMessage()));
         }
         else
         {

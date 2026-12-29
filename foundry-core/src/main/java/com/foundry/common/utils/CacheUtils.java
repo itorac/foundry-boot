@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.Set;
 import org.apache.shiro.cache.Cache;
 import org.apache.shiro.cache.CacheManager;
-import org.apache.shiro.cache.ehcache.EhCacheManager;
+import com.foundry.framework.cache.EhcacheCacheManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -19,11 +19,13 @@ import org.springframework.stereotype.Component;
 public class CacheUtils
 {
     private static CacheManager cacheManager;
+    private static EhcacheCacheManager ehcacheCacheManager;
 
     @Autowired
-    public CacheUtils(EhCacheManager ehCacheManager)
+    public CacheUtils(EhcacheCacheManager ehCacheManager)
     {
         CacheUtils.cacheManager = ehCacheManager;
+        CacheUtils.ehcacheCacheManager = ehCacheManager;
     }
 
 
@@ -199,6 +201,6 @@ public class CacheUtils
      */
     public static String[] getCacheNames()
     {
-        return ((EhCacheManager) cacheManager).getCacheManager().getCacheNames();
+        return ehcacheCacheManager.getNativeCacheManager().getCacheNames();
     }
 }

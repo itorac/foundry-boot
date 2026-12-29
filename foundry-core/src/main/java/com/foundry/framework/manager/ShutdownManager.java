@@ -3,7 +3,7 @@ package com.foundry.framework.manager;
 import lombok.extern.slf4j.Slf4j;
 import com.foundry.framework.shiro.web.session.SpringSessionValidationScheduler;
 import net.sf.ehcache.CacheManager;
-import org.apache.shiro.cache.ehcache.EhCacheManager;
+import com.foundry.framework.cache.EhcacheCacheManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import jakarta.annotation.PreDestroy;
@@ -22,7 +22,7 @@ public class ShutdownManager
     private SpringSessionValidationScheduler springSessionValidationScheduler;
 
     @Autowired(required = false)
-    private EhCacheManager ehCacheManager;
+    private EhcacheCacheManager ehCacheManager;
 
     @PreDestroy
     public void destroy()
@@ -74,7 +74,7 @@ public class ShutdownManager
             log.info("====关闭缓存====");
             if (ehCacheManager != null)
             {
-                CacheManager cacheManager = ehCacheManager.getCacheManager();
+                CacheManager cacheManager = ehCacheManager.getNativeCacheManager();
                 cacheManager.shutdown();
             }
         }
