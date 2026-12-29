@@ -1,9 +1,9 @@
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">Foundry v1.0.0</h1>
-<h4 align="center">基于 Spring Boot 的多语言企业级管理后台脚手架</h4>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">铸基 Foundry Boot v1.0.0</h1>
+<h4 align="center">基于 Spring Boot 与 Apache Shiro 的多语言企业级管理后台脚手架</h4>
 
 ## 系统简介
 
-Foundry 是一套面向二次开发的**管理后台脚手架**，基于 Spring Boot 4.2.1 构建，内置用户、角色、部门、菜单、字典、参数、通知公告、登录与操作日志、在线会话与系统监控等基础能力，提供细粒度权限控制、数据范围隔离与完整的多语言支持。
+铸基（Foundry Boot）是一套面向二次开发的**管理后台脚手架**，基于 Spring Boot 4.2.1 构建，内置用户、角色、部门、菜单、字典、参数、通知公告、登录与操作日志、在线会话与系统监控等基础能力，提供细粒度权限控制、数据范围隔离与完整的多语言支持。
 
 仓库仅包含后台管理端，业务模块可按脚手架约定直接扩展。
 
