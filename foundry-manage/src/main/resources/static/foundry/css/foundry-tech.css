@@ -1866,3 +1866,86 @@ body > .form-horizontal {
         gap: 8px;
     }
 }
+
+/* ========== 15. 查询区与表格：间距精修（仅布局，配色不变） ========== */
+.search-collapse {
+    padding: 18px 20px 10px !important;
+}
+.search-collapse .select-list ul {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+}
+.select-list li {
+    display: inline-flex !important;
+    float: none !important;
+    align-items: center !important;
+    min-height: 36px;
+    margin: 0 18px 12px 0 !important;
+}
+.select-list li p,
+.select-list li label:not(.radio-box) {
+    float: none !important;
+    width: auto !important;
+    min-width: 68px;
+    margin: 0 10px 0 0 !important;
+    line-height: 34px !important;
+    text-align: right !important;
+    flex-shrink: 0 !important;
+}
+.select-list li input,
+.select-list li select,
+.select-list .btn-default,
+.select-list .bootstrap-select:not([class*="col-"]):not([class*="form-control"]):not(.input-group-btn) {
+    height: 34px !important;
+    line-height: 32px !important;
+    padding: 0 12px !important;
+    width: 190px !important;
+}
+.select-list .bootstrap-select > .dropdown-toggle {
+    height: 34px !important;
+    line-height: 32px !important;
+    padding: 0 12px !important;
+}
+.select-list .select-selectpicker,
+.select-list .select-time {
+    display: inline-flex !important;
+    align-items: center !important;
+}
+.select-list .select-time label {
+    float: none !important;
+    margin: 0 10px 0 0 !important;
+    line-height: 34px !important;
+}
+.select-list .select-time input {
+    width: 128px !important;
+    margin: 0 !important;
+    display: inline-block !important;
+}
+.select-list .select-time span {
+    display: inline-block !important;
+    float: none !important;
+    margin: 0 10px !important;
+    line-height: 34px !important;
+}
+.select-list li .btn {
+    height: 34px !important;
+    line-height: 32px !important;
+    padding: 0 14px !important;
+    margin: 0 8px 0 0 !important;
+}
+.select-list li .btn:last-child,
+.select-list li:last-child {
+    margin-right: 0 !important;
+}
+.bootstrap-table .table > thead > tr > th,
+.bootstrap-table .fixed-table-header .table > thead > tr > th,
+.bootstrap-table .table > tbody > tr > td {
+    padding: 12px 14px !important;
+}
+.fixed-table-toolbar {
+    padding: 10px 2px 8px !important;
+}
+.fixed-table-pagination {
+    padding: 8px 2px !important;
+}
