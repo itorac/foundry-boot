@@ -3,8 +3,7 @@ package com.foundry.framework.shiro.service;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.apache.shiro.cache.Cache;
 import org.apache.shiro.cache.CacheManager;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -27,11 +26,10 @@ import jakarta.annotation.PostConstruct;
  *
  * @author itorac
  */
+@Slf4j
 @Component
 public class SysPasswordService
 {
-    private static final Logger log = LoggerFactory.getLogger(SysPasswordService.class);
-
     private final BCryptPasswordEncoder bCryptEncoder = new BCryptPasswordEncoder();
 
     @Autowired

@@ -3,6 +3,7 @@ package com.foundry.common.utils.poi;
 import java.util.ArrayList;
 import java.util.List;
 
+import lombok.Data;
 /**
  * 多 Sheet 导出时的数据信息
  *
@@ -16,6 +17,7 @@ import java.util.List;
  * 
  * @author itorac
  */
+@Data
 public class ExcelSheet<T>
 {
     /** Sheet 名称 */
@@ -43,43 +45,5 @@ public class ExcelSheet<T>
         this.title = title != null ? title : "";
     }
 
-    public String getSheetName()
-    {
-        return sheetName;
-    }
 
-    public List<T> getList()
-    {
-        return list;
-    }
-
-    public Class<T> getClazz()
-    {
-        return clazz;
-    }
-
-    public String getTitle()
-    {
-        return title;
-    }
-
-    public void setSheetName(String sheetName)
-    {
-        this.sheetName = sheetName;
-    }
-
-    public void setList(List<T> list)
-    {
-        this.list = list;
-    }
-
-    public void setClazz(Class<T> clazz)
-    {
-        this.clazz = clazz;
-    }
-
-    public void setTitle(String title)
-    {
-        this.title = title;
-    }
 }

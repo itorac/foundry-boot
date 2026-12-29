@@ -3,11 +3,16 @@ package com.foundry.common.core.domain;
 import java.io.Serializable;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import lombok.AccessLevel;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 /**
  * Ztree树结构实体类
  * 
  * @author itorac
  */
+@Data
 public class Ztree implements Serializable
 {
     private static final long serialVersionUID = 1L;
@@ -16,6 +21,8 @@ public class Ztree implements Serializable
     private Long id;
 
     @JsonProperty("pId")
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
     private Long pId;
 
     /** 节点名称 */
@@ -33,15 +40,6 @@ public class Ztree implements Serializable
     /** 是否能勾选 */
     private boolean nocheck = false;
 
-    public Long getId()
-    {
-        return id;
-    }
-
-    public void setId(Long id)
-    {
-        this.id = id;
-    }
 
     public Long getpId()
     {
@@ -53,53 +51,5 @@ public class Ztree implements Serializable
         this.pId = pId;
     }
 
-    public String getName()
-    {
-        return name;
-    }
 
-    public void setName(String name)
-    {
-        this.name = name;
-    }
-
-    public String getTitle()
-    {
-        return title;
-    }
-
-    public void setTitle(String title)
-    {
-        this.title = title;
-    }
-
-    public boolean isChecked()
-    {
-        return checked;
-    }
-
-    public void setChecked(boolean checked)
-    {
-        this.checked = checked;
-    }
-
-    public boolean isOpen()
-    {
-        return open;
-    }
-
-    public void setOpen(boolean open)
-    {
-        this.open = open;
-    }
-
-    public boolean isNocheck()
-    {
-        return nocheck;
-    }
-
-    public void setNocheck(boolean nocheck)
-    {
-        this.nocheck = nocheck;
-    }
 }

@@ -5,11 +5,15 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import org.apache.shiro.session.mgt.SimpleSession;
 import com.foundry.common.enums.OnlineStatus;
 
+import lombok.Getter;
+import lombok.Setter;
 /**
  * 在线用户会话属性
  * 
  * @author itorac
  */
+@Getter
+@Setter
 public class OnlineSession extends SimpleSession
 {
     private static final long serialVersionUID = 1L;
@@ -41,77 +45,6 @@ public class OnlineSession extends SimpleSession
     /** 属性是否改变 优化session数据同步 */
     private transient boolean attributeChanged = false;
 
-    @Override
-    public String getHost()
-    {
-        return host;
-    }
-
-    @Override
-    public void setHost(String host)
-    {
-        this.host = host;
-    }
-
-    public String getBrowser()
-    {
-        return browser;
-    }
-
-    public void setBrowser(String browser)
-    {
-        this.browser = browser;
-    }
-
-    public String getOs()
-    {
-        return os;
-    }
-
-    public void setOs(String os)
-    {
-        this.os = os;
-    }
-
-    public Long getUserId()
-    {
-        return userId;
-    }
-
-    public void setUserId(Long userId)
-    {
-        this.userId = userId;
-    }
-
-    public String getLoginName()
-    {
-        return loginName;
-    }
-
-    public void setLoginName(String loginName)
-    {
-        this.loginName = loginName;
-    }
-
-    public String getDeptName()
-    {
-        return deptName;
-    }
-
-    public void setDeptName(String deptName)
-    {
-        this.deptName = deptName;
-    }
-
-    public OnlineStatus getStatus()
-    {
-        return status;
-    }
-
-    public void setStatus(OnlineStatus status)
-    {
-        this.status = status;
-    }
 
     public void markAttributeChanged()
     {
@@ -123,19 +56,7 @@ public class OnlineSession extends SimpleSession
         this.attributeChanged = false;
     }
 
-    public boolean isAttributeChanged()
-    {
-        return attributeChanged;
-    }
 
-	public String getAvatar() {
-		return avatar;
-	}
-
-	public void setAvatar(String avatar) {
-		this.avatar = avatar;
-	}
-	
     @Override
     public void setAttribute(Object key, Object value)
     {
