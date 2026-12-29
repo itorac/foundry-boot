@@ -111,6 +111,10 @@ spring:
 
 # Actuator 监控端点（仅暴露健康检查与基础信息，详情不对外展示）
 management:
+  health:
+    # 权限/会话使用 EhCache，单机模式不连接 Redis；关闭其健康指示器避免 health 误报 DOWN
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:
