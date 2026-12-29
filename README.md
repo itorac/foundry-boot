@@ -156,7 +156,7 @@ java -jar foundry-app/target/foundry-app.jar
 | `FOUNDRY_HSTS_ENABLED` | `false` | HTTPS 环境 HSTS 开关 |
 | `DRUID_STAT_VIEW_ENABLED` / `DRUID_ALLOW` | `true` / `127.0.0.1` | Druid 监控台开关与 IP 白名单 |
 | `DRUID_USERNAME` / `DRUID_PASSWORD` | `foundry` / 见配置 | Druid 登录凭据（生产必改） |
-| `SHIRO_CIPHER_KEY` | 空（启动随机） | RememberMe AES 密钥（prod 必须固定设置） |
+| `SHIRO_CIPHER_KEY` | 空（启动随机） | RememberMe AES 密钥（`openssl rand -base64 16` 生成；本地也建议固定，避免重启后 Cookie 解密报 `Tag mismatch`，prod 必须固定设置） |
 | `THYMELEAF_CACHE` | `true` | 模板缓存开关，开发可设 `false` |
 
 ## 许可
