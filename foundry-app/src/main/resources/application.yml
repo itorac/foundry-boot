@@ -1,7 +1,7 @@
 # 项目相关配置
 foundry:
   # 名称
-  name: Foundry
+  name: FoundryBoot
   # 版本
   version: 1.0.0
   # 版权年份
