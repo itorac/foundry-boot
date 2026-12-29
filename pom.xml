@@ -9,6 +9,32 @@
 
     <name>foundry-boot</name>
     <description>foundry 多语言管理后台脚手架</description>
+    <inceptionYear>2026</inceptionYear>
+    <url>https://github.com/itorac/foundry-boot</url>
+
+    <licenses>
+        <license>
+            <name>The MIT License (MIT)</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+            <comments>Copyright (c) 2026 itorac. See LICENSE in the project root.</comments>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>itorac</id>
+            <name>itorac</name>
+            <url>https://github.com/itorac</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/itorac/foundry-boot.git</connection>
+        <developerConnection>scm:git:git@github.com:itorac/foundry-boot.git</developerConnection>
+        <url>https://github.com/itorac/foundry-boot</url>
+        <tag>HEAD</tag>
+    </scm>
     
     <properties>
         <foundry.version>1.0.0</foundry.version>

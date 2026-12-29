@@ -161,4 +161,20 @@ java -jar foundry-app/target/foundry-app.jar
 
 ## 许可
 
-MIT License，详见 [LICENSE](LICENSE)。
+本项目采用 [MIT License](LICENSE) 开源，版权归 `itorac`（2026）所有；完整的归属说明、项目来源与第三方组件许可清单见 [NOTICE](NOTICE)。
+
+**授权范围**：可自由使用、复制、修改、合并、发布、分发、再授权及商业销售（包括闭源商业产品），无需支付许可费用。
+
+**分发义务**：在分发本软件或其实质性部分（含修改后版本）时，须保留 `LICENSE` 中的版权声明与 MIT 许可正文，建议一并保留 `NOTICE`。
+
+**免责声明**：软件按「现状」提供，不附带任何明示或暗示的担保（含适销性、特定用途适用性与不侵权保证），作者或版权持有人不承担由此产生的索赔与损害责任。
+
+**贡献许可**：向本项目提交的源码、文档、Issue 与 Pull Request，默认以相同的 MIT 许可授权给项目及公众，除非另有书面声明。
+
+**商标与名称**：MIT 许可不授予使用项目名称、标识或作者姓名进行背书与宣传的权利。
+
+- 项目仓库：<https://github.com/itorac/foundry-boot>
+- Maven 元数据：`pom.xml` 已声明 `<inceptionYear>`、`<url>`、`<licenses>`、`<developers>`、`<scm>`，发布至仓库时会自动携带 MIT 许可信息。
+- 第三方依赖：Spring Boot、Apache Shiro、MyBatis、Druid、Ehcache、jQuery、Bootstrap 等依赖各自遵循其原始许可（多为 Apache-2.0 / MIT），详见 `NOTICE` 及各依赖随附许可；本项目 MIT 许可不覆盖第三方组件。
+- 项目来源：`foundry-boot` 由 `itorac` 独立创作与维护；其演进版本 `bastion-boot` 见 <https://github.com/itorac/bastion-boot>。
+- 如需更换版权主体，同步修改 `LICENSE`、`NOTICE`、`README.md` 与 `pom.xml` 四处。
