@@ -23,11 +23,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import com.foundry.common.constant.Constants;
 import com.foundry.common.utils.StringUtils;
-import com.foundry.common.utils.security.CipherUtils;
 import com.foundry.framework.config.properties.PermitAllUrlProperties;
 import com.foundry.framework.shiro.service.SysLoginService;
 import com.foundry.framework.shiro.realm.UserRealm;
 import com.foundry.framework.shiro.rememberMe.CustomCookieRememberMeManager;
+import com.foundry.framework.shiro.rememberMe.LocalRememberMeKeyStore;
 import com.foundry.framework.shiro.session.OnlineSessionDAO;
 import com.foundry.framework.shiro.session.OnlineSessionFactory;
 import com.foundry.framework.shiro.web.CustomShiroFilterFactoryBean;
@@ -412,7 +412,7 @@ public class ShiroConfig
         }
         else
         {
-            cookieRememberMeManager.setCipherKey(CipherUtils.generateNewKey(128, "AES").getEncoded());
+            cookieRememberMeManager.setCipherKey(LocalRememberMeKeyStore.loadOrCreate());
         }
         return cookieRememberMeManager;
     }
