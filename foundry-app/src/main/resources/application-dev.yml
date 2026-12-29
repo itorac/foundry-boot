@@ -1,4 +1,4 @@
-# 生产环境配置：java -jar foundry-app.jar --spring.profiles.active=druid,prod（或 SPRING_PROFILES_ACTIVE=druid,prod）
+# 生产环境配置：java -jar foundry-app.jar --spring.profiles.active=druid,dev（或 SPRING_PROFILES_ACTIVE=druid,dev）
 # 注意：必须同时带上 druid，否则会覆盖默认 spring.profiles.active=druid 导致 application-druid.yml 不加载
 # 启动时 ProductionSecurityGuard 会校验强口令与固定加密密钥，缺失则拒绝启动（fail-fast）
 
