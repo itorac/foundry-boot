@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.lang3.ArrayUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.foundry.common.annotation.DataScope;
@@ -15,7 +16,6 @@ import com.foundry.common.core.text.Convert;
 import com.foundry.common.exception.ServiceException;
 import com.foundry.common.utils.ShiroUtils;
 import com.foundry.common.utils.StringUtils;
-import com.foundry.common.utils.spring.SpringUtils;
 import com.foundry.system.mapper.SysDeptMapper;
 import com.foundry.system.service.ISysDeptService;
 
@@ -27,6 +27,11 @@ import com.foundry.system.service.ISysDeptService;
 @Service
 public class SysDeptServiceImpl implements ISysDeptService
 {
+    /** 自身 Spring 代理（用于内部方法自调用保留 @DataScope 等切面），通过延迟注入避免循环依赖 */
+    @Autowired
+    @Lazy
+    private ISysDeptService self;
+
     @Autowired
     private SysDeptMapper deptMapper;
 
@@ -89,7 +94,7 @@ public class SysDeptServiceImpl implements ISysDeptService
     {
         Long roleId = role.getRoleId();
         List<Ztree> ztrees = new ArrayList<Ztree>();
-        List<SysDept> deptList = SpringUtils.getAopProxy(this).selectDeptList(new SysDept());
+        List<SysDept> deptList = self.selectDeptList(new SysDept());
         if (StringUtils.isNotNull(roleId))
         {
             List<String> roleDeptList = deptMapper.selectRoleDeptTree(roleId);
@@ -321,7 +326,7 @@ public class SysDeptServiceImpl implements ISysDeptService
         {
             SysDept dept = new SysDept();
             dept.setDeptId(deptId);
-            List<SysDept> depts = SpringUtils.getAopProxy(this).selectDeptList(dept);
+            List<SysDept> depts = self.selectDeptList(dept);
             if (StringUtils.isEmpty(depts))
             {
                 throw new ServiceException("没有权限访问部门数据！");

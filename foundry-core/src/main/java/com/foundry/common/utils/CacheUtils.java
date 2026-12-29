@@ -6,7 +6,8 @@ import java.util.Set;
 import org.apache.shiro.cache.Cache;
 import org.apache.shiro.cache.CacheManager;
 import org.apache.shiro.cache.ehcache.EhCacheManager;
-import com.foundry.common.utils.spring.SpringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 /**
  * Cache工具类
@@ -14,10 +15,17 @@ import com.foundry.common.utils.spring.SpringUtils;
  * @author itorac
  */
 @Slf4j
+@Component
 public class CacheUtils
 {
+    private static CacheManager cacheManager;
 
-    private static CacheManager cacheManager = SpringUtils.getBean(CacheManager.class);
+    @Autowired
+    public CacheUtils(EhCacheManager ehCacheManager)
+    {
+        CacheUtils.cacheManager = ehCacheManager;
+    }
+
 
     private static final String SYS_CACHE = "sys-cache";
 

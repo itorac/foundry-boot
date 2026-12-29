@@ -4,12 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.util.Locale;
 import org.junit.jupiter.api.AfterEach;
-import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
-import org.springframework.context.MessageSource;
 import org.springframework.context.support.ResourceBundleMessageSource;
 import org.springframework.test.util.ReflectionTestUtils;
-import com.foundry.common.utils.spring.SpringUtils;
-import static org.mockito.Mockito.*;
+import com.foundry.common.utils.MessageUtils;
 import com.foundry.common.exception.ServiceException;
 
 class LoginRateLimiterTest
@@ -17,7 +14,7 @@ class LoginRateLimiterTest
     @AfterEach
     void tearDown()
     {
-        ReflectionTestUtils.setField(SpringUtils.class, "beanFactory", null);
+        MessageUtils.setMessageSource(null);
     }
 
     @Test
@@ -28,9 +25,7 @@ class LoginRateLimiterTest
         ms.setDefaultEncoding("UTF-8");
         ms.setDefaultLocale(Locale.SIMPLIFIED_CHINESE);
         ms.setFallbackToSystemLocale(false);
-        ConfigurableListableBeanFactory bf = mock(ConfigurableListableBeanFactory.class);
-        when(bf.getBean(MessageSource.class)).thenReturn(ms);
-        ReflectionTestUtils.setField(SpringUtils.class, "beanFactory", bf);
+        MessageUtils.setMessageSource(ms);
 
         LoginRateLimiter limiter = new LoginRateLimiter();
         ReflectionTestUtils.setField(limiter, "maxAttempts", 3);

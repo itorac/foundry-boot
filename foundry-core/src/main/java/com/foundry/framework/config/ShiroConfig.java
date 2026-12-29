@@ -15,6 +15,7 @@ import org.apache.shiro.spring.security.interceptor.AuthorizationAttributeSource
 import org.apache.shiro.spring.web.ShiroFilterFactoryBean;
 import org.apache.shiro.web.mgt.DefaultWebSecurityManager;
 import org.apache.shiro.web.servlet.SimpleCookie;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,8 +24,8 @@ import org.springframework.context.annotation.Configuration;
 import com.foundry.common.constant.Constants;
 import com.foundry.common.utils.StringUtils;
 import com.foundry.common.utils.security.CipherUtils;
-import com.foundry.common.utils.spring.SpringUtils;
 import com.foundry.framework.config.properties.PermitAllUrlProperties;
+import com.foundry.framework.shiro.service.SysLoginService;
 import com.foundry.framework.shiro.realm.UserRealm;
 import com.foundry.framework.shiro.rememberMe.CustomCookieRememberMeManager;
 import com.foundry.framework.shiro.session.OnlineSessionDAO;
@@ -38,6 +39,7 @@ import com.foundry.framework.shiro.web.filter.online.OnlineSessionFilter;
 import com.foundry.framework.shiro.web.filter.sync.SyncOnlineSessionFilter;
 import com.foundry.framework.shiro.web.session.OnlineWebSessionManager;
 import com.foundry.framework.shiro.web.session.SpringSessionValidationScheduler;
+import com.foundry.system.service.ISysUserOnlineService;
 import at.pollux.thymeleaf.shiro.dialect.ShiroDialect;
 import jakarta.servlet.Filter;
 
@@ -54,6 +56,16 @@ public class ShiroConfig
      */
     @Value("${shiro.session.expireTime}")
     private int expireTime;
+
+    /** 延迟 Provider：仅注入代理句柄，不在 Shiro 启动期实例化业务 Service，避免循环依赖 */
+    @Autowired
+    private ObjectProvider<ISysUserOnlineService> userOnlineServiceProvider;
+
+    @Autowired
+    private ObjectProvider<SysLoginService> sysLoginServiceProvider;
+
+    @Autowired
+    private SpringSessionValidationScheduler springSessionValidationScheduler;
 
     /**
      * 相隔多久检查一次session的有效性，单位毫秒，默认就是10分钟
@@ -241,7 +253,7 @@ public class ShiroConfig
         // 去掉 JSESSIONID
         manager.setSessionIdUrlRewritingEnabled(false);
         // 定义要使用的无效的Session定时调度器
-        manager.setSessionValidationScheduler(SpringUtils.getBean(SpringSessionValidationScheduler.class));
+        manager.setSessionValidationScheduler(springSessionValidationScheduler);
         // 是否定时检查session
         manager.setSessionValidationSchedulerEnabled(true);
         // 自定义SessionDao
@@ -275,6 +287,7 @@ public class ShiroConfig
     public LogoutFilter logoutFilter()
     {
         LogoutFilter logoutFilter = new LogoutFilter();
+        logoutFilter.setUserOnlineServiceProvider(userOnlineServiceProvider);
         logoutFilter.setLoginUrl(loginUrl);
         return logoutFilter;
     }
@@ -328,7 +341,6 @@ public class ShiroConfig
         // 注册相关
         filterChainDefinitionMap.put("/manage/register", "anon,captchaValidate");
         // 系统权限列表
-        // filterChainDefinitionMap.putAll(SpringUtils.getBean(IMenuService.class).selectPermsAll());
 
         Map<String, Filter> filters = new LinkedHashMap<String, Filter>();
         filters.put("onlineSession", onlineSessionFilter());
@@ -398,6 +410,7 @@ public class ShiroConfig
     public CustomCookieRememberMeManager rememberMeManager()
     {
         CustomCookieRememberMeManager cookieRememberMeManager = new CustomCookieRememberMeManager();
+        cookieRememberMeManager.setLoginServiceProvider(sysLoginServiceProvider);
         cookieRememberMeManager.setCookie(rememberMeCookie());
         if (StringUtils.isNotEmpty(cipherKey))
         {

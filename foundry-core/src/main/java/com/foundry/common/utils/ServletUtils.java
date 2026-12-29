@@ -165,6 +165,10 @@ public class ServletUtils
      */
     public static boolean checkAgentIsMobile(String ua)
     {
+        if (ua == null || ua.isEmpty())
+        {
+            return false;
+        }
         boolean flag = false;
         if (!ua.contains("Windows NT") || (ua.contains("Windows NT") && ua.contains("compatible; MSIE 9.0;")))
         {

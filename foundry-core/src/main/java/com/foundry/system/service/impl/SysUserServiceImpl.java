@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
@@ -23,7 +24,6 @@ import com.foundry.common.utils.StringUtils;
 import com.foundry.common.utils.bean.BeanValidators;
 import com.foundry.common.utils.html.EscapeUtil;
 import com.foundry.common.utils.security.Md5Utils;
-import com.foundry.common.utils.spring.SpringUtils;
 
 import com.foundry.system.domain.SysUserRole;
 import com.foundry.system.mapper.SysRoleMapper;
@@ -42,6 +42,11 @@ import com.foundry.system.service.ISysUserService;
 @Slf4j
 public class SysUserServiceImpl implements ISysUserService
 {
+    /** 自身 Spring 代理（用于内部方法自调用保留 @DataScope 等切面），通过延迟注入避免循环依赖 */
+    @Autowired
+    @Lazy
+    private ISysUserService self;
+
 
     @Autowired
     private SysUserMapper userMapper;
@@ -415,7 +420,7 @@ public class SysUserServiceImpl implements ISysUserService
         {
             SysUser user = new SysUser();
             user.setUserId(userId);
-            List<SysUser> users = SpringUtils.getAopProxy(this).selectUserList(user);
+            List<SysUser> users = self.selectUserList(user);
             if (StringUtils.isEmpty(users))
             {
                 throw new ServiceException("没有权限访问用户数据！");

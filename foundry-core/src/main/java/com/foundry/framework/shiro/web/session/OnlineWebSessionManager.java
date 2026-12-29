@@ -16,10 +16,11 @@ import com.foundry.common.constant.ShiroConstants;
 import com.foundry.common.core.session.OnlineSession;
 import com.foundry.common.utils.StringUtils;
 import com.foundry.common.utils.bean.BeanUtils;
-import com.foundry.common.utils.spring.SpringUtils;
 import com.foundry.system.domain.SysUserOnline;
 import com.foundry.system.service.ISysUserOnlineService;
 
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 /**
  * 主要是在此如果会话的属性修改了 就标识下其修改了 然后方便 OnlineSessionDao同步
  * 
@@ -28,6 +29,9 @@ import com.foundry.system.service.ISysUserOnlineService;
 @Slf4j
 public class OnlineWebSessionManager extends DefaultWebSessionManager
 {
+    @Autowired
+    private ObjectProvider<ISysUserOnlineService> userOnlineServiceProvider;
+
 
     @Override
     public void setAttribute(SessionKey sessionKey, Object attributeKey, Object value) throws InvalidSessionException
@@ -108,7 +112,7 @@ public class OnlineWebSessionManager extends DefaultWebSessionManager
             return;
         }
         Date expiredDate = DateUtils.addMilliseconds(new Date(), 0 - timeout);
-        ISysUserOnlineService userOnlineService = SpringUtils.getBean(ISysUserOnlineService.class);
+        ISysUserOnlineService userOnlineService = userOnlineServiceProvider.getObject();
         List<SysUserOnline> userOnlineList = userOnlineService.selectOnlineByExpired(expiredDate);
         // 批量过期删除
         List<String> needOfflineIdList = new ArrayList<String>();

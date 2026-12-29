@@ -5,12 +5,12 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import org.apache.shiro.session.SessionException;
 import org.apache.shiro.subject.Subject;
+import org.springframework.beans.factory.ObjectProvider;
 import com.foundry.common.constant.Constants;
 import com.foundry.common.core.domain.entity.SysUser;
 import com.foundry.common.utils.MessageUtils;
 import com.foundry.common.utils.ShiroUtils;
 import com.foundry.common.utils.StringUtils;
-import com.foundry.common.utils.spring.SpringUtils;
 import com.foundry.framework.manager.AsyncManager;
 import com.foundry.framework.manager.factory.AsyncFactory;
 import com.foundry.system.service.ISysUserOnlineService;
@@ -28,6 +28,13 @@ public class LogoutFilter extends org.apache.shiro.web.filter.authc.LogoutFilter
      * 退出后重定向的地址
      */
     private String loginUrl;
+
+    private ObjectProvider<ISysUserOnlineService> userOnlineServiceProvider;
+
+    public void setUserOnlineServiceProvider(ObjectProvider<ISysUserOnlineService> userOnlineServiceProvider)
+    {
+        this.userOnlineServiceProvider = userOnlineServiceProvider;
+    }
 
     public String getLoginUrl()
     {
@@ -55,7 +62,7 @@ public class LogoutFilter extends org.apache.shiro.web.filter.authc.LogoutFilter
                     // 记录用户退出日志
                     AsyncManager.me().execute(AsyncFactory.recordLogininfor(loginName, Constants.LOGOUT, MessageUtils.message("user.logout.success")));
                     // 清理缓存
-                    SpringUtils.getBean(ISysUserOnlineService.class).removeUserCache(loginName, ShiroUtils.getSessionId());
+                    userOnlineServiceProvider.getObject().removeUserCache(loginName, ShiroUtils.getSessionId());
                 }
                 // 退出登录
                 subject.logout();

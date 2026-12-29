@@ -12,7 +12,7 @@ import com.foundry.common.utils.ServletUtils;
 import com.foundry.common.utils.ShiroUtils;
 import com.foundry.common.utils.StringUtils;
 import com.foundry.common.utils.http.UserAgentUtils;
-import com.foundry.common.utils.spring.SpringUtils;
+import com.foundry.framework.manager.AsyncManager;
 import com.foundry.system.domain.SysLogininfor;
 import com.foundry.system.domain.SysOperLog;
 import com.foundry.system.domain.SysUserOnline;
@@ -69,7 +69,7 @@ public class AsyncFactory
                     // 序列化失败不影响正常流程，仅记录日志
                     log.warn("serialize OnlineSession failed", e);
                 }
-                SpringUtils.getBean(ISysUserOnlineService.class).saveOnline(online);
+                AsyncManager.me().getUserOnlineService().saveOnline(online);
             }
         };
     }
@@ -89,7 +89,7 @@ public class AsyncFactory
             {
                 // 远程查询操作地点
                 operLog.setOperLocation(AddressUtils.getRealAddressByIP(operLog.getOperIp()));
-                SpringUtils.getBean(ISysOperLogService.class).insertOperlog(operLog);
+                AsyncManager.me().getOperLogService().insertOperlog(operLog);
             }
         };
     }
@@ -143,7 +143,7 @@ public class AsyncFactory
                     logininfor.setStatus(Constants.FAIL);
                 }
                 // 插入数据
-                SpringUtils.getBean(SysLogininforServiceImpl.class).insertLogininfor(logininfor);
+                AsyncManager.me().getLogininforService().insertLogininfor(logininfor);
             }
         };
     }

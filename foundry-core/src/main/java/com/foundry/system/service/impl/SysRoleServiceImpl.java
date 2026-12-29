@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.foundry.common.annotation.DataScope;
@@ -15,7 +16,6 @@ import com.foundry.common.core.text.Convert;
 import com.foundry.common.exception.ServiceException;
 import com.foundry.common.utils.ShiroUtils;
 import com.foundry.common.utils.StringUtils;
-import com.foundry.common.utils.spring.SpringUtils;
 import com.foundry.system.domain.SysRoleDept;
 import com.foundry.system.domain.SysRoleMenu;
 import com.foundry.system.domain.SysUserRole;
@@ -33,6 +33,11 @@ import com.foundry.system.service.ISysRoleService;
 @Service
 public class SysRoleServiceImpl implements ISysRoleService
 {
+    /** 自身 Spring 代理（用于内部方法自调用保留 @DataScope 等切面），通过延迟注入避免循环依赖 */
+    @Autowired
+    @Lazy
+    private ISysRoleService self;
+
     @Autowired
     private SysRoleMapper roleMapper;
 
@@ -112,7 +117,7 @@ public class SysRoleServiceImpl implements ISysRoleService
     @Override
     public List<SysRole> selectRoleAll()
     {
-        return SpringUtils.getAopProxy(this).selectRoleList(new SysRole());
+        return self.selectRoleList(new SysRole());
     }
 
     /**
@@ -342,7 +347,7 @@ public class SysRoleServiceImpl implements ISysRoleService
             {
                 SysRole role = new SysRole();
                 role.setRoleId(roleId);
-                List<SysRole> roles = SpringUtils.getAopProxy(this).selectRoleList(role);
+                List<SysRole> roles = self.selectRoleList(role);
                 if (StringUtils.isEmpty(roles))
                 {
                     throw new ServiceException("没有权限访问角色数据！");

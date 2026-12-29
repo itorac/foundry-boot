@@ -10,8 +10,7 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
  * @author itorac
  */
 @Configuration
-// 表示通过aop框架暴露该代理对象,AopContext能够访问
-@EnableAspectJAutoProxy(exposeProxy = true)
+@EnableAspectJAutoProxy
 // 指定要扫描的Mapper类的包的路径
 @MapperScan("com.foundry.**.mapper")
 public class ApplicationConfig

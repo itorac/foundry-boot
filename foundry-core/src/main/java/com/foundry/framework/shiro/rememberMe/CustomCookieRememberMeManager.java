@@ -8,9 +8,9 @@ import org.apache.shiro.subject.PrincipalCollection;
 import org.apache.shiro.subject.Subject;
 import org.apache.shiro.subject.SubjectContext;
 import org.apache.shiro.web.mgt.CookieRememberMeManager;
+import org.springframework.beans.factory.ObjectProvider;
 import com.foundry.common.core.domain.entity.SysRole;
 import com.foundry.common.core.domain.entity.SysUser;
-import com.foundry.common.utils.spring.SpringUtils;
 import com.foundry.framework.shiro.service.SysLoginService;
 
 /**
@@ -20,6 +20,13 @@ import com.foundry.framework.shiro.service.SysLoginService;
  */
 public class CustomCookieRememberMeManager extends CookieRememberMeManager
 {
+    private ObjectProvider<SysLoginService> loginServiceProvider;
+
+    public void setLoginServiceProvider(ObjectProvider<SysLoginService> loginServiceProvider)
+    {
+        this.loginServiceProvider = loginServiceProvider;
+    }
+
     /**
      * 记住我时去掉角色的permissions权限字符串，防止http请求头过大。
      */
@@ -71,7 +78,7 @@ public class CustomCookieRememberMeManager extends CookieRememberMeManager
         {
             if (principal instanceof SysUser)
             {
-                SpringUtils.getBean(SysLoginService.class).setRolePermission((SysUser) principal);
+                loginServiceProvider.getObject().setRolePermission((SysUser) principal);
             }
         }
         return principals;

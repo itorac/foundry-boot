@@ -35,6 +35,10 @@ public class SysDictTypeServiceImpl implements ISysDictTypeService
     @Autowired
     private SysDictDataMapper dictDataMapper;
 
+    /** 显式声明 Bean 依赖，确保 CacheUtils 静态缓存句柄在 init() 预加载前已由 Spring 初始化 */
+    @Autowired
+    private com.foundry.common.utils.CacheUtils cacheUtils;
+
     /**
      * 项目启动时，初始化字典到缓存
      */

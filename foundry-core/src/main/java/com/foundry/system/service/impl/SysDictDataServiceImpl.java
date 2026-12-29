@@ -22,6 +22,10 @@ public class SysDictDataServiceImpl implements ISysDictDataService
     @Autowired
     private SysDictDataMapper dictDataMapper;
 
+    /** 显式声明 Bean 依赖，确保字典缓存底层 CacheUtils 已初始化 */
+    @Autowired
+    private com.foundry.common.utils.CacheUtils cacheUtils;
+
     /**
      * 根据条件分页查询字典数据
      * 
