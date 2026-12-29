@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta th:content="${session.csrf_token}" name="csrf-token"/>
+    <meta name="renderer" content="webkit">
+    <!-- BRAND: 换企业部署时修改此处（搜索 BRAND 可定位全部改点） -->
+    <title th:text="'Foundry-boot管理系统 - ' + (${adminTitle} ?: '首页')">Foundry-boot管理系统 - 首页</title>
+    <!-- 避免IE使用兼容模式 -->
+ 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link th:href="@{/favicon.ico}" rel="shortcut icon"/>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/jquery.contextMenu.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/animate.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/style.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/skins.css?v=20200902}" rel="stylesheet"/>
+    <link th:href="@{/foundry/css/foundry-ui.css?v=20261224}" rel="stylesheet"/>
+    <link th:href="@{/foundry/css/foundry-tech.css?v=20261221}" rel="stylesheet"/>
+    <style type="text/css">.fixed-sidebar .nav:not(.navbar-toolbar)>li.active{border-left:0px!important;}#noticeItems li a{transition:background .15s;border-radius:2px}#noticeItems li a:hover{background:rgba(31,209,176,.10);text-decoration:none}#noticeItems li a:active{background:rgba(31,209,176,.08)}#noticeItems li a:focus{background:transparent;outline:0}#noticeList .mark-all-read{font-size:12px;color:#5fe3d0;text-decoration:none;padding:2px 8px;border-radius:3px;transition:background 0.15s}#noticeList .mark-all-read:hover{background:rgba(31,209,176,.12);color:#7ff0d8}#noticeList .mark-all-read:active{background:rgba(31,209,176,.12);color:#7ff0d8}#noticeList .mark-all-read:focus{outline:none;background:transparent}
+/* 横向菜单：左侧用户信息压缩为单行，菜单整体上移，固定布局不晃动 */
+#side-menu .user-panel{display:flex;align-items:center;gap:8px;padding:6px 12px;height:44px;overflow:hidden;white-space:nowrap}
+#side-menu .user-panel>.image{flex:0 0 28px;width:28px;height:28px;line-height:0}
+#side-menu .user-panel>.image>img{width:28px;height:28px;max-width:none;border-radius:50%;object-fit:cover;display:block}
+#side-menu .user-panel>.info{position:static;flex:1 1 auto;min-width:0;padding:0;line-height:1.2;overflow:hidden;display:flex;align-items:center;gap:8px}
+#side-menu .user-panel>.info>p{margin:0;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side-menu .user-panel>.info .ua-row{display:flex;align-items:center;gap:6px;margin-left:auto}
+#side-menu .user-panel>.info>a{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 0;line-height:1;white-space:nowrap}
+#side-menu .user-panel>.info>a:hover,#side-menu .user-panel>.info>a:focus{background:transparent;text-decoration:none;opacity:.85}
+/* 横向菜单顶部栏：独立于左侧导航，固定在内容区顶部 */
+body.full-height-layout #wrapper{padding-top:50px}
+body .navbar-static-top{position:fixed;top:0;left:0;right:0;height:50px;background:#1a2233;border:0;border-bottom:1px solid rgba(255,255,255,.08);z-index:20}
+body .navbar-static-top .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:50px;padding-left:220px}
+body .navbar-static-top #navMenu{display:flex;align-items:center;flex:1 1 auto;min-width:0}
+body .navbar-static-top #navMenu .navbar-toolbar{display:flex;align-items:center;margin:0;padding:0;list-style:none;flex-wrap:nowrap}
+body .navbar-static-top #navMenu .navbar-toolbar>li{display:block!important;float:none}
+body .navbar-static-top #navMenu .navbar-toolbar>li>a{color:#c7d2e4!important;padding:15px 14px;display:block;white-space:nowrap}
+body .navbar-static-top #navMenu .navbar-toolbar>li.active>a{color:#22d3ee!important;background:rgba(34,211,238,.08)!important}
+body .navbar-static-top #navMenu .navbar-toolbar>li>a:hover{color:#fff!important;background:rgba(255,255,255,.05)!important}
+body .navbar-static-top .navbar-top-links{margin:0;border:0;background:transparent;flex-shrink:0}
+body.mini-navbar .navbar-static-top .topbar-inner{padding-left:50px}
+/* 左侧导航下移给顶部栏让位，高度相应减少 */
+body .navbar-static-side{top:50px!important}
+body .navbar-static-side .sidebar-collapse{height:calc(100% - 50px)!important}
+/* 内容区避开左侧导航，避免首页内容被遮挡 */
+body.full-height-layout #wrapper>.content-tabs,
+body.full-height-layout #wrapper>.mainContent,
+body.full-height-layout #wrapper>.footer{margin-left:220px}
+body.full-height-layout.mini-navbar #wrapper>.content-tabs,
+body.full-height-layout.mini-navbar #wrapper>.mainContent,
+body.full-height-layout.mini-navbar #wrapper>.footer{margin-left:50px}
+/* 左侧固定首页入口：始终显示，样式与菜单项一致 */
+#side-menu>.home-nav{padding:6px 0;margin:0;border-bottom:1px solid rgba(255,255,255,.06)}
+#side-menu>.home-nav>li>a{display:block;padding:10px 20px;color:#c7d2e4;font-size:13px;transition:background .15s,color .15s}
+#side-menu>.home-nav>li>a:hover{color:#22d3ee;background:rgba(34,211,238,.08);text-decoration:none}
+#side-menu>.home-nav>li>a i{color:#22d3ee;margin-right:6px}
+</style>
+<body class="fixed-sidebar full-height-layout gray-bg" th:classappend="${isMobile} ? 'canvas-menu'" style="overflow: hidden">
+<div id="wrapper">
+
+    <!--左侧导航开始-->
+    <nav class="navbar-default navbar-static-side" role="navigation">
+        <div class="nav-close">
+            <i class="fa fa-times-circle"></i>
+        </div>
+        <a th:href="@{/manage/index}">
+            <li class="logo hidden-xs">
+                <span class="logo-lg">Foundry</span>
+            </li>
+         </a>
+        <div class="sidebar-collapse tab-content" id="side-menu">
+			<div class="user-panel">
+				<a class="menuItem noactive image" title="个人中心" th:title="#{ui.409120b562}" th:href="@{/manage/system/user/profile}">
+					<img th:src="(${#strings.isEmpty(user.avatar)}) ? @{/img/profile.jpg} : @{${user.avatar}}" th:onerror="this.src='img/profile.jpg'" class="img-circle" alt="User Image">
+				</a>
+				<div class="info">
+				  <p>[[${user.loginName}]]</p>
+				  <div class="ua-row">
+				    <a th:href="@{/manage/logout}" title="注销"><i class="fa fa-sign-out text-danger"></i> 注销</a>
+				  </div>
+				</div>
+			</div>
+
+			<!-- 固定首页入口：始终可见，不随顶部菜单切换 -->
+			<ul class="nav home-nav">
+			  <li><a id="homeLink" class="menuItem noactive" th:href="@{/manage/system/main}"><i class="fa fa-home fa-fw"></i> <span th:text="#{ui.db1c89e0f6}">首页</span></a></li>
+			</ul>
+
+            <!-- 左侧菜单 -->
+			<th:block th:each="menu : ${menus}">
+			<div class="tab-pane fade height-full" th:id="|menu_${menu.menuId}|">
+			  <ul class="nav">
+                <li th:each="cmenu : ${menu.children}">
+			      <a class="menu-content" th:if="${#lists.isEmpty(cmenu.children)}" th:href="@{${cmenu.url}}" th:classappend="${#strings.isEmpty(cmenu.target)} ? |menuItem| : ${cmenu.target}" th:data-refresh="${cmenu.isRefresh == '0'}">
+			        <i th:class="${cmenu.icon} + ' fa-fw'"></i> <span class="nav-label">[[${cmenu.menuName}]]</span>
+			      </a>
+			      <a class="menu-content" th:if="${not #lists.isEmpty(cmenu.children)}" href="javascript:;">
+			        <i th:class="${cmenu.icon} + ' fa-fw'"></i>
+			        <span class="nav-label">[[${cmenu.menuName}]]</span>
+			        <span class="fa arrow"></span>
+                  </a>
+				  <ul th:if="${not #lists.isEmpty(cmenu.children)}" class="nav nav-second-level collapse">
+				    <li th:each="emenu : ${cmenu.children}">
+				      <a th:if="${#lists.isEmpty(emenu.children)}" th:href="@{${emenu.url}}" th:class="${#strings.isEmpty(emenu.target)} ? |menuItem| : ${emenu.target}" th:data-refresh="${emenu.isRefresh == '0'}">
+				        <i th:class="${emenu.icon} + ' fa-fw'"></i> 
+				        [[${emenu.menuName}]]
+				      </a>
+				      <a th:if="${not #lists.isEmpty(emenu.children)}" href="javascript:;">
+				        <i th:class="${emenu.icon} + ' fa-fw'"></i> 
+				        [[${emenu.menuName}]]
+				        <span class="fa arrow"></span>
+				      </a>
+				      <ul th:if="${not #lists.isEmpty(emenu.children)}" class="nav nav-third-level collapse">
+				        <li th:each="fmenu : ${emenu.children}"><a th:if="${#lists.isEmpty(fmenu.children)}" th:class="${#strings.isEmpty(fmenu.target)} ? |menuItem| : ${fmenu.target}" th:href="@{${fmenu.url}}" th:data-refresh="${fmenu.isRefresh == '0'}">[[${fmenu.menuName}]]</a></li>
+				      </ul>
+				    </li>
+				  </ul>
+                </li>
+			  </ul>
+			</div>
+			</th:block>
+
+			<!-- 首页占位面板：保持 tab-content 结构完整 -->
+			<div class="tab-pane fade height-full" id="index"></div>
+		</div>
+		<!-- /.sidebar-collapse -->
+    </nav>
+    <!-- /.navbar-static-side -->
+
+    <!-- 顶部栏（独立于左侧导航，避免被 slimScroll 挤到视口外） -->
+    <nav class="navbar-default navbar-static-top" role="navigation" style="margin-bottom:0">
+        <div class="topbar-inner">
+                <div id="navMenu">
+                  <ul class="nav navbar-toolbar nav-tabs navbar-left hidden-xs">
+                    
+                    <!-- 顶部菜单列表 -->
+	                <th:block th:each="menu : ${menus}">
+               	    <li role="presentation" th:id="|tab_${menu.menuId}|">
+               	        <a th:if="${#lists.isEmpty(menu.children)}" data-toggle="tab" th:class="@{${!#strings.isEmpty(menu.target) && menu.target == 'menuBlank'} ? 'menuBlank' : 'menuItem noactive'}" th:href="@{${menu.url}}">
+                            <i th:class="${menu.icon}"></i> <span>[[${menu.menuName}]]</span>
+                        </a>	
+                        <a th:if="${not #lists.isEmpty(menu.children)}" data-toggle="tab" th:class="@{${!#strings.isEmpty(menu.target) && menu.target == 'menuBlank'} ? 'menuBlank'}" th:href="@{${!#strings.isEmpty(menu.target) && menu.target == 'menuBlank'} ? @{${menu.url}} : |#menu_${menu.menuId}|}">
+                            <i th:class="${menu.icon}"></i> <span>[[${menu.menuName}]]</span>
+                        </a>
+                    </li>
+	                </th:block>
+	                
+				  </ul>
+				</div>
+                <!-- 右侧栏 -->
+                <ul class="nav navbar-top-links navbar-right welcome-message">
+                    <li class="dropdown">
+                        <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown" title="Language">
+                            <i class="fa fa-globe"></i> <span th:text="${adminLangLabel}">中文</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li th:each="l : ${localeOptions}" th:classappend="${l.code == adminLang} ? 'active'"><a th:href="@{/manage/index(lang=${l.code})}" th:text="${l.label}"></a></li>
+                        </ul>
+                    </li>
+                    <li><a data-toggle="tooltip" data-trigger="hover" data-placement="bottom" title="锁定屏幕" href="javascript:;" id="lockScreen"><i class="fa fa-lock"></i> 锁屏</a></li>
+	                <li><a data-toggle="tooltip" data-trigger="hover" data-placement="bottom" title="全屏显示" href="javascript:;" id="fullScreen"><i class="fa fa-arrows-alt"></i> 全屏</a></li>
+                    <li class="dropdown" id="noticeDropdown">
+                        <a href="javascript:void(0)" class="dropdown-toggle" style="position:relative;" data-hover="dropdown">
+                            <i class="fa fa-bell-o"></i> 消息
+                            <span id="noticeBadge" style="display:none;position:absolute;top:8px;right:-4px;background:#e74c3c;color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;line-height:16px;text-align:center;font-style:normal;"></span>
+                        </a>
+                        <ul class="dropdown-menu" id="noticeList" style="width:320px;padding:0;left:auto;right:0;">
+                            <li style="padding:10px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;">
+                                <span style="font-size:13px;font-weight:600;color:#e8eefc;" th:text="#{ui.3163744dbe}">通知公告</span>
+                                <a href="javascript:void(0)" onclick="markAllRead()" class="mark-all-read" th:text="#{ui.1d1a68e1b7}">全部已读</a>
+                            </li>
+                            <li id="noticeItems"><div style="padding:20px;text-align:center;color:#8b97b3;font-size:12px;"><i class="fa fa-spinner fa-spin"></i> 加载中...</div></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown user-menu">
+						<a href="javascript:void(0)" class="dropdown-toggle" data-hover="dropdown">
+							<img th:src="(${#strings.isEmpty(user.avatar)}) ? @{/img/profile.jpg} : @{${user.avatar}}" th:onerror="this.src='img/profile.jpg'" class="user-image">
+							<span class="hidden-xs">[[${#strings.defaultString(user.userName, '-')}]]</span>
+						</a>
+						<ul class="dropdown-menu">
+							<li class="mt5">
+								<a th:href="@{/manage/system/user/profile}" class="menuItem noactive">
+								<i class="fa fa-user"></i> 个人中心</a>
+							</li>
+							<li>
+								<a onclick="resetPwd()">
+								<i class="fa fa-key"></i> 修改密码</a>
+							</li>
+							<li>
+								<a onclick="switchSkin()">
+								<i class="fa fa-dashboard"></i> 切换主题</a>
+							</li>
+							<li>
+								<a onclick="toggleMenu()">
+								<i class="fa fa-toggle-off"></i> 左侧菜单</a>
+							</li>
+							<li class="divider"></li>
+							<li>
+								<a th:href="@{/manage/logout}">
+								<i class="fa fa-sign-out"></i> 退出登录</a>
+							</li>
+						</ul>
+					</li>
+                </ul>
+            </div>
+        </nav>
+        <!-- /.navbar-static-top -->
+        <div class="row content-tabs" th:classappend="${#bools.isFalse(tagsView)} ? |hide|">
+            <button class="roll-nav roll-left tabLeft">
+                <i class="fa fa-backward"></i>
+            </button>
+            <nav class="page-tabs menuTabs">
+                <div class="page-tabs-content">
+                    <a href="javascript:;" class="menuTab" th:data-id="@{/manage/system/main}" th:text="#{ui.db1c89e0f6}">首页</a>
+                </div>
+            </nav>
+            <button class="roll-nav roll-right tabRight">
+                <i class="fa fa-forward"></i>
+            </button>
+            <a href="javascript:void(0);" class="roll-nav roll-right tabReload"><i class="fa fa-refresh"></i> 刷新</a>
+        </div>
+
+        <a id="ax_close_max" class="ax_close_max" href="javascript:;" title="关闭全屏" th:title="#{ui.de7d71ff53}"> <i class="fa fa-times-circle-o"></i> </a>
+
+        <div class="row mainContent" id="content-main" th:classappend="${mainClass}">
+            <iframe class="Foundry_iframe" name="iframe0" width="100%" height="100%" th:data-id="@{/manage/system/main}"
+                frameborder="0" seamless></iframe>
+        </div>
+        
+        <div th:if="${footer}" class="footer">
+            <div class="pull-right">© [[${copyrightYear}]] Foundry Copyright </div>
+        </div>
+    </div>
+    <!--右侧部分结束-->
+</div>
+<!-- 全局js -->
+<script th:src="@{/js/jquery.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<script th:src="@{/js/plugins/metisMenu/jquery.metisMenu.js}"></script>
+<script th:src="@{/js/plugins/slimscroll/jquery.slimscroll.min.js}"></script>
+<script th:src="@{/js/jquery.contextMenu.min.js}"></script>
+<script th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>
+<script th:src="@{/ajax/libs/layer/layer.min.js}"></script>
+<script th:src="@{/foundry/js/foundry-ui.js?v=20261224}"></script>
+<script th:src="@{/foundry/js/common.js?v=20261224}"></script>
+<script th:src="@{/foundry/index.js?v=20201208}"></script>
+<script th:src="@{/ajax/libs/fullscreen/jquery.fullscreen.js}"></script>
+<script th:src="@{/js/resize-tabs.js}"></script>
+<script th:inline="javascript">
+window.history.forward(1);
+var ctx = [[@{/}]]; 
+var lockscreen = [[${session.lockscreen}]]; 
+if(lockscreen){window.top.location=ctx+"manage/lockscreen";}
+// 皮肤缓存
+var skin = storage.get("skin");
+// history（表示去掉地址的#）否则地址以"#"形式展示
+var mode = "history";
+// 历史访问路径缓存
+var historyPath = storage.get("historyPath");
+// 是否页签与菜单联动
+var isLinkage = true;
+// 是否页签切换滚动到顶部
+var isScrollToTop = true;
+
+// 本地主题优先，未设置取系统配置
+if($.common.isNotEmpty(skin)){
+	$("body").addClass(skin.split('|')[0]);
+	$("body").addClass(skin.split('|')[1]);
+} else {
+	$("body").addClass([[${sideTheme}]]);
+	$("body").addClass([[${skinName}]]);
+}
+
+/* 用户管理-重置密码 */
+function resetPwd() {
+    var url = ctx + 'manage/system/user/profile/resetPwd';
+    $.modal.open(t("重置密码"), url, '770', '380');
+}
+/* 切换主题 */
+function switchSkin() {
+    layer.open({
+		type : 2,
+		shadeClose : true,
+		title : t("切换主题"),
+		area : ["530px", "386px"],
+		content : [ctx + "manage/system/switchSkin", 'no']
+	})
+}
+
+/* 切换菜单 */
+function toggleMenu() {
+	$.modal.confirm(t("确认要切换成左侧菜单吗？"), function() {
+		$.get(ctx + 'manage/system/menuStyle/default', function(result) {
+            window.location.reload();
+	    });
+	})
+}
+
+/** 刷新时访问路径页签 */
+function applyPath(url) {
+	var $dataObj = $('a[href$="' + decodeURI(url) + '"]');
+	$dataObj.click();
+	if (!$dataObj.hasClass("noactive")) {
+	    $dataObj.parent("li").addClass("selected").parents("li").addClass("active").end().parents("ul").addClass("in");
+	}
+	// 顶部菜单同步处理
+    var tabStr = $dataObj.parents(".tab-pane").attr("id");
+    if ($.common.isNotEmpty(tabStr)) {
+        var sepIndex = tabStr.lastIndexOf('_');
+        var menuId = tabStr.substring(sepIndex + 1, tabStr.length);
+        $("#tab_" + menuId + " a").click();
+    }
+}
+
+//默认激活页签（首页）
+function tabActive() {
+    var $mainTab = $('.menuTab[data-id="' + ctx + 'manage/system/main"]');
+    $mainTab.addClass('active');
+    // 懒加载：首次激活首页时才设置 src 并显示
+    var $mainIframe = $('.mainContent .Foundry_iframe[data-id="' + ctx + 'manage/system/main"]');
+    if ($mainIframe.length) {
+        openToCurrentTab($mainIframe[0]);
+    }
+}
+
+$(function() {
+	var lockPath = storage.get('lockPath');
+	if($.common.equals("history", mode) && window.performance.navigation.type == 1) {
+		var url = storage.get('publicPath');
+	    if ($.common.isNotEmpty(url)) {
+	    	applyPath(url);
+	    } else {
+	        tabActive();
+	    	$(".navbar-toolbar li a").eq(0).click();
+	    }
+	} else if($.common.isNotEmpty(lockPath)) {
+	    applyPath(lockPath);
+	    storage.remove('lockPath');
+	} else {
+		var hash = location.hash;
+	    if ($.common.isNotEmpty(hash)) {
+	        var url = hash.substring(1, hash.length);
+	        applyPath(url);
+	    } else {
+	    	if($.common.equals("history", mode)) {
+	    		storage.set('publicPath', "");
+	    	}
+	        tabActive();
+	    	$(".navbar-toolbar li a").eq(0).click();
+	    }
+	}
+	
+	/* 初始密码提示 */
+	if([[${isDefaultModifyPwd}]]) {
+		layer.confirm(t("您的密码还是初始密码，请修改密码！"), {
+			icon: 0,
+			title: t("安全提示"),
+			btn: [t('确认')	, t('取消')],
+			offset: ['30%']
+		}, function (index) {
+			resetPwd();
+			layer.close(index);
+		});
+	}
+	
+	/* 过期密码提示 */
+	if(![[${isDefaultModifyPwd}]] && [[${isPasswordExpired}]]) {
+		layer.confirm(t("您的密码已过期，请尽快修改密码！"), {
+			icon: 0,
+			title: t("安全提示"),
+			btn: [t('确认')	, t('取消')],
+			offset: ['30%']
+		}, function (index) {
+			resetPwd();
+			layer.close(index);
+		});
+	}
+	
+	$("[data-toggle='tooltip']").tooltip();
+
+	/* 首页入口：始终回到并刷新首页内容 */
+	$('#homeLink').on('click', function(e) {
+		e.preventDefault();
+		e.stopPropagation();
+		var homeUrl = ctx + 'manage/system/main';
+		var $tab = $('.menuTab[data-id="' + homeUrl + '"]');
+		if ($tab.length) {
+			$tab.addClass('active').siblings('.menuTab').removeClass('active');
+			scrollToTab($tab[0]);
+		}
+		var $iframe = $('.mainContent .Foundry_iframe[data-id="' + homeUrl + '"]');
+		if ($iframe.length) {
+			$iframe.attr('src', homeUrl);
+			openToCurrentTab($iframe[0]);
+		}
+		setIframeUrl(homeUrl);
+		return false;
+	});
+
+	/* 页面加载时拉取公告 */
+	loadNoticeTop();
+});
+
+/* 加载顶部公告列表 */
+function loadNoticeTop() {
+	$.ajax({
+		url: ctx + "manage/system/notice/listTop",
+		type: "get",
+		dataType: "json",
+		success: function(res) {
+			if (res.code !== 0 || !res.data || res.data.length === 0) {
+				$("#noticeItems").html('<div style="padding:24px;text-align:center;color:#8b97b3;font-size:12px;"><i class=\"fa fa-inbox\"></i><br>暂无公告</div>');
+				return;
+			}
+			var list = res.data;
+			var unread = (res.unreadCount !== undefined && res.unreadCount !== null) ? res.unreadCount : list.length;
+			if (unread > 0) {
+				$("#noticeBadge").text(unread).show();
+			} else {
+				$("#noticeBadge").hide();
+			}
+			var html = '';
+			for (var i = 0; i < list.length; i++) {
+				var n = list[i];
+				var noticeTitle = $.common.escapeHtml(n.noticeTitle) || '';
+				var typeClass = n.noticeType === '1' ? 'warning' : 'success';
+				var typeLabel = n.noticeType === '1' ? t('通知') : t('公告');
+				var isRead = n.isRead === true || n.isRead === 'true' || n.read === true || n.read === 'true';
+				var aColor     = isRead ? '#6f7d99' : '#e8eefc';
+				var titleColor = isRead ? 'color:#6f7d99;' : 'color:#e8eefc;';
+				var readAttr   = isRead ? ' data-read="1"' : '';
+				var badgeHtml  = isRead
+					? '<span style="flex-shrink:0;display:inline-block;padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08);color:#8b97b3;">' + typeLabel + '</span>'
+					: '<span class="badge badge-' + typeClass + '" style="flex-shrink:0;">' + typeLabel + '</span>';
+				html += '<li id="notice-item-' + n.noticeId + '"' + readAttr + ' style="border-bottom:1px solid rgba(255,255,255,.05);">';
+				html += '<a href="javascript:void(0)" onclick="previewNotice(' + n.noticeId + ')" style="display:flex;align-items:center;padding:10px 16px;gap:10px;text-decoration:none;color:' + aColor + ';">';
+				html += badgeHtml;
+				html += '<span style="flex:1;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;' + titleColor + '" title="' + noticeTitle + '">' + noticeTitle + '</span>';
+				html += '<span style="font-size:11px;color:#8b97b3;flex-shrink:0;">' + (n.createTime ? n.createTime.substring(0,10) : '') + '</span>';
+				html += '</a></li>';
+			}
+			$("#noticeItems").html(html);
+		},
+		error: function() {
+			$("#noticeItems").html('<div style="padding:20px;text-align:center;color:#e74c3c;font-size:12px;">加载失败</div>');
+		}
+	});
+}
+
+/* 预览公告 */
+function previewNotice(noticeId) {
+	var url = ctx + "manage/system/notice/view/" + noticeId;
+	// 先立即更新样式并标记已读
+	var $item = $("#notice-item-" + noticeId);
+	$item.attr("data-read", "1");
+	$item.find("a").css("color", "#6f7d99");
+	$item.find("span").css("color", "#8b97b3");
+	var $badge = $item.find(".badge");
+	if ($badge.length) {
+		$badge.replaceWith('<span style="flex-shrink:0;display:inline-block;padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08);color:#8b97b3;">' + $badge.text() + '</span>');
+	}
+	// 用 data-read 属性计数未读
+	var unread = $("#noticeItems li:not([data-read])").length;
+	if (unread > 0) {
+		$("#noticeBadge").text(unread).show();
+	} else {
+		$("#noticeBadge").hide();
+	}
+	// 异步通知后端记录已读（fire and forget）
+	$.post(ctx + "manage/system/notice/markRead", { noticeId: noticeId });
+	var _layerIdx;
+	_layerIdx = top.layer.open({
+		type: 2,
+		offset: 'r',
+		anim: 'slideLeft',
+		move: false,
+		title: false,
+		closeBtn: 0,
+		shade: [0.25, '#1a202c'],
+		shadeClose: true,
+		area: ['600px', '100%'],
+		content: url,
+		success: function(layero) {
+			// 去掉 layer 默认 padding，让内容完全填满
+			layero.css({ 'border-radius': '0', 'border': 'none' });
+			layero.find('.layui-layer-content').css({ 'border-radius': '0' });
+			// 悬浮关闭按钮，紧贴面板左边缘外侧
+			var $btn = $('<button id="noticeCloseBtn" style="position:fixed;top:20px;right:608px;width:34px;height:34px;border-radius:50%;background:#0e1628;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer;font-size:13px;color:#9fb0cf;line-height:1;z-index:19891017;transition:all 0.18s;"><i class="fa fa-times"></i></button>');
+			$btn.hover(
+				function(){ $(this).css({'background':'rgba(31,209,176,.16)','color':'#fff','border-color':'rgba(31,209,176,.5)'}); },
+				function(){ $(this).css({'background':'#0e1628','color':'#9fb0cf','border-color':'rgba(255,255,255,.14)'}); }
+			);
+			$btn.on('click', function(){ top.layer.close(_layerIdx); });
+			$('body', top.document).append($btn);
+		},
+		end: function() {
+			$('body', top.document).find('#noticeCloseBtn').remove();
+		}
+	});
+}
+
+function markAllRead() {
+	var ids = [];
+	$("#noticeItems li").each(function() {
+		var id = $(this).attr("id").replace("notice-item-", "");
+		if (id) ids.push(id);
+		$(this).attr("data-read", "1");
+		$(this).find("a").css("color", "#6f7d99");
+		$(this).find("span").css("color", "#8b97b3");
+		var $b = $(this).find(".badge");
+		$b.replaceWith('<span style="flex-shrink:0;display:inline-block;padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08);color:#8b97b3;">' + $b.text() + '</span>');
+	});
+	$("#noticeBadge").hide();
+	if (ids.length > 0) {
+		$.post(ctx + "manage/system/notice/markReadAll", { ids: ids.join(",") });
+	}
+}
+</script>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <!-- 标题来自后台「登录页配置」 -->
+    <title th:text="'Foundry-boot管理系统 - ' + ${loginTitle}">Foundry-boot管理系统 - 系统登录</title>
+    <meta name="description" th:content="${loginBrand}">
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
+    <link href="../static/css/login.min.css" th:href="@{/css/login.min.css}" rel="stylesheet"/>
+    <link href="../static/foundry/css/foundry-ui.css" th:href="@{/foundry/css/foundry-ui.css?v=20261224}" rel="stylesheet"/>
+    <link href="../static/foundry/css/login-theme.css" th:href="@{/foundry/css/login-theme.css?v=20261220}" rel="stylesheet"/>
+    <!-- 360浏览器急速模式 -->
+    <meta name="renderer" content="webkit">
+    <!-- 避免IE使用兼容模式 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="../static/favicon.ico" th:href="@{/favicon.ico}"/>
+        <style type="text/css">
+        label.error { position:inherit; }
+    </style>
+    <script>
+        if(window.top!==window.self){alert(t('未登录或登录超时。请重新登录'));window.top.location=window.location};
+    </script>
+</head>
+<body class="signin">
+    <div class="signinpanel">
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="signin-info">
+                    <div class="logopanel m-b">
+                        <!-- BRAND: 由后台“参数设置”中 login.brand 配置，搜索 BRAND 可定位全部改点 -->
+                        <h1 th:text="${loginBrand}">Foundry 管理平台</h1>
+                    </div>
+                    <div class="m-b"></div>
+                    <!-- BRAND: 品牌名来自配置 -->
+                    <h4><span th:text="${loginWelcome}">欢迎使用</span> <strong th:text="${loginBrand}">Foundry 管理平台</strong></h4>
+                    <p class="brand-slogan" th:text="${loginSlogan}">人生来是自由的，却无处不收枷锁的约束</p>
+                    <ul class="m-b capability-list">
+                        <li th:each="item : ${loginCapabilities}"><i class="fa fa-check-circle-o m-r-xs"></i> <span th:text="${item}"></span></li>
+                    </ul>
+                    <strong th:if="${isAllowRegister}" th:text="#{ui.1cc251719f}"><span th:text="#{login.register.noAccount}">还没有账号？</span> <a th:href="@{/manage/register}" th:text="#{login.register.now}">立即注册</a> &raquo;</strong>
+                </div>
+            </div>
+            <div class="col-sm-5">
+                <form id="signupForm" autocomplete="off">
+                    <div class="login-head">
+                        <h4 class="no-margins" th:text="${loginFormTitle}">登录：</h4>
+                        <div class="auth-lang">
+                            <i class="fa fa-globe"></i>
+                            <select class="lang-picker" aria-label="Language" onchange="if(this.value)location.href=this.value;">
+                                <option th:each="l : ${localeOptions}" th:value="@{/manage/login(lang=${l.code})}" th:text="${l.label}" th:selected="${l.code == adminLang}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="login-sub" th:text="${loginSlogan}">人生来是自由的，却无处不收枷锁的约束</p>
+                    <input type="text"     name="username" class="form-control uname"     th:placeholder="${loginUsername}" placeholder="用户名" value="admin"    />
+                    <input type="password" name="password" class="form-control pword"     th:placeholder="${loginPassword}" placeholder="密码"   value="123456" />
+					<div class="captcha-row" th:if="${captchaEnabled==true}">
+						<input type="text" name="validateCode" class="form-control code" th:placeholder="${loginCaptcha}" placeholder="验证码" maxlength="5" />
+						<a href="javascript:void(0);" class="captcha-img" title="点击更换验证码" th:title="#{ui.3e95a3e665}">
+							<img th:src="@{/manage/captcha/captchaImage(type=${captchaType})}" class="imgcode"/>
+						</a>
+					</div>
+                    <div class="checkbox-custom" th:if="${isRemembered}" th:classappend="${captchaEnabled==false} ? 'm-t'">
+				        <input type="checkbox" id="rememberme" name="rememberme" checked> <label for="rememberme" th:text="${loginRemember}">记住我</label>
+				    </div>
+                    <button class="btn btn-success btn-block" id="btnSubmit" data-loading="正在验证登录，请稍候..." th:data-loading="#{ui.23a94369bd}" th:text="${loginButton}">登录</button>
+                </form>
+            </div>
+        </div>
+        <div class="signup-footer">
+            <div class="pull-left">
+                Copyright © 2026-2050 All Rights Reserved. <br>
+            </div>
+        </div>
+    </div>
+<script th:inline="javascript"> var ctx = [[@{/}]]; var captchaType = [[${captchaType}]]; var captchaEnabled = [[${captchaEnabled}]];</script>
+<!--[if lte IE 8]><script>window.location.href=ctx+'html/ie.html';</script><![endif]-->
+<!-- 全局js -->
+<script src="../static/js/jquery.min.js" th:src="@{/js/jquery.min.js}"></script>
+<script src="../static/ajax/libs/validate/jquery.validate.min.js" th:src="@{/ajax/libs/validate/jquery.validate.min.js}"></script>
+<script src="../static/ajax/libs/layer/layer.min.js" th:src="@{/ajax/libs/layer/layer.min.js}"></script>
+<script src="../static/ajax/libs/blockUI/jquery.blockUI.js" th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>
+<script src="../static/foundry/js/foundry-ui.js" th:src="@{/foundry/js/foundry-ui.js?v=20261224}"></script>
+<script src="../static/foundry/login.js" th:src="@{/foundry/login.js}"></script>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+</body>
+</html>

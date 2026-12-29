@@ -1,0 +1,451 @@
+/**
+ * 登录 / 注册页深色科技风主题
+ * 覆盖 login.min.css 默认的风景背景与半透明白色表单，与门户、后台主色调保持一致
+ */
+:root {
+    --auth-bg: #06090f;
+    --auth-panel: rgba(11, 18, 32, .86);
+    --auth-line: rgba(255, 255, 255, .12);
+    --auth-txt: #e8eef7;
+    --auth-mut: #8a97ad;
+    --auth-cyan: #22d3ee;
+    --auth-blue: #3b82f6;
+}
+
+body.signin {
+    min-height: 100vh;
+    background:
+        radial-gradient(1100px 620px at 18% 8%, rgba(34, 211, 238, .16), transparent 62%),
+        radial-gradient(900px 560px at 88% 88%, rgba(59, 130, 246, .16), transparent 62%),
+        var(--auth-bg) !important;
+    color: var(--auth-txt);
+}
+
+body.signin::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.signinpanel {
+    width: 960px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 32px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--auth-txt);
+    position: relative;
+    z-index: 1;
+}
+
+.signinpanel .row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.signinpanel .col-sm-7 {
+    flex: 1 1 52%;
+    width: auto;
+    float: none;
+    padding: 0;
+}
+
+.signinpanel .col-sm-5 {
+    flex: 1 1 48%;
+    width: auto;
+    float: none;
+    padding: 0;
+    position: relative;
+}
+
+/* 左侧品牌区 */
+.signinpanel .signin-info {
+    padding-left: 6px;
+}
+
+.signinpanel .logopanel h1 {
+    font-size: 32px;
+    letter-spacing: .5px;
+    color: #fff;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.signinpanel .logopanel h1::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--auth-cyan), var(--auth-blue));
+}
+
+.signinpanel .signin-info h4 {
+    color: var(--auth-mut);
+    font-size: 15px;
+    font-weight: 400;
+    margin: 22px 0 0;
+}
+
+.signinpanel .signin-info h4 strong {
+    color: var(--auth-txt);
+    font-weight: 600;
+}
+
+.brand-slogan {
+    color: #9fb0c8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 14px 0 0;
+    padding-left: 12px;
+    border-left: 2px solid rgba(34, 211, 238, .5);
+}
+
+.signinpanel .signin-info ul.capability-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.signinpanel .signin-info ul.capability-list li {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--auth-mut);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.signinpanel .signin-info ul.capability-list li i {
+    color: var(--auth-cyan);
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.signinpanel .signin-info ul:not(.capability-list) {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.signinpanel .signin-info ul:not(.capability-list) li {
+    font-size: 12px;
+    color: var(--auth-mut);
+    padding: 6px 12px;
+    border: 1px solid var(--auth-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .03);
+}
+
+.signinpanel .signin-info ul:not(.capability-list) li i {
+    color: var(--auth-cyan);
+    margin-right: 5px;
+}
+
+.signinpanel .signin-info strong {
+    color: var(--auth-mut);
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.signinpanel .signin-info strong a {
+    color: var(--auth-cyan);
+}
+
+/* 右侧登录卡片 */
+.signinpanel form {
+    background: var(--auth-panel) !important;
+    border: 1px solid var(--auth-line) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+    padding: 32px 30px 30px !important;
+    backdrop-filter: blur(18px);
+    position: relative;
+}
+
+.login-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.login-head h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: .5px;
+}
+
+.auth-lang {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.auth-lang > i {
+    color: var(--auth-cyan);
+    font-size: 13px;
+}
+
+.lang-picker {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid var(--auth-line);
+    border-radius: 999px;
+    color: var(--auth-txt);
+    font-size: 12.5px;
+    line-height: 1;
+    padding: 7px 26px 7px 12px;
+    cursor: pointer;
+    outline: none;
+    transition: .25s;
+    font-family: inherit;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #8a97ad 50%),
+        linear-gradient(135deg, #8a97ad 50%, transparent 50%);
+    background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+}
+
+.lang-picker:hover {
+    border-color: rgba(34, 211, 238, .7);
+    color: #fff;
+}
+
+.lang-picker:focus-visible {
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, .16);
+}
+
+.lang-picker option {
+    background: #0b1220;
+    color: #e8eef7;
+}
+
+.login-sub {
+    position: relative;
+    color: #b9c8dd;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 10px 0 16px;
+    padding: 10px 12px 10px 34px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, .09), rgba(59, 130, 246, .05));
+    border: 1px solid rgba(34, 211, 238, .18);
+    border-radius: 8px;
+}
+
+.login-sub::before {
+    content: "\f10d";
+    font-family: FontAwesome;
+    position: absolute;
+    left: 11px;
+    top: 11px;
+    color: rgba(34, 211, 238, .75);
+    font-size: 13px;
+}
+
+/* 输入框 */
+.signinpanel .form-control {
+    display: block;
+    width: 100%;
+    height: 44px !important;
+    margin-top: 12px !important;
+    background: rgba(255, 255, 255, .05) !important;
+    border: 1px solid var(--auth-line) !important;
+    border-radius: 10px !important;
+    color: var(--auth-txt) !important;
+    padding: 0 40px 0 14px !important;
+    font-size: 14px;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+}
+
+.signinpanel .form-control::placeholder {
+    color: #6b7a90;
+}
+
+.signinpanel .form-control:focus {
+    border-color: rgba(34, 211, 238, .6) !important;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, .12) !important;
+    background: rgba(255, 255, 255, .07) !important;
+}
+
+.signinpanel .uname,
+.signinpanel .pword {
+    background-repeat: no-repeat !important;
+    background-position: calc(100% - 14px) center !important;
+    background-size: 16px 16px !important;
+}
+
+.signinpanel .uname {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a97ad' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 3.5-6 8-6s8 2 8 6'/%3E%3C/svg%3E") !important;
+}
+
+.signinpanel .pword {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a97ad' stroke-width='2' stroke-linecap='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 018 0v3'/%3E%3C/svg%3E") !important;
+}
+
+/* 验证码行：输入框自适应占满，图片固定宽度，左侧与上方输入框严格对齐 */
+.captcha-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.captcha-row .code {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-top: 0 !important;
+    padding-right: 14px !important;
+}
+
+.signinpanel .captcha-img {
+    flex: 0 0 132px;
+    display: block;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--auth-line);
+    background: rgba(255, 255, 255, .05);
+    padding: 3px;
+    overflow: hidden;
+    transition: border-color .25s, background .25s;
+}
+
+.signinpanel .captcha-img:hover {
+    border-color: rgba(34, 211, 238, .6);
+    background: rgba(255, 255, 255, .08);
+}
+
+.signinpanel .captcha-img .imgcode {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 6px;
+    background: #fff;
+    object-fit: fill;
+}
+
+.signinpanel .checkbox-custom {
+    padding-left: 26px;
+    margin-top: 14px;
+    color: var(--auth-mut);
+    font-size: 13px;
+}
+
+.signinpanel .checkbox-custom label:before {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--auth-line);
+    border-radius: 5px;
+}
+
+.signinpanel .checkbox-custom input[type="checkbox"]:checked + label:after {
+    color: var(--auth-cyan);
+}
+
+.signinpanel label.error {
+    position: inherit;
+    color: #f87171;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* 提交按钮 */
+.signinpanel .btn-success {
+    width: 100%;
+    height: 46px;
+    margin-top: 18px !important;
+    background: linear-gradient(135deg, #22d3ee, #3b82f6) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    color: #04121a !important;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    box-shadow: 0 10px 26px rgba(34, 211, 238, .22);
+    transition: transform .2s, box-shadow .2s, filter .2s;
+}
+
+.signinpanel .btn-success:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 12px 30px rgba(34, 211, 238, .34);
+    transform: translateY(-1px);
+}
+
+/* 页脚 */
+.signup-footer {
+    border-top: 1px solid rgba(255, 255, 255, .08) !important;
+    margin: 28px 0 0 !important;
+    padding-top: 16px !important;
+    color: #6b7a90;
+    font-size: 12px;
+}
+
+.signup-footer .pull-left {
+    color: #6b7a90;
+}
+
+@media screen and (max-width: 768px) {
+    .signinpanel {
+        width: auto !important;
+        min-height: 100vh;
+        margin: 0 !important;
+        padding: 32px 18px !important;
+    }
+
+    .signinpanel .row {
+        display: block;
+        margin: 0 !important;
+    }
+
+    .signinpanel .col-sm-7,
+    .signinpanel .col-sm-5 {
+        width: 100%;
+        float: none;
+        padding: 0;
+    }
+
+    .signinpanel .signin-info,
+    .signinpanel .signin-info ul {
+        display: none;
+    }
+
+    .signinpanel form {
+        margin-top: 0 !important;
+        padding: 26px 20px !important;
+    }
+
+    .signup-footer .pull-left,
+    .signup-footer .pull-right {
+        float: none !important;
+        text-align: center;
+    }
+}

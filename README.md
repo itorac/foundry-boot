@@ -1,0 +1,164 @@
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">Foundry v1.0.0</h1>
+<h4 align="center">基于 Spring Boot 的多语言企业级管理后台脚手架</h4>
+
+## 系统简介
+
+Foundry 是一套面向二次开发的**管理后台脚手架**，基于 Spring Boot 4.2.1 构建，内置用户、角色、部门、菜单、字典、参数、通知公告、登录与操作日志、在线会话与系统监控等基础能力，提供细粒度权限控制、数据范围隔离与完整的多语言支持。
+
+仓库仅包含后台管理端，业务模块可按脚手架约定直接扩展。
+
+## 技术选型
+
+| 层次 | 技术 |
+|------|------|
+| 核心框架 | Spring Boot 4.2.1 / Spring Framework 7 / Tomcat 11（Java 21，虚拟线程） |
+| 安全框架 | Apache Shiro 2.2.1（Session + RememberMe + 验证码 + 踢出/在线会话控制） |
+| 模板引擎 | Thymeleaf（含 Shiro 方言） |
+| 持久层 | MyBatis 4.1.0 + PageHelper + Druid 连接池 |
+| 数据库 | MySQL 8.0+ |
+| 缓存 | EhCache（Shiro 权限/会话）；Redis Starter 已内置，供业务扩展 |
+| 对象映射 | Lombok |
+
+## 模块结构
+
+```
+foundry-boot (com.foundry:foundry-boot，父 POM)
+├── foundry-core     核心底座：通用工具 + 框架层(Shiro/AOP/配置/i18n) + 系统业务(domain/mapper/service)
+├── foundry-manage   后台管理：后台 Controller + 后台模板 + 静态资源
+└── foundry-app      启动入口：唯一启动类 + 全局配置，聚合 manage
+```
+
+依赖关系：`app → manage → core`，MySQL 驱动仅打包在 `foundry-app`。`groupId` 与 Java 包名沿用 `com.foundry`，仅根 `artifactId`/`<name>` 与目录名统一为 `foundry-boot`。
+
+## 内置功能
+
+1. 用户管理：账号维护、密码重置、角色授权、个人信息与头像
+2. 部门管理：组织机构树形管理，支撑数据权限
+3. 菜单管理：系统菜单、操作权限、按钮权限标识配置，支持菜单多语言
+4. 角色管理：角色菜单权限分配与五级数据范围划分
+5. 字典管理：字典类型与字典数据维护
+6. 参数管理：系统动态参数配置
+7. 通知公告：公告发布与已读状态跟踪
+8. 登录页配置：后台可视化配置登录页品牌、标语与能力列表（按语言）
+9. 操作日志 / 登录日志：正常与异常操作审计
+10. 在线用户：活跃会话监控与强制下线
+11. 服务监控、缓存监控、连接池监控：CPU/内存/磁盘/JVM、缓存与 Druid 状态
+
+## 快速开始
+
+### 环境要求
+
+- JDK 21+、Maven 3.6+、MySQL 8.0+（Redis 非必需）
+
+### 初始化数据库
+
+```bash
+mysql -uroot -p -e "CREATE DATABASE foundry DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+mysql -uroot -p foundry < sql/foundry_schema.sql
+mysql -uroot -p foundry < sql/foundry_data.sql
+```
+
+`sql/foundry_schema.sql` 为 16 张系统表（含 `sys_menu_i18n`）；`sql/foundry_data.sql` 为空白初始化数据（菜单权限、字典、参数与登录页配置）。也可不手工执行，直接启动应用由 Flyway 自动建库表（需先创建空数据库 `foundry`）。
+
+### 配置与启动
+
+数据库与监控口令通过环境变量注入，生产务必设置 `DB_PASSWORD`、`DRUID_PASSWORD`、`DRUID_ALLOW` 与固定 `SHIRO_CIPHER_KEY`（128 位 AES Base64 密钥，避免重启后 RememberMe Cookie 失效），详见 `.env.example`。
+
+```bash
+export DB_URL="jdbc:mysql://localhost:3306/foundry?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true"
+export DB_USER=root
+export DB_PASSWORD=your_strong_password
+export DRUID_USERNAME=foundry
+export DRUID_PASSWORD=your_strong_password
+export SHIRO_CIPHER_KEY=your_base64_128bit_aes_key
+
+mvn clean package -DskipTests
+java -jar foundry-app/target/foundry-app.jar
+```
+
+默认账号：`admin / 123456`（生产请立即修改）。
+
+| 方式 | 命令 / 入口 |
+|------|-------------|
+| 可执行 JAR | `java -jar foundry-app/target/foundry-app.jar` |
+| Linux 脚本 | `./foundry.sh {start\|stop\|restart\|status}` |
+| Windows 脚本 | `foundry.bat` |
+| Docker Compose | `./install.sh init` 或 `docker compose up -d --build` |
+
+应用根路径 `/` 自动转发至后台登录页 `/manage/login`。
+
+## 多语言
+
+后台界面、菜单名称、后端校验与异常提示均支持服务端多语言，默认简体中文，内置英文。
+
+- **语言识别顺序**：`?lang=zh|en` > Session > Cookie `foundry_lang` > 浏览器 `Accept-Language` > 网关国家地区请求头 > 服务器默认 Locale > 默认语言。
+- **切换方式**：登录页与后台顶栏的语言切换器；显式选择会写入 Session 与 Cookie，跨页面保持。
+- **实现方式**：Thymeleaf 模板统一使用 `#{key}` 从 `foundry-core/src/main/resources/i18n/messages[_xx].properties` 读取文案；菜单名称由 `sys_menu_i18n` 表按当前语言在服务端替换；后台 Java 提示通过 `MessageUtils.message(key)` 读取；未命中翻译时回退中文。
+- **登录页文案**：在后台「系统管理 → 参数设置」中按 `login.<字段>.<lang>` 配置，未配置时回退 `LoginPageService` 内置默认值。
+
+### 新增一种语言（如日语 ja）
+
+1. `foundry-app/src/main/resources/application.yml` 的 `foundry.i18n.locales` 追加一项（`code: ja`、`tag: ja-JP`、`label: 日本語`）；
+2. 新增 `foundry-core/src/main/resources/i18n/messages_ja.properties`，复制 `messages_en.properties` 并翻译；
+3. 在 `sys_menu_i18n` 中录入该语言的菜单翻译（`lang='ja'`）。
+
+无需改动 Java 代码或表结构，语言切换器与语言识别自动生效。
+
+### 业务模块 i18n 约定
+
+- 新增模板中的静态文案一律使用 `th:text="#{key}"` / `th:placeholder="#{key}"` 等，并同步补充 `messages.properties` 与 `messages_en.properties`；
+- 后端返回给前端的提示消息使用 `MessageUtils.message("key")`，禁止硬编码中文；
+- 菜单新增项同步录入 `sys_menu_i18n`，保证英文界面菜单完整。
+
+## 数据权限
+
+`@DataScope` 注解结合 AOP 切面实现五级数据范围：全部、自定义、本部门、本部门及以下、仅本人。超级管理员不受限制。
+
+## 安全基线（保留 Shiro 认证体系）
+
+| 加固项 | 实现 | 配置项 |
+|--------|------|--------|
+| 密码哈希 | BCrypt 存储；存量 MD5 密码登录成功时自动升级为 BCrypt 写回（不刷新 `pwd_update_date`） | 自动生效；需 `password` 列为 `varchar(100)`（Flyway V2） |
+| 登录限流 | 账号失败 5 次锁定 10 分钟 + 单 IP 窗口限流（默认 10 分钟 30 次，内存实现，多实例可叠加网关限流） | `user.password.maxRetryCount` / `LOGIN_MAX_ATTEMPTS_PER_IP` |
+| XSS 过滤 | 后台写入请求参数清洗 | `xss.enabled` / `xss.excludes` / `xss.urlPatterns` |
+| CSRF 防护 | 默认开启，POST/PUT/DELETE 校验 `X-CSRF-Token`（恒定时间比较），前端 Ajax 由公共 JS 自动携带 | `CSRF_ENABLED`（默认 `true`） / `CSRF_WHITES` |
+| 数据权限 SQL 拼接 | 表别名与字段名强制 `[A-Za-z_][A-Za-z0-9_]*` 白名单校验 | 内置强制 |
+| 异常与状态码 | 未知异常返回统一提示；404 返回真实 HTTP 404（页面与 Ajax 分离）；405/403 返回对应状态码 | `foundry.security.expose-exception-detail`（默认 `false`） |
+| 安全响应头 | `X-Content-Type-Options`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy`、`Permissions-Policy` | HTTPS 下可设 `FOUNDRY_HSTS_ENABLED=true` 开启 HSTS |
+| Druid 监控台 | 默认仅本机访问，独立账号口令 | `DRUID_ALLOW` / `DRUID_USERNAME` / `DRUID_PASSWORD` |
+| 重复提交 / 优雅停机 | `RepeatSubmitInterceptor` + `ShutdownManager` | 内置 |
+
+## 生产级工程能力
+
+- **Flyway 数据库版本迁移**：`foundry-app/src/main/resources/db/migration/V1__init.sql`（全新空库建 16 张系统表与初始化数据）与 `V2__bcrypt_password.sql`（密码列扩容至 `varchar(100)`）。启动自动执行；对已有非空库配置 `baseline-on-migrate=true`、`baseline-version=1`，只会补跑 V2 增量。手动脚本 `sql/foundry_schema.sql` / `sql/foundry_data.sql` 已去掉 `drop table`，改为 `create table if not exists` 并在末尾恢复 `FOREIGN_KEY_CHECKS=1`。
+- **生产 profile 启动自检（fail-fast）**：激活 `prod` 时，`ProductionSecurityInitializer` 在 Bean/数据源创建前校验 `DB_PASSWORD`（非空且非弱口令）和 `SHIRO_CIPHER_KEY`（非空固定密钥），不合规立即以非零退出码退出。
+  ```bash
+  # 注意必须带上 druid（否则会覆盖默认 spring.profiles.active=druid 导致数据源配置不加载）
+  export DB_PASSWORD='your_strong_password'
+  export SHIRO_CIPHER_KEY='your_base64_128bit_aes_key'
+  java -jar foundry-app/target/foundry-app.jar --spring.profiles.active=druid,prod
+  ```
+- **Actuator 健康检查**：仅暴露 `/actuator/health`（匿名可访问供容器探活，`show-details: never`）。
+- **TraceId 与日志**：`TraceIdFilter` 为每个请求生成/透传 `X-Request-Id` 写入日志 MDC；`logback-spring.xml` 日志目录由 `FOUNDRY_LOG_PATH` 配置（默认 `./logs`），INFO/ERROR/审计分文件并按天滚动（含磁盘容量上限）。
+- **单元测试**：覆盖密码哈希升级、IP 限流、DataScope 白名单、CSRF 校验、生产配置自检与 i18n 词条完整性。执行 `mvn clean verify` 即可构建并运行测试。
+- **容器化加固**：Dockerfile 非 root 用户运行、内置 `HEALTHCHECK` 探测 `/actuator/health`、JVM OOM 退出参数。
+
+## 环境变量速查
+
+| 变量 | 默认值 | 说明 |
+|------|--------|------|
+| `SERVER_PORT` | `8080` | HTTP 端口 |
+| `FOUNDRY_UPLOAD_PATH` / `FOUNDRY_LOG_PATH` | `./uploadPath` / `./logs` | 上传与日志根目录 |
+| `DB_URL` / `DB_USER` / `DB_PASSWORD` | 见 `application-druid.yml`（库 `foundry`） | 数据库连接（prod 必设强口令） |
+| `FLYWAY_ENABLED` | `true` | Flyway 迁移开关（生产手工管控迁移时可设 `false`） |
+| `CSRF_ENABLED` | `true` | CSRF 校验开关 |
+| `LOGIN_MAX_ATTEMPTS_PER_IP` | `30` | 单 IP 窗口内最大登录失败次数 |
+| `FOUNDRY_HSTS_ENABLED` | `false` | HTTPS 环境 HSTS 开关 |
+| `DRUID_STAT_VIEW_ENABLED` / `DRUID_ALLOW` | `true` / `127.0.0.1` | Druid 监控台开关与 IP 白名单 |
+| `DRUID_USERNAME` / `DRUID_PASSWORD` | `foundry` / 见配置 | Druid 登录凭据（生产必改） |
+| `SHIRO_CIPHER_KEY` | 空（启动随机） | RememberMe AES 密钥（prod 必须固定设置） |
+| `THYMELEAF_CACHE` | `true` | 模板缓存开关，开发可设 `false` |
+
+## 许可
+
+MIT License，详见 [LICENSE](LICENSE)。
