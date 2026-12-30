@@ -133,6 +133,9 @@ a:hover,a:focus{text-decoration:underline}
 /* metisMenu 使用 BS3 的 .collapse.in，而 BS5 仅识别 .collapse.show；未兼容时菜单展开瞬间收缩 */
 .collapse.in,.collapsing.in{display:block!important}
 
+/* 个人信息等独立 iframe 页面 .section-content 仅 5px 内边距，取消 .row 负边距消除 10px 横向溢出 */
+.section-content>.row{margin-left:0;margin-right:0}
+
 /* 遗留 glyphicon 字体兜底（用于 JS 动态拼接的类名） */
 @font-face{font-family:'Glyphicons Halflings';src:url('../fonts/glyphicons-halflings-regular.eot');src:url('../fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('../fonts/glyphicons-halflings-regular.woff2') format('woff2'),url('../fonts/glyphicons-halflings-regular.woff') format('woff'),url('../fonts/glyphicons-halflings-regular.ttf') format('truetype')}
 .glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:400;line-height:1;-webkit-font-smoothing:antialiased}
