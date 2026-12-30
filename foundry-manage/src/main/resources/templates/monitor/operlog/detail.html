@@ -11,7 +11,7 @@
 
     <!-- 基本信息 -->
     <div class="detail-card">
-        <div class="detail-card-title"><i class="fa fa-info-circle"></i>基本信息</div>
+        <div class="detail-card-title"><i class="fa-solid fa-info-circle"></i>基本信息</div>
         <table class="detail-table">
             <tr>
                 <th th:text="#{ui.b5d8d985c5}">操作模块</th>
@@ -24,8 +24,8 @@
                 <td th:text="${#dates.format(operLog.operTime,'yyyy-MM-dd HH:mm:ss')}">-</td>
                 <th th:text="#{ui.b56fe3d184}">执行状态</th>
                 <td>
-                    <span th:if="${operLog.status == 0}" class="tag-ok"><i class="fa fa-check"></i> 正常</span>
-                    <span th:if="${operLog.status != 0}" class="tag-err"><i class="fa fa-times"></i> 异常</span>
+                    <span th:if="${operLog.status == 0}" class="tag-ok"><i class="fa-solid fa-check"></i> 正常</span>
+                    <span th:if="${operLog.status != 0}" class="tag-err"><i class="fa-solid fa-times"></i> 异常</span>
                 </td>
             </tr>
         </table>
@@ -74,11 +74,11 @@
 
     <!-- 请求参数 -->
     <div class="detail-card">
-        <div class="detail-card-title"><i class="fa fa-arrow-circle-up"></i>请求参数</div>
+        <div class="detail-card-title"><i class="fa-solid fa-arrow-circle-up"></i>请求参数</div>
         <div style="padding: 6px 18px 14px;">
             <div class="code-wrap">
                 <div class="code-action">
-                    <button class="btn-copy" onclick="copyCode('operParam')"><i class="fa fa-copy"></i> 复制</button>
+                    <button class="btn-copy" onclick="copyCode('operParam')"><i class="fa-solid fa-copy"></i> 复制</button>
                 </div>
                 <pre id="operParam"></pre>
             </div>
@@ -87,11 +87,11 @@
 
     <!-- 返回参数 -->
     <div class="detail-card">
-        <div class="detail-card-title"><i class="fa fa-arrow-circle-down"></i>返回参数</div>
+        <div class="detail-card-title"><i class="fa-solid fa-arrow-circle-down"></i>返回参数</div>
         <div style="padding: 6px 18px 14px;">
             <div class="code-wrap">
                 <div class="code-action">
-                    <button class="btn-copy" onclick="copyCode('jsonResult')"><i class="fa fa-copy"></i> 复制</button>
+                    <button class="btn-copy" onclick="copyCode('jsonResult')"><i class="fa-solid fa-copy"></i> 复制</button>
                 </div>
                 <pre id="jsonResult"></pre>
             </div>

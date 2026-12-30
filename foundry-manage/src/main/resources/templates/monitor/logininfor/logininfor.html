@@ -29,7 +29,7 @@
 								<input type="text" class="time-input" id="endTime" placeholder="结束时间" th:placeholder="#{ui.f782779e8b}"/>
 							</li>
 							<li>
-								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa-solid fa-search"></i>&nbsp;搜索</a>
 								<a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
 							</li>
 						</ul>
@@ -45,10 +45,10 @@
 	                <i class="fa fa-trash"></i> 清空
 	            </a>
 	            <a class="btn btn-primary single disabled" onclick="unlock()" shiro:hasPermission="monitor:logininfor:unlock">
-					<i class="fa fa-unlock"></i> 解锁
+					<i class="fa-solid fa-unlock"></i> 解锁
 				</a>
 	            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="monitor:logininfor:export">
-		            <i class="fa fa-download"></i> 导出
+		            <i class="fa-solid fa-download"></i> 导出
 		        </a>
 	        </div>
         

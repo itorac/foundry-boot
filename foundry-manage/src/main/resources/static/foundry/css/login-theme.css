@@ -409,7 +409,7 @@ body.signin::before {
     font-size: 12px;
 }
 
-.signup-footer .pull-left {
+.signup-footer .float-start {
     color: #6b7a90;
 }
 
@@ -443,8 +443,8 @@ body.signin::before {
         padding: 26px 20px !important;
     }
 
-    .signup-footer .pull-left,
-    .signup-footer .pull-right {
+    .signup-footer .float-start,
+    .signup-footer .float-end {
         float: none !important;
         text-align: center;
     }

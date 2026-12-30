@@ -26,10 +26,10 @@
                     <th:block th:with="chrtype=${@config.getKey('sys.account.chrtype')}"> 
                         <th:block th:if="${chrtype != '0'}">
                             <span class="help-block m-b-none">
-                                <th:block th:if="${chrtype == '1'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码只能为0-9数字 </th:block>
-                                <th:block th:if="${chrtype == '2'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码只能为a-z和A-Z字母</th:block>
-                                <th:block th:if="${chrtype == '3'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字）</th:block>
-                                <th:block th:if="${chrtype == '4'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字，特殊字符!@#$%^&*()-=_+）</th:block>
+                                <th:block th:if="${chrtype == '1'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码只能为0-9数字 </th:block>
+                                <th:block th:if="${chrtype == '2'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码只能为a-z和A-Z字母</th:block>
+                                <th:block th:if="${chrtype == '3'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字）</th:block>
+                                <th:block th:if="${chrtype == '4'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字，特殊字符!@#$%^&*()-=_+）</th:block>
                             </span>
                         </th:block>
                     </th:block>
@@ -39,7 +39,7 @@
                 <label class="col-sm-3 control-label">再次确认：</label>
                 <div class="col-sm-8">
                     <input class="form-control" type="password" name="confirmPassword" id="confirmPassword">
-                    <span class="help-block m-b-none"><i class="fa fa-info-circle"></i> 请再次输入您的密码</span>
+                    <span class="help-block m-b-none"><i class="fa-solid fa-info-circle"></i> 请再次输入您的密码</span>
                 </div>
             </div>
         </form>

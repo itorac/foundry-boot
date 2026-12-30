@@ -94,8 +94,8 @@
             <div class="row">
                 <div class="col-sm-12">
                     <div class="form-group">
-                        <label class="col-xs-2 control-label">备注：</label>
-                        <div class="col-xs-10">
+                        <label class="col-2 control-label">备注：</label>
+                        <div class="col-10">
                             <p class="form-control-plaintext" th:text="*{#strings.defaultString(remark,'-')}"></p>
                         </div>
                     </div>
@@ -106,8 +106,8 @@
             <div class="row">
                 <div class="col-sm-12">
                     <div class="form-group">
-                        <label class="col-xs-2 control-label">数据范围：</label>
-                        <div class="col-xs-10">
+                        <label class="col-2 control-label">数据范围：</label>
+                        <div class="col-10">
                             <p class="form-control-plaintext">
                                 <span th:if="*{dataScope == '1'}" th:text="#{ui.2fa0c11c80}">全部数据权限 &mdash; 可查看系统内所有数据</span>
                                 <span th:if="*{dataScope == '2'}" th:text="#{ui.a64937f089}">自定义数据权限 &mdash; 仅可查看下方勾选部门的数据</span>
@@ -122,8 +122,8 @@
             <div class="row" th:if="*{dataScope == '2'}">
                 <div class="col-sm-12">
                     <div class="form-group">
-                        <label class="col-xs-2 control-label">自定义部门：</label>
-                        <div class="col-xs-10" style="padding-top:6px;">
+                        <label class="col-2 control-label">自定义部门：</label>
+                        <div class="col-10" style="padding-top:6px;">
                             <div id="deptPermArea"><span class="perm-empty" th:text="#{ui.26b5bd4947}">加载中...</span></div>
                         </div>
                     </div>
@@ -134,15 +134,15 @@
             <div class="row">
                 <div class="col-sm-12">
                     <div class="form-group">
-                        <label class="col-xs-2 control-label">已分配菜单：</label>
-                        <div class="col-xs-10" style="padding-top:6px;">
+                        <label class="col-2 control-label">已分配菜单：</label>
+                        <div class="col-10" style="padding-top:6px;">
                             <strong id="menuCountBadge">0</strong> 个菜单权限
                             &nbsp;
                             <a href="javascript:void(0);"
                                class="btn btn-info btn-xs"
                                id="btnToggleMenus"
                                onclick="toggleMenuList()">
-                                <i class="fa fa-list"></i> 查看已分配菜单
+                                <i class="fa-solid fa-list"></i> 查看已分配菜单
                             </a>
                         </div>
                     </div>
@@ -167,15 +167,15 @@
             <div class="row">
                 <div class="col-sm-12">
                     <div class="form-group">
-                        <label class="col-xs-2 control-label">已分配用户数：</label>
-                        <div class="col-xs-10" style="padding-top:6px;">
+                        <label class="col-2 control-label">已分配用户数：</label>
+                        <div class="col-10" style="padding-top:6px;">
                             <strong id="userCountBadge" th:text="${userCount}">0</strong> 个关联用户 
                             &nbsp;
                             <a href="javascript:void(0);"
                                class="btn btn-info btn-xs"
                                id="btnToggleUsers"
                                onclick="toggleUserList()">
-                                <i class="fa fa-users"></i> 查看已分配用户
+                                <i class="fa-solid fa-users"></i> 查看已分配用户
                             </a>
                         </div>
                     </div>
@@ -186,21 +186,21 @@
                 <!-- 搜索栏 -->
                 <div class="user-search-bar" id="userSearchBar" style="display:none;">
                     <div class="user-search-inner">
-                        <i class="fa fa-search user-search-icon"></i>
+                        <i class="fa-solid fa-search user-search-icon"></i>
                         <input type="text" id="userSearchInput"
                                placeholder="搜索用户名、登录名、手机号..." th:placeholder="#{ui.dd1c697db9}"
                                oninput="filterUserCards(this.value)"
                                autocomplete="off"/>
                         <span class="user-search-clear" id="userSearchClear"
                               onclick="clearUserSearch()" style="display:none;">
-                            <i class="fa fa-times-circle"></i>
+                            <i class="fa-solid fa-times-circle"></i>
                         </span>
                         <span class="user-search-count" id="userSearchCount"></span>
                     </div>
                 </div>
 
                 <span id="userLoadingTip" style="display:none; color:#999; font-size:13px;">
-                    <i class="fa fa-spinner fa-spin"></i> 加载中...
+                    <i class="fa-solid fa-spinner fa-spin"></i> 加载中...
                 </span>
                 <span id="userEmptyTip" style="display:none; color:#999; font-style:italic; font-size:13px;" th:text="#{ui.9732cb8c40}">
                     该角色暂无分配用户
@@ -212,11 +212,11 @@
                         <i class="fa fa-refresh"></i> 加载更多
                     </button>
                     <div id="loadingMore" style="display:none; color:#888; font-size:13px; margin-top:5px;">
-                        <i class="fa fa-spinner fa-spin"></i> 正在加载...
+                        <i class="fa-solid fa-spinner fa-spin"></i> 正在加载...
                     </div>
                 </div>
                 <div id="userNoMatchTip" style="display:none; padding:20px 0; text-align:center; color:#999; font-size:13px;">
-                    <i class="fa fa-search" style="font-size:24px; display:block; margin-bottom:6px; color:#ccc;"></i>
+                    <i class="fa-solid fa-search" style="font-size:24px; display:block; margin-bottom:6px; color:#ccc;"></i>
                     未找到匹配的用户
                 </div>
             </div>
@@ -272,7 +272,7 @@
             var html = '';
             roots.forEach(function(root) {
                 html += '<li class="tree-group">';
-                html += '<div class="tree-group-title"><i class="fa fa-th-list"></i>' + root.title + '</div>';
+                html += '<div class="tree-group-title"><i class="fa-solid fa-th-list"></i>' + root.title + '</div>';
                 html += '<div class="tree-group-body">';
                 html += renderMenuLevel(root.children);
                 html += '</div></li>';
@@ -293,14 +293,14 @@
                 if (hasKids && kidChecked) {
                     // 中间层：子分组标题 + 递归渲染子节点
                     html += '<li class="tree-item tree-sub-group">';
-                    html += '<div class="tree-sub-title"><i class="fa fa-folder-open"></i>' + node.title + '</div>';
+                    html += '<div class="tree-sub-title"><i class="fa-solid fa-folder-open"></i>' + node.title + '</div>';
                     html += '<div class="tree-sub-children">' + renderMenuLevel(node.children) + '</div>';
                     html += '</li>';
                 } else {
                     // 叶子节点（按钮权限、无下级菜单页面等）
                     var icon = node.checked
-                        ? '<i class="fa fa-check icon-check"></i>'
-                        : '<i class="fa fa-minus icon-perm"></i>';
+                        ? '<i class="fa-solid fa-check icon-check"></i>'
+                        : '<i class="fa-solid fa-minus icon-perm"></i>';
                     html += '<li class="tree-item">' + icon + node.title + '</li>';
                 }
             });
@@ -330,7 +330,7 @@
                     html += '<span class="dept-tag"><i class="fa fa-building-o"></i>' + node.title + '</span>';
                 } else {
                     // 未勾选的祖先节点，淡色展示作为路径提示
-                    html += '<span class="dept-ancestor"><i class="fa fa-angle-right"></i>' + node.title + '</span>';
+                    html += '<span class="dept-ancestor"><i class="fa-solid fa-angle-right"></i>' + node.title + '</span>';
                 }
                 if (node.children && node.children.length > 0) {
                     var inner = renderDeptLevel(node.children);
@@ -367,11 +367,11 @@
             var $btn  = $('#btnToggleMenus');
             if (menuListVisible) {
                 $wrap.slideUp(150);
-                $btn.html('<i class="fa fa-list"></i> 查看已分配菜单');
+                $btn.html('<i class="fa-solid fa-list"></i> 查看已分配菜单');
                 menuListVisible = false;
             } else {
                 $wrap.slideDown(150);
-                $btn.html('<i class="fa fa-list"></i> 收起菜单列表');
+                $btn.html('<i class="fa-solid fa-list"></i> 收起菜单列表');
                 menuListVisible = true;
                 if (!menuLoaded) { 
                     // 菜单树已经在页面加载时渲染，这里只需要标记为已加载
@@ -408,11 +408,11 @@
             var $btn  = $('#btnToggleUsers');
             if (userListVisible) {
                 $wrap.slideUp(150);
-                $btn.html('<i class="fa fa-users"></i> 查看已分配用户');
+                $btn.html('<i class="fa-solid fa-users"></i> 查看已分配用户');
                 userListVisible = false;
             } else {
                 $wrap.slideDown(150);
-                $btn.html('<i class="fa fa-users"></i> 收起用户列表');
+                $btn.html('<i class="fa-solid fa-users"></i> 收起用户列表');
                 userListVisible = true;
                 if (!userLoaded) { loadUserCards(); }
             }
@@ -605,7 +605,7 @@
                     '</div>',
                     '<div class="user-meta">',
                     '  <span><i class="fa fa-user-o" style="width:14px;color:#888"></i> ' + (loginName || '-') + '</span>',
-                    '  <span><i class="fa fa-phone"  style="width:14px;color:#888"></i> ' + (phonenumber || '-') + '</span>',
+                    '  <span><i class="fa-solid fa-phone"  style="width:14px;color:#888"></i> ' + (phonenumber || '-') + '</span>',
                     '  <span><i class="fa fa-envelope-o" style="width:14px;color:#888"></i> ' + (email || '-') + '</span>',
                     '</div>',
                     '</div>'

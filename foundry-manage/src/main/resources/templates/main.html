@@ -6,8 +6,9 @@
     <!--360浏览器优先以webkit内核解析-->
     <title th:text="#{ui.bb0721f109}">Foundry-boot管理系统 - 首页</title>
     <link rel="shortcut icon" href="/favicon.ico">
-    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
-    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css?v=6.7.2}" rel="stylesheet"/>
     <style>
         :root {
             --fg-bg: #080b16;
@@ -273,10 +274,10 @@
             </p>
             <div class="fg-actions">
                 <a href="#capabilities" class="fg-btn fg-btn-primary">
-                    <i class="fa fa-rocket"></i> 开始使用
+                    <i class="fa-solid fa-rocket"></i> 开始使用
                 </a>
                 <span class="fg-btn fg-btn-ghost">
-                    <i class="fa fa-tag"></i> 当前版本 v[[${version}]]
+                    <i class="fa-solid fa-tag"></i> 当前版本 v[[${version}]]
                 </span>
             </div>
 
@@ -293,42 +294,42 @@
         <h2 class="fg-section-title">平台能力 <small th:text="#{ui.9953aa2a01}">内置通用功能，开箱即用</small></h2>
         <div class="fg-grid-cards">
             <div class="fg-card">
-                <div class="fg-icon"><i class="fa fa-users"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-users"></i></div>
                 <h3 th:text="#{ui.7d94de1cdb}">用户管理</h3>
                 <p th:text="#{ui.ac8a85ed17}">统一管理后台用户，支持状态控制、部门归属与个人信息维护。</p>
             </div>
             <div class="fg-card">
-                <div class="fg-icon"><i class="fa fa-shield"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-shield"></i></div>
                 <h3 th:text="#{ui.86a1be00f6}">角色权限</h3>
                 <p th:text="#{ui.cf578a39d6}">基于角色的细粒度权限控制，支持菜单与按钮级授权和数据范围隔离。</p>
             </div>
             <div class="fg-card">
-                <div class="fg-icon"><i class="fa fa-sitemap"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-sitemap"></i></div>
                 <h3 th:text="#{ui.b77b4a76ff}">部门组织</h3>
                 <p th:text="#{ui.49493d643c}">树形组织架构管理，支持多层级部门与数据权限归属。</p>
             </div>
             <div class="fg-card">
-                <div class="fg-icon"><i class="fa fa-bars"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-bars"></i></div>
                 <h3 th:text="#{ui.156af3b3d1}">菜单配置</h3>
                 <p th:text="#{ui.23d736c393}">灵活配置菜单结构、路由地址与权限标识，后台可视化维护。</p>
             </div>
             <div class="fg-card">
-                <div class="fg-icon"><i class="fa fa-book"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-book"></i></div>
                 <h3 th:text="#{ui.ea75d9b9ce}">数据字典</h3>
                 <p th:text="#{ui.567ceda16e}">集中维护系统枚举数据，统一管理各业务模块的下拉选项与状态值。</p>
             </div>
             <a class="fg-card fg-card-link" th:href="@{/manage/system/config}">
-                <div class="fg-icon"><i class="fa fa-cogs"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-cogs"></i></div>
                 <h3 th:text="#{ui.9e4ab3933a}">参数设置 <i class="fa fa-external-link" style="font-size:12px;opacity:.7;margin-left:4px"></i></h3>
                 <p th:text="#{ui.84f232bca0}">系统运行参数统一配置，在线修改即时生效。登录页品牌、标语、能力列表也在此配置（参数键 login.*）。</p>
             </a>
             <div class="fg-card">
-                <div class="fg-icon"><i class="fa fa-bullhorn"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-bullhorn"></i></div>
                 <h3 th:text="#{ui.3163744dbe}">通知公告</h3>
                 <p th:text="#{ui.25b147b537}">发布系统通知与公告信息，支持按范围推送与阅读状态记录。</p>
             </div>
             <div class="fg-card">
-                <div class="fg-icon"><i class="fa fa-history"></i></div>
+                <div class="fg-icon"><i class="fa-solid fa-history"></i></div>
                 <h3 th:text="#{ui.cda84be2f6}">操作日志</h3>
                 <p th:text="#{ui.2d151aa10c}">完整记录登录日志与操作审计，便于安全追溯与问题排查。</p>
             </div>
@@ -339,15 +340,15 @@
     <section class="fg-section">
         <h2 class="fg-section-title">技术选型 <small th:text="#{ui.f8b0bcf78b}">成熟稳定的技术栈</small></h2>
         <div class="fg-tech">
-            <span class="fg-pill"><i class="fa fa-cube"></i> Spring Boot</span>
-            <span class="fg-pill"><i class="fa fa-shield"></i> Apache Shiro</span>
+            <span class="fg-pill"><i class="fa-solid fa-cube"></i> Spring Boot</span>
+            <span class="fg-pill"><i class="fa-solid fa-shield"></i> Apache Shiro</span>
             <span class="fg-pill"><i class="fa fa-file-code-o"></i> Thymeleaf</span>
-            <span class="fg-pill"><i class="fa fa-database"></i> MyBatis</span>
-            <span class="fg-pill"><i class="fa fa-plug"></i> Druid</span>
-            <span class="fg-pill"><i class="fa fa-bolt"></i> Fastjson</span>
+            <span class="fg-pill"><i class="fa-solid fa-database"></i> MyBatis</span>
+            <span class="fg-pill"><i class="fa-solid fa-plug"></i> Druid</span>
+            <span class="fg-pill"><i class="fa-solid fa-bolt"></i> Fastjson</span>
             <span class="fg-pill"><i class="fa fa-list-alt"></i> PageHelper</span>
             <span class="fg-pill"><i class="fa fa-html5"></i> Bootstrap</span>
-            <span class="fg-pill"><i class="fa fa-flag"></i> Font Awesome</span>
+            <span class="fg-pill"><i class="fa-solid fa-flag"></i> Font Awesome</span>
         </div>
     </section>
 
@@ -359,8 +360,9 @@
 
 </div>
 
-<script th:src="@{/js/jquery.min.js}"></script>
-<script th:src="@{/js/bootstrap.min.js}"></script>
+<script th:src="@{/js/jquery.min.js?v=3.8.0}"></script>
+<script th:src="@{/js/bootstrap.min.js?v=5.3.9}"></script>
+<script th:src="@{/js/bootstrap5-bridge.js?v=20261231}"></script>
 <script>
     (function () {
         // 1) Hero 鼠标跟随光晕

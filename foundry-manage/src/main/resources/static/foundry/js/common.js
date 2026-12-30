@@ -137,16 +137,16 @@ $(function() {
 	
     // tree 关键字搜索绑定
     if ($("#keyword").length > 0) {
-        $("#keyword").bind("focus", function focusKey(e) {
+        $("#keyword").on("focus", function focusKey(e) {
             if ($("#keyword").hasClass("empty")) {
                 $("#keyword").removeClass("empty");
             }
-        }).bind("blur", function blurKey(e) {
+        }).on("blur", function blurKey(e) {
             if ($("#keyword").val() === "") {
                 $("#keyword").addClass("empty");
             }
             $.tree.searchNode(e);
-        }).bind("input propertychange", $.tree.searchNode);
+        }).on("input propertychange", $.tree.searchNode);
     }
 	
     // tree表格树 展开/折叠
@@ -252,7 +252,7 @@ function createMenuItem(dataUrl, menuName, isRefresh) {
     var panelUrl = window.frameElement.getAttribute('data-id'),
     dataIndex = $.common.random(1, 100),
     flag = true;
-    if (dataUrl == undefined || $.trim(dataUrl).length == 0) return false;
+    if (dataUrl == undefined || dataUrl.trim().length == 0) return false;
     var topWindow = $(window.parent.document);
     // 选项卡菜单已存在
     $('.menuTab', topWindow).each(function() {
@@ -278,7 +278,7 @@ function createMenuItem(dataUrl, menuName, isRefresh) {
     });
     // 选项卡菜单不存在
     if (flag) {
-        var str = '<a href="javascript:;" class="active menuTab noactive" data-id="' + dataUrl + '" data-panel="' + panelUrl + '">' + menuName + ' <i class="fa fa-times-circle"></i></a>';
+        var str = '<a href="javascript:;" class="active menuTab noactive" data-id="' + dataUrl + '" data-panel="' + panelUrl + '">' + menuName + ' <i class="fa-solid fa-times-circle"></i></a>';
         $('.menuTab', topWindow).removeClass('active');
 
         // 添加选项卡对应的iframe

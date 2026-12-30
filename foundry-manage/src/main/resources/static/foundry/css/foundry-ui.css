@@ -341,7 +341,7 @@ label.error {
 	right: 42px;
 }
 
-.input-group input.error + label.error + .input-group-addon>i {
+.input-group input.error + label.error + .input-group-text>i {
 	color: #ed5565;
 }
 

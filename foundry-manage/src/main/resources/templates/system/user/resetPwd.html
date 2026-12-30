@@ -18,9 +18,9 @@
 				<div class="col-sm-8">
 					<div class="input-group">
                         <input class="form-control" type="password" name="password" id="password" placeholder="请输入重置密码" th:placeholder="#{ui.8d6fb0a0c8}" th:value="${@config.getKey('sys.user.initPassword')}">
-                        <span class="input-group-addon" title="重置密码,鼠标按下显示密码"
+                        <span class="input-group-text" title="重置密码,鼠标按下显示密码"
                             onmousedown="$('#password').attr('type','text')"
-                            onmouseup="$('#password').attr('type','password')"><i class="fa fa-key"></i></span>
+                            onmouseup="$('#password').attr('type','password')"><i class="fa-solid fa-key"></i></span>
                     </div>
 				</div>
 			</div>

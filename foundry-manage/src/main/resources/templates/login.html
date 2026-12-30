@@ -6,8 +6,9 @@
     <!-- 标题来自后台「登录页配置」 -->
     <title th:text="'Foundry-boot管理系统 - ' + ${loginTitle}">Foundry-boot管理系统 - 系统登录</title>
     <meta name="description" th:content="${loginBrand}">
-    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
-    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css?v=6.7.2}" rel="stylesheet"/>
     <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
     <link href="../static/css/login.min.css" th:href="@{/css/login.min.css}" rel="stylesheet"/>
     <link href="../static/foundry/css/foundry-ui.css" th:href="@{/foundry/css/foundry-ui.css?v=20261224}" rel="stylesheet"/>
@@ -71,7 +72,7 @@
             </div>
         </div>
         <div class="signup-footer">
-            <div class="pull-left">
+            <div class="float-start">
                 Copyright © 2027-2050 All Rights Reserved. <br>
             </div>
         </div>
@@ -79,7 +80,7 @@
 <script th:inline="javascript"> var ctx = [[@{/}]]; var captchaType = [[${captchaType}]]; var captchaEnabled = [[${captchaEnabled}]];</script>
 <!--[if lte IE 8]><script>window.location.href=ctx+'html/ie.html';</script><![endif]-->
 <!-- 全局js -->
-<script src="../static/js/jquery.min.js" th:src="@{/js/jquery.min.js}"></script>
+<script src="../static/js/jquery.min.js" th:src="@{/js/jquery.min.js?v=3.8.0}"></script>
 <script src="../static/ajax/libs/validate/jquery.validate.min.js" th:src="@{/ajax/libs/validate/jquery.validate.min.js}"></script>
 <script src="../static/ajax/libs/layer/layer.min.js" th:src="@{/ajax/libs/layer/layer.min.js}"></script>
 <script src="../static/ajax/libs/blockUI/jquery.blockUI.js" th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>

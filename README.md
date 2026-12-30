@@ -3,7 +3,7 @@
 
 ## 系统截图
 
-> 以下图片均为本地实际运行时的界面截图，原始文件位于 `docs/images/`。
+> 以下图片均为前端升级后（Bootstrap 5.3.9 / Font Awesome 6.7.2）本地实际运行时的界面截图，原始文件位于 `docs/images/`。
 
 <p align="center">
   <img src="docs/images/admin-dashboard.png" alt="管理后台首页" width="92%">
@@ -44,6 +44,39 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 ```
 
 依赖关系：`app → manage → core`，MySQL 驱动仅打包在 `foundry-app`。`groupId` 与 Java 包名沿用 `com.foundry`，仅根 `artifactId`/`<name>` 与目录名统一为 `foundry-boot`。
+
+## 前端技术栈升级（2026-12-31）
+
+后台前端已完成 **A 层（低风险库）+ B 层（Bootstrap 5 / Font Awesome 6）** 全面升级，所有静态资源均为本地化部署，无外网 CDN 依赖。
+
+### A 层：基础库升级
+
+| 库 | 升级前 | 升级后 | 说明 |
+|----|--------|--------|------|
+| jQuery | 3.7.1 | **3.8.0** | 3.x 最新安全补丁（修复 ReDoS），保留 jQuery 插件生态 |
+| jQuery Validation | 1.21.0 | **1.22.1** | 兼容 jQuery 4 验证体系，自定义中文消息与扩展规则保留 |
+| Layui | 2.8.18 | **2.14.0** | 修复 table/tree/layer XSS 与原型污染 |
+| bootstrap-table | 1.24.1 | **1.28.0** | 主库、中文语言包、mobile/export 及全部在用扩展同步升级 |
+| ECharts | 4.2.1 | **6.1.0** | 统一 `echarts.min.js`，监控图表能力升级 |
+| Summernote | 0.8.18 | **0.10.2** | 采用 `summernote-bs5` 构建，修复粘贴/拖放脚本执行风险 |
+| Select2 | 4.0.13 | **4.2.0** | 安全与无障碍修复，主题样式做兼容适配 |
+
+### B 层：Bootstrap 5 与 Font Awesome 6 迁移
+
+| 项目 | 升级前 | 升级后 |
+|------|--------|--------|
+| Bootstrap CSS / JS | 3.4.1（jQuery 插件） | **5.3.9**（原生组件 + 内置 Popper `bootstrap.bundle.min.js`） |
+| Font Awesome | 4.7.0 | **6.7.2 LTS**（`all.min.css` + `v4-font-face` + `v4-shims`；命中 v4 映射的图标保留官方 `.fa` 写法，其余迁移为 `.fa-solid`） |
+| 模板与自研 JS | `data-toggle` / `pull-right` / `col-xs-*` / `input-group-addon` | 批量迁移至 `data-bs-*` / `float-end` / `col-*` / `input-group-text` 等 BS5 原生写法 |
+| 图标选择器 | 451 个 FA4 图标 | **1390 个 FA6 图标**，新增按名称实时搜索 |
+| jQuery 废弃 API | `$.isArray` / `$.trim` / `.bind()` | 替换为 `Array.isArray` / `String.prototype.trim` / `.on()` |
+
+为保护既有后台业务与第三方插件（bootstrap-select、bootstrap-datetimepicker、bootstrap-fileinput、bootstrap-table-tree 等）不因一次性重写而失效，提供两个显式兼容层：
+
+- `css/bootstrap3-compat.css`：在 Bootstrap 5 之上补齐 BS3 组件类名（panel、well、navbar-default、btn-xs、label-*、col-xs-* 等）。
+- `js/bootstrap5-bridge.js`：将遗留 `data-*` 自动映射为 `data-bs-*`，为 jQuery 恢复 `$.fn.modal/tab/collapse/dropdown/tooltip/popover` 代理方法，并补回 bootstrap-table 1.28 移除的全局 `TABLE_EVENTS` 常量。
+
+> 弹窗内核 `layer 3.7.0` 与多标签 iframe 架构保持稳定，避免高风险交互重构；`docs/images/` 中的系统截图均采集自升级后的真实运行环境。
 
 ## 内置功能
 

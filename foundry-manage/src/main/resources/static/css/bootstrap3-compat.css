@@ -1,0 +1,127 @@
+/*!
+ * Bootstrap 3 → Bootstrap 5.3.9 Compatibility Layer
+ * 用于平滑承载遗留模板、自研 UI JS 与 Bootstrap 3 生态插件
+ * 加载顺序：bootstrap.min.css (5.3.9) → bootstrap3-compat.css → 业务样式
+ */
+:root{--bs3-border:#ddd;--bs3-muted:#777;--bs3-bg-default:#fff;--bs3-bg-inverse:#222}
+
+/* 按钮 */
+.btn-default{color:#333;background-color:#fff;border-color:#ccc}
+.btn-default:hover,.btn-default:focus{color:#333;background-color:#e6e6e6;border-color:#adadad}
+.btn-default.active,.btn-default:active{background-color:#e6e6e6;border-color:#adadad}
+.btn-xs{padding:1px 5px;font-size:12px;line-height:1.5;border-radius:3px}
+.btn-sm{font-size:12px}
+.pull-right{float:right!important}
+.pull-left{float:left!important}
+.center-block{display:block;margin-left:auto;margin-right:auto}
+
+/* 栅格：保留 BS3 col-xs-* 与可见性工具类 */
+.row{margin-left:-15px;margin-right:-15px}
+.col-xs-1,.col-xs-2,.col-xs-3,.col-xs-4,.col-xs-5,.col-xs-6,.col-xs-7,.col-xs-8,.col-xs-9,.col-xs-10,.col-xs-11,.col-xs-12{position:relative;min-height:1px;padding-left:15px;padding-right:15px;flex:0 0 auto;width:100%}
+@media(min-width:576px){.col-xs-1{width:8.33333333%}.col-xs-2{width:16.66666667%}.col-xs-3{width:25%}.col-xs-4{width:33.33333333%}.col-xs-5{width:41.66666667%}.col-xs-6{width:50%}.col-xs-7{width:58.33333333%}.col-xs-8{width:66.66666667%}.col-xs-9{width:75%}.col-xs-10{width:83.33333333%}.col-xs-11{width:91.66666667%}.col-xs-12{width:100%}}
+.hidden-xs,.hidden-sm,.hidden-md,.hidden-lg{display:none!important}
+@media(max-width:575.98px){.visible-xs{display:block!important}}
+@media(min-width:576px){.visible-xs{display:none!important}.hidden-xs{display:block!important}}
+@media(min-width:992px){.visible-lg{display:block!important}}
+@media(max-width:991.98px){.visible-lg{display:none!important}}
+@media(min-width:768px) and (max-width:991.98px){.visible-md{display:block!important}}
+@media(max-width:767.98px) and (min-width:576px){.visible-sm{display:block!important}}
+
+/* Panel → Card 兼容 */
+.panel{margin-bottom:20px;background-color:#fff;border:1px solid var(--bs3-border);border-radius:4px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.panel-default>.panel-heading{color:#333;background-color:#f5f5f5;border-color:#ddd}
+.panel-primary>.panel-heading{color:#fff;background-color:#337ab7;border-color:#2e6da4}
+.panel-info>.panel-heading{color:#31708f;background-color:#d9edf7;border-color:#bce8f1}
+.panel-warning>.panel-heading{color:#8a6d3b;background-color:#fcf8e3;border-color:#faebcc}
+.panel-danger>.panel-heading{color:#a94442;background-color:#f2dede;border-color:#ebccd1}
+.panel-success>.panel-heading{color:#3c763d;background-color:#dff0d8;border-color:#d6e9c6}
+.panel-heading{padding:10px 15px;border-bottom:1px solid var(--bs3-border);border-top-left-radius:3px;border-top-right-radius:3px}
+.panel-title{margin-top:0;margin-bottom:0;font-size:16px;color:inherit}
+.panel-body{padding:15px}
+.panel-footer{padding:10px 15px;background-color:#f5f5f5;border-top:1px solid var(--bs3-border)}
+.panel-group .panel{margin-bottom:5px}
+.panel-collapse>.panel-body{border-top:1px solid var(--bs3-border)}
+
+/* 表单 */
+.form-horizontal .form-group{margin-left:-15px;margin-right:-15px}
+.form-horizontal .form-group:before,.form-horizontal .form-group:after{content:" ";display:table;clear:both}
+.form-horizontal .control-label,.form-horizontal .col-sm-2.control-label,.form-horizontal .col-sm-3.control-label,.form-horizontal .col-sm-4.control-label{padding-top:7px;text-align:right}
+.form-group{margin-bottom:15px}
+.form-control{height:34px;font-size:14px}
+.form-control-static{min-height:34px;padding-top:7px;padding-bottom:7px;margin-bottom:0}
+.help-block{display:block;margin-top:5px;margin-bottom:10px;color:#737373;font-size:12px}
+.input-group-addon{padding:6px 12px;font-size:14px;color:#555;text-align:center;background-color:#eee;border:1px solid #ccc;border-radius:4px}
+.input-group .input-group-addon:first-child{border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.input-group .input-group-addon:last-child{border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.input-group-btn{position:relative;font-size:0;white-space:nowrap;display:flex}
+.input-group-btn>.btn{position:relative;border-radius:0}
+.input-group-btn:first-child>.btn{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:-1px}
+.input-group-btn:last-child>.btn{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-1px}
+.input-group>.form-control:first-child,.input-group>.input-group-addon:first-child,.input-group>.input-group-btn:first-child>.btn{border-top-right-radius:0;border-bottom-right-radius:0}
+.checkbox-inline,.radio-inline{position:relative;display:inline-block;padding-left:20px;margin-bottom:0;font-weight:400;vertical-align:middle;cursor:pointer;margin-right:10px}
+.checkbox-inline input[type=checkbox],.radio-inline input[type=radio]{position:absolute;margin-left:-20px;margin-top:3px}
+
+/* 导航条 */
+.navbar{position:relative;min-height:50px;margin-bottom:20px;border:1px solid transparent;border-radius:4px;display:flex;flex-wrap:wrap;align-items:center;padding:0 15px}
+.navbar-default{background-color:#f8f8f8;border-color:#e7e7e7}
+.navbar-inverse{background-color:#222;border-color:#080808}
+.navbar-fixed-top{position:fixed;right:0;left:0;top:0;z-index:1030;border-width:0 0 1px;border-radius:0}
+.navbar-static-top{z-index:1000;border-width:0 0 1px}
+.navbar-brand{float:left;height:50px;padding:15px 15px;font-size:18px;line-height:20px;display:flex;align-items:center}
+.navbar-default .navbar-brand{color:#777}
+.navbar-inverse .navbar-brand{color:#fff}
+.navbar-nav{display:flex;flex-direction:row;padding-left:0;margin:0;list-style:none}
+.navbar-nav>li>a{display:block;padding:15px 15px;line-height:20px;text-decoration:none}
+.navbar-default .navbar-nav>li>a{color:#777}
+.navbar-inverse .navbar-nav>li>a{color:#9d9d9d}
+.navbar-nav>li>a:hover,.navbar-nav>li>a:focus{color:#333;background-color:#eee}
+.navbar-inverse .navbar-nav>li>a:hover,.navbar-inverse .navbar-nav>li>a:focus{color:#fff;background-color:#080808}
+.navbar-form{padding:8px 15px;margin:6px -15px;border-top:1px solid transparent;border-bottom:1px solid transparent;display:flex;align-items:center;gap:6px}
+.navbar-right{margin-left:auto}
+.navbar-left{margin-right:auto}
+.navbar-toggle{display:none;position:relative;float:right;padding:9px 10px;margin-top:8px;margin-right:15px;margin-bottom:8px;background-color:transparent;border:1px solid #ddd;border-radius:4px}
+@media(max-width:767.98px){.navbar-toggle{display:block}.navbar-collapse.collapse{display:none!important}.navbar-collapse.collapse.in{display:block!important}}
+
+/* 标签 / 徽标 */
+.label{display:inline;padding:.2em .6em .3em;font-size:75%;font-weight:700;line-height:1;color:#fff;text-align:center;white-space:nowrap;vertical-align:baseline;border-radius:.25em}
+.label-default{background-color:#777}.label-primary{background-color:#337ab7}.label-info{background-color:#5bc0de}
+.label-success{background-color:#5cb85c}.label-warning{background-color:#f0ad4e}.label-danger{background-color:#d9534f}
+.badge{display:inline-block;min-width:10px;padding:3px 7px;font-size:12px;font-weight:700;line-height:1;color:#fff;text-align:center;vertical-align:middle;background-color:#777;border-radius:10px}
+
+/*  nav tabs / 列表 / 其他 BS3 组件 */
+.nav-tabs{border-bottom:1px solid #ddd;display:flex;flex-wrap:wrap;padding-left:0;margin-bottom:0;list-style:none}
+.nav-tabs>li{margin-bottom:-1px;position:relative}
+.nav-tabs>li>a{display:block;padding:10px 15px;margin-right:2px;line-height:1.42857143;border:1px solid transparent;border-radius:4px 4px 0 0;text-decoration:none;color:#337ab7}
+.nav-tabs>li.active>a,.nav-tabs>li.active>a:hover,.nav-tabs>li.active>a:focus{color:#555;background-color:#fff;border:1px solid #ddd;border-bottom-color:transparent;cursor:default}
+.nav-stacked{flex-direction:column}
+.nav-stacked>li+li{margin-top:2px;margin-left:0}
+.well{min-height:20px;padding:19px;margin-bottom:20px;background-color:#f5f5f5;border:1px solid #e3e3e3;border-radius:4px;box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}
+.thumbnail{display:block;padding:4px;margin-bottom:20px;line-height:1.42857143;background-color:#fff;border:1px solid #ddd;border-radius:4px}
+.breadcrumb{padding:8px 15px;margin-bottom:20px;list-style:none;background-color:#f5f5f5;border-radius:4px;display:flex;flex-wrap:wrap;gap:6px}
+.breadcrumb>li+li:before{content:"/\00a0";padding:0 5px;color:#ccc}
+.page-header{padding-bottom:9px;margin:20px 0 20px;border-bottom:1px solid #eee}
+.img-rounded{border-radius:6px}.img-thumbnail{padding:4px;background-color:#fff;border:1px solid #ddd;border-radius:4px}
+.list-group{padding-left:0;margin-bottom:20px;border-radius:4px}
+.list-group-item{position:relative;display:block;padding:10px 15px;margin-bottom:-1px;background-color:#fff;border:1px solid #ddd}
+.list-group-item:first-child{border-top-left-radius:4px;border-top-right-radius:4px}
+.list-group-item:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px}
+.dropdown-menu{min-width:160px;padding:5px 0;margin:2px 0 0;font-size:14px;list-style:none;background-color:#fff;border:1px solid rgba(0,0,0,.15);border-radius:4px;box-shadow:0 6px 12px rgba(0,0,0,.175)}
+.dropdown-menu>li>a{display:block;padding:3px 20px;clear:both;font-weight:400;line-height:1.42857143;color:#333;white-space:nowrap;text-decoration:none}
+.dropdown-menu>li>a:hover,.dropdown-menu>li>a:focus{color:#262626;background-color:#f5f5f5}
+.input-sm,.form-control.input-sm{height:30px;padding:5px 10px;font-size:12px;line-height:1.5;border-radius:3px}
+
+/* 侧栏垂直菜单：BS5 .nav 默认 flex-wrap，会使 BS3 侧栏 li 收缩导致用户卡片文字截断 */
+#side-menu,.nav-second-level,.nav-third-level{display:block;flex-wrap:nowrap}
+#side-menu>li,.nav-second-level>li,.nav-third-level>li{display:block;width:100%}
+
+/* BS5 默认 a{text-decoration:underline}，恢复 BS3 链接下划线行为 */
+a{text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+.btn,.btn:hover,.btn:focus,.captcha-img,.captcha-img:hover,.navbar a,.nav a,.sidebar-collapse a,.dropdown-menu a,.menuTab,a.menuItem{text-decoration:none}
+
+/* metisMenu 使用 BS3 的 .collapse.in，而 BS5 仅识别 .collapse.show；未兼容时菜单展开瞬间收缩 */
+.collapse.in,.collapsing.in{display:block!important}
+
+/* 遗留 glyphicon 字体兜底（用于 JS 动态拼接的类名） */
+@font-face{font-family:'Glyphicons Halflings';src:url('../fonts/glyphicons-halflings-regular.eot');src:url('../fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('../fonts/glyphicons-halflings-regular.woff2') format('woff2'),url('../fonts/glyphicons-halflings-regular.woff') format('woff'),url('../fonts/glyphicons-halflings-regular.ttf') format('truetype')}
+.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:400;line-height:1;-webkit-font-smoothing:antialiased}

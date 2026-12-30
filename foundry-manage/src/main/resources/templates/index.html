@@ -10,9 +10,10 @@
     <!-- 避免IE使用兼容模式 -->
  	<meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link th:href="@{/favicon.ico}" rel="shortcut icon"/>
-    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
     <link th:href="@{/css/jquery.contextMenu.min.css}" rel="stylesheet"/>
-    <link th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link th:href="@{/css/font-awesome.min.css?v=6.7.2}" rel="stylesheet"/>
     <link th:href="@{/css/animate.min.css}" rel="stylesheet"/>
     <link th:href="@{/css/style.min.css}" rel="stylesheet"/>
     <link th:href="@{/css/skins.css}" rel="stylesheet"/>
@@ -27,10 +28,10 @@
     <!--左侧导航开始-->
     <nav class="navbar-default navbar-static-side" role="navigation">
         <div class="nav-close">
-            <i class="fa fa-times-circle"></i>
+            <i class="fa-solid fa-times-circle"></i>
         </div>
         <a th:href="@{/manage/index}">
-            <li class="logo hidden-xs">
+            <li class="logo d-none d-sm-block">
                 <span class="logo-lg">Foundry</span>
             </li>
          </a>
@@ -40,13 +41,13 @@
             		<div class="user-panel">
             			<a class="menuItem noactive" title="个人中心" th:title="#{ui.409120b562}" th:href="@{/manage/system/user/profile}">
             				<div class="hide" th:text="个人中心"></div>
-					        <div class="pull-left image">
+					        <div class="float-start image">
 		                    	<img th:src="(${#strings.isEmpty(user.avatar)}) ? @{/img/profile.jpg} : @{${user.avatar}}" th:onerror="this.src='img/profile.jpg'" class="img-circle" alt="User Image">
 					        </div>
 				        </a>
-				        <div class="pull-left info">
+				        <div class="float-start info">
 				          <p>[[${user.loginName}]]</p>
-				          <a href="javascript:;"><i class="fa fa-circle text-success"></i> 在线</a>
+				          <a href="javascript:;"><i class="fa-solid fa-circle text-success"></i> 在线</a>
 				          <a th:href="@{/manage/logout}" style="padding-left:5px;"><i class="fa fa-sign-out text-danger"></i> 注销</a>
 				        </div>
 				    </div>
@@ -87,20 +88,20 @@
             <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
                 <div class="navbar-header">
                     <a class="navbar-minimalize minimalize-styl-2" style="color:#FFF;" href="javascript:;" title="收起菜单" th:title="#{ui.a918f96fef}">
-                    	<i class="fa fa-bars"></i>
+                    	<i class="fa-solid fa-bars"></i>
                     </a>
                 </div>
                 <ul class="nav navbar-top-links navbar-right welcome-message">
                     <li class="dropdown">
-                        <a href="javascript:void(0)" class="dropdown-toggle" data-toggle="dropdown" title="Language">
+                        <a href="javascript:void(0)" class="dropdown-toggle" data-bs-toggle="dropdown" title="Language">
                             <i class="fa fa-globe"></i> <span th:text="${adminLangLabel}">中文</span>
                         </a>
                         <ul class="dropdown-menu">
                             <li th:each="l : ${localeOptions}" th:classappend="${l.code == adminLang} ? 'active'"><a th:href="@{/manage/index(lang=${l.code})}" th:text="${l.label}"></a></li>
                         </ul>
                     </li>
-                    <li><a data-toggle="tooltip" data-trigger="hover" data-placement="bottom" title="锁定屏幕" href="javascript:;" id="lockScreen"><i class="fa fa-lock"></i> 锁屏</a></li>
-	                <li><a data-toggle="tooltip" data-trigger="hover" data-placement="bottom" title="全屏显示" href="javascript:;" id="fullScreen"><i class="fa fa-arrows-alt"></i> 全屏</a></li>
+                    <li><a data-bs-toggle="tooltip" data-trigger="hover" data-bs-placement="bottom" title="锁定屏幕" href="javascript:;" id="lockScreen"><i class="fa-solid fa-lock"></i> 锁屏</a></li>
+	                <li><a data-bs-toggle="tooltip" data-trigger="hover" data-bs-placement="bottom" title="全屏显示" href="javascript:;" id="fullScreen"><i class="fa fa-arrows-alt"></i> 全屏</a></li>
                     <li class="dropdown" id="noticeDropdown">
                         <a href="javascript:void(0)" class="dropdown-toggle" style="position:relative;" data-hover="dropdown">
                             <i class="fa fa-bell-o"></i> 消息
@@ -111,22 +112,22 @@
                                 <span style="font-size:13px;font-weight:600;color:#e8eefc;" th:text="#{ui.3163744dbe}">通知公告</span>
                                 <a href="javascript:void(0)" onclick="markAllRead()" class="mark-all-read" th:text="#{ui.1d1a68e1b7}">全部已读</a>
                             </li>
-                            <li id="noticeItems"><div style="padding:20px;text-align:center;color:#8b97b3;font-size:12px;"><i class="fa fa-spinner fa-spin"></i> 加载中...</div></li>
+                            <li id="noticeItems"><div style="padding:20px;text-align:center;color:#8b97b3;font-size:12px;"><i class="fa-solid fa-spinner fa-spin"></i> 加载中...</div></li>
                         </ul>
                     </li>
                     <li class="dropdown user-menu">
 						<a href="javascript:void(0)" class="dropdown-toggle" data-hover="dropdown">
 							<img th:src="(${#strings.isEmpty(user.avatar)}) ? @{/img/profile.jpg} : @{${user.avatar}}" th:onerror="this.src='img/profile.jpg'" class="user-image">
-							<span class="hidden-xs">[[${#strings.defaultString(user.userName, '-')}]]</span>
+							<span class="d-none d-sm-block">[[${#strings.defaultString(user.userName, '-')}]]</span>
 						</a>
 						<ul class="dropdown-menu">
 							<li class="mt5">
 								<a th:href="@{/manage/system/user/profile}" class="menuItem noactive">
-								<i class="fa fa-user"></i> 个人中心</a>
+								<i class="fa-solid fa-user"></i> 个人中心</a>
 							</li>
 							<li>
 								<a onclick="resetPwd()">
-								<i class="fa fa-key"></i> 修改密码</a>
+								<i class="fa-solid fa-key"></i> 修改密码</a>
 							</li>
 							<li>
 								<a onclick="switchSkin()">
@@ -134,7 +135,7 @@
 							</li>
 							<li>
 								<a onclick="toggleMenu()">
-								<i class="fa fa-toggle-off"></i> 横向菜单</a>
+								<i class="fa-solid fa-toggle-off"></i> 横向菜单</a>
 							</li>
 							<li class="divider"></li>
 							<li>
@@ -148,7 +149,7 @@
         </div>
         <div class="row content-tabs" th:classappend="${#bools.isFalse(tagsView)} ? |hide|">
             <button class="roll-nav roll-left tabLeft">
-                <i class="fa fa-backward"></i>
+                <i class="fa-solid fa-backward"></i>
             </button>
             <nav class="page-tabs menuTabs">
                 <div class="page-tabs-content">
@@ -156,7 +157,7 @@
                 </div>
             </nav>
             <button class="roll-nav roll-right tabRight">
-                <i class="fa fa-forward"></i>
+                <i class="fa-solid fa-forward"></i>
             </button>
             <a href="javascript:void(0);" class="roll-nav roll-right tabReload"><i class="fa fa-refresh"></i> 刷新</a>
         </div>
@@ -169,14 +170,15 @@
         </div>
 
         <div th:if="${footer}" class="footer">
-            <div class="pull-right">© [[${copyrightYear}]] Foundry Copyright </div>
+            <div class="float-end">© [[${copyrightYear}]] Foundry Copyright </div>
         </div>
     </div>
     <!--右侧部分结束-->
 </div>
 <!-- 全局js -->
-<script th:src="@{/js/jquery.min.js}"></script>
-<script th:src="@{/js/bootstrap.min.js}"></script>
+<script th:src="@{/js/jquery.min.js?v=3.8.0}"></script>
+<script th:src="@{/js/bootstrap.min.js?v=5.3.9}"></script>
+<script th:src="@{/js/bootstrap5-bridge.js?v=20261231}"></script>
 <script th:src="@{/js/plugins/metisMenu/jquery.metisMenu.js}"></script>
 <script th:src="@{/js/plugins/slimscroll/jquery.slimscroll.min.js}"></script>
 <script th:src="@{/js/jquery.contextMenu.min.js}"></script>
@@ -306,7 +308,7 @@ $(function() {
 			layer.close(index);
 		});
 	}
-	$("[data-toggle='tooltip']").tooltip();
+	$("[data-bs-toggle='tooltip']").tooltip();
 	/* 页面加载时拉取公告 */
 	loadNoticeTop();
 });
@@ -319,7 +321,7 @@ function loadNoticeTop() {
 		dataType: "json",
 		success: function(res) {
 			if (res.code !== 0 || !res.data || res.data.length === 0) {
-				$("#noticeItems").html('<div style="padding:24px;text-align:center;color:#8b97b3;font-size:12px;"><i class=\"fa fa-inbox\"></i><br>暂无公告</div>');
+				$("#noticeItems").html('<div style="padding:24px;text-align:center;color:#8b97b3;font-size:12px;"><i class=\"fa-solid fa-inbox\"></i><br>暂无公告</div>');
 				return;
 			}
 			var list = res.data;
@@ -395,7 +397,7 @@ function previewNotice(noticeId) {
 			layero.css({ 'border-radius': '0', 'border': 'none' });
 			layero.find('.layui-layer-content').css({ 'border-radius': '0' });
 			// 悬浮关闭按钮，紧贴面板左边缘外侧
-			var $btn = $('<button id="noticeCloseBtn" style="position:fixed;top:20px;right:608px;width:34px;height:34px;border-radius:50%;background:#0e1628;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer;font-size:13px;color:#9fb0cf;line-height:1;z-index:19891017;transition:all 0.18s;"><i class="fa fa-times"></i></button>');
+			var $btn = $('<button id="noticeCloseBtn" style="position:fixed;top:20px;right:608px;width:34px;height:34px;border-radius:50%;background:#0e1628;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 16px rgba(0,0,0,.45);cursor:pointer;font-size:13px;color:#9fb0cf;line-height:1;z-index:19891017;transition:all 0.18s;"><i class="fa-solid fa-times"></i></button>');
 			$btn.hover(
 				function(){ $(this).css({'background':'rgba(31,209,176,.16)','color':'#fff','border-color':'rgba(31,209,176,.5)'}); },
 				function(){ $(this).css({'background':'#0e1628','color':'#9fb0cf','border-color':'rgba(255,255,255,.14)'}); }

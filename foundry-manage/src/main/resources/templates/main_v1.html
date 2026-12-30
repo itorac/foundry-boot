@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="#{ui.b2cd8b296f}">Foundry-boot管理系统 - 统计</title>
     <link rel="shortcut icon" href="/favicon.ico">
-    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
-    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css?v=6.7.2}" rel="stylesheet"/>
     <link href="../static/css/animate.min.css" th:href="@{/css/animate.min.css}" rel="stylesheet"/>
     <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
 </head>
@@ -18,12 +19,12 @@
             <div class="col-sm-3">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <span class="label label-success pull-right" th:text="#{ui.e42b99d599}">月</span>
+                        <span class="label label-success float-end" th:text="#{ui.e42b99d599}">月</span>
                         <h5 th:text="#{ui.6c2fb35be5}">收入</h5>
                     </div>
                     <div class="ibox-content">
                         <h1 class="no-margins">40 886,200</h1>
-                        <div class="stat-percent font-bold text-success">98% <i class="fa fa-bolt"></i>
+                        <div class="stat-percent font-bold text-success">98% <i class="fa-solid fa-bolt"></i>
                         </div>
                         <small th:text="#{ui.d00a676b6a}">总收入</small>
                     </div>
@@ -32,7 +33,7 @@
             <div class="col-sm-3">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <span class="label label-info pull-right">全年</span>
+                        <span class="label label-info float-end">全年</span>
                         <h5 th:text="#{ui.4c117f2037}">订单</h5>
                     </div>
                     <div class="ibox-content">
@@ -46,7 +47,7 @@
             <div class="col-sm-3">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <span class="label label-primary pull-right">今天</span>
+                        <span class="label label-primary float-end">今天</span>
                         <h5 th:text="#{ui.852da3f79a}">访客</h5>
                     </div>
                     <div class="ibox-content">
@@ -60,7 +61,7 @@
             <div class="col-sm-3">
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
-                        <span class="label label-danger pull-right">最近一个月</span>
+                        <span class="label label-danger float-end">最近一个月</span>
                         <h5 th:text="#{ui.7166ec2eff}">活跃用户</h5>
                     </div>
                     <div class="ibox-content">
@@ -78,7 +79,7 @@
                 <div class="ibox float-e-margins">
                     <div class="ibox-title">
                         <h5 th:text="#{ui.4c117f2037}">订单</h5>
-                        <div class="pull-right">
+                        <div class="float-end">
                             <div class="btn-group">
                                 <button type="button" class="btn btn-xs btn-white active" th:text="#{ui.249aba7632}">天</button>
                                 <button type="button" class="btn btn-xs btn-white" th:text="#{ui.e42b99d599}">月</button>
@@ -116,7 +117,7 @@
                                     <li>
                                         <h2 class="no-margins ">9,180</h2>
                                         <small th:text="#{ui.87f7144520}">最近一个月销售额</small>
-                                        <div class="stat-percent">22% <i class="fa fa-bolt text-navy"></i>
+                                        <div class="stat-percent">22% <i class="fa-solid fa-bolt text-navy"></i>
                                         </div>
                                         <div class="progress progress-mini">
                                             <div style="width: 22%;" class="progress-bar"></div>
@@ -137,10 +138,10 @@
                         <h5 th:text="#{ui.3dd2adcadf}">用户项目列表</h5>
                         <div class="ibox-tools">
                             <a class="collapse-link">
-                                <i class="fa fa-chevron-up"></i>
+                                <i class="fa-solid fa-chevron-up"></i>
                             </a>
                             <a class="close-link">
-                                <i class="fa fa-times"></i>
+                                <i class="fa-solid fa-times"></i>
                             </a>
                         </div>
                     </div>
@@ -212,8 +213,9 @@
          </div>
       </div>
     </div>
-    <script th:src="@{/js/jquery.min.js}"></script>
-    <script th:src="@{/js/bootstrap.min.js}"></script>
+    <script th:src="@{/js/jquery.min.js?v=3.8.0}"></script>
+    <script th:src="@{/js/bootstrap.min.js?v=5.3.9}"></script>
+<script th:src="@{/js/bootstrap5-bridge.js?v=20261231}"></script>
     <script th:src="@{/ajax/libs/flot/jquery.flot.js}"></script>
     
     <th:block th:include="include :: sparkline-js" />

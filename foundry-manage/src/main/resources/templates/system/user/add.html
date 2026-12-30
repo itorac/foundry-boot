@@ -24,7 +24,7 @@
                         <div class="col-sm-8">
                             <div class="input-group">
                             	<input name="deptName" onclick="selectDeptTree()" id="treeName" type="text" placeholder="请选择归属部门" th:placeholder="#{ui.1e1df7d681}" class="form-control">
-                                <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                                <span class="input-group-text"><i class="fa-solid fa-search"></i></span>
                             </div>
                         </div>
                     </div>
@@ -37,7 +37,7 @@
                         <div class="col-sm-8">
                             <div class="input-group">
                                 <input id="phonenumber" name="phonenumber" placeholder="请输入手机号码" th:placeholder="#{ui.ff95a4ee0c}" class="form-control" type="text" maxlength="11">
-                                <span class="input-group-addon"><i class="fa fa-mobile"></i></span>
+                                <span class="input-group-text"><i class="fa fa-mobile"></i></span>
                             </div>
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                         <div class="col-sm-8">
                             <div class="input-group">
                                 <input id="email" name="email" class="form-control email" type="text" maxlength="50" placeholder="请输入邮箱" th:placeholder="#{ui.dbf6d02ab9}">
-                                <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
                             </div>
                         </div>
                     </div>
@@ -69,9 +69,9 @@
                         <div class="col-sm-8">
                             <div class="input-group">
                                 <input id="password" name="password" placeholder="请输入登录密码" th:placeholder="#{ui.209f2b8e91}" class="form-control" type="password" th:value="${@config.getKey('sys.user.initPassword')}" required>
-                                <span class="input-group-addon" title="登录密码,鼠标按下显示密码"
+                                <span class="input-group-text" title="登录密码,鼠标按下显示密码"
                                     onmousedown="$('#password').attr('type','text')"
-                                    onmouseup="$('#password').attr('type','password')"><i class="fa fa-key"></i></span>
+                                    onmouseup="$('#password').attr('type','password')"><i class="fa-solid fa-key"></i></span>
                             </div>
                         </div>
                     </div>
@@ -103,8 +103,8 @@
             <div class="row">
             	<div class="col-sm-12">
                     <div class="form-group">
-                        <label class="col-xs-2 control-label">角色：</label>
-                        <div class="col-xs-10">
+                        <label class="col-2 control-label">角色：</label>
+                        <div class="col-10">
                             <label th:each="role:${roles}" class="check-box">
 								<input name="role" type="checkbox" th:value="${role.roleId}" th:text="${role.roleName}" th:disabled="${role.status == '1'}">
 							</label>
@@ -116,8 +116,8 @@
             <div class="row">
                 <div class="col-sm-12">
                     <div class="form-group">
-                        <label class="col-xs-2 control-label">备注：</label>
-                        <div class="col-xs-10">
+                        <label class="col-2 control-label">备注：</label>
+                        <div class="col-10">
                             <textarea name="remark" maxlength="500" class="form-control" rows="3"></textarea>
                         </div>
                     </div>
@@ -128,8 +128,8 @@
       
     <div class="row">
         <div class="col-sm-offset-5 col-sm-10">
-            <button type="button" class="btn btn-sm btn-primary" onclick="submitHandler()"><i class="fa fa-check"></i>保 存</button>&nbsp;
-            <button type="button" class="btn btn-sm btn-danger" onclick="closeItem()"><i class="fa fa-reply-all"></i>关 闭 </button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="submitHandler()"><i class="fa-solid fa-check"></i>保 存</button>&nbsp;
+            <button type="button" class="btn btn-sm btn-danger" onclick="closeItem()"><i class="fa-solid fa-reply-all"></i>关 闭 </button>
         </div>
     </div>
 	<th:block th:include="include :: footer" />
@@ -218,7 +218,7 @@
         	var treeId = $("#treeId").val();
         	var deptId = $.common.isEmpty(treeId) ? "100" : $("#treeId").val();
         	var url = ctx + "manage/system/user/selectDeptTree/" + deptId;
-            var btn = ['<i class="fa fa-check"></i> 确认', '<i class="fa fa-trash-o"></i> 清除', '<i class="fa fa-close"></i> 关闭'];
+            var btn = ['<i class="fa-solid fa-check"></i> 确认', '<i class="fa fa-trash-o"></i> 清除', '<i class="fa fa-close"></i> 关闭'];
 			var options = {
 				title: t('选择部门'),
 				width: "380",

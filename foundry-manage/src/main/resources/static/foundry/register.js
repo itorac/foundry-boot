@@ -48,7 +48,7 @@ function register() {
 }
 
 function validateRule() {
-    var icon = "<i class='fa fa-times-circle'></i> ";
+    var icon = "<i class='fa-solid fa-times-circle'></i> ";
     $("#registerForm").validate({
         rules: {
             username: {

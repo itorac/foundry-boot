@@ -213,9 +213,9 @@ var table = {
                 // 在表格体渲染完成，并在 DOM 中可见后触发（事件）
                 $(optionsIds).on("post-body.bs.table", function (e, args) {
                     // 浮动提示框特效
-                    $(".table [data-toggle='tooltip']").tooltip();
+                    $(".table [data-bs-toggle='tooltip']").tooltip();
                     // 气泡弹出框特效
-                    $('.table [data-toggle="popover"]').popover();
+                    $('.table [data-bs-toggle="popover"]').popover();
                 });
                 // 选中、取消、全部选中、全部取消（事件）
                 $(optionsIds).on("check.bs.table check-all.bs.table uncheck.bs.table uncheck-all.bs.table", function (e, rowsAfter, rowsBefore) {
@@ -321,7 +321,7 @@ var table = {
                     _value = _value.replace(/\"/g,"&quot;");
                     var actions = [];
                     actions.push($.common.sprintf('<input style="opacity: 0;position: absolute;z-index:-1" type="text" value="%s"/>', _value));
-                    actions.push($.common.sprintf('<a href="###" class="tooltip-show" data-toggle="tooltip" data-target="%s" title="%s">%s</a>', _target, _value, _text));
+                    actions.push($.common.sprintf('<a href="###" class="tooltip-show" data-bs-toggle="tooltip" data-bs-target="%s" title="%s">%s</a>', _target, _value, _text));
                     return actions.join('');
                 } else {
                     _text = _value;
@@ -332,8 +332,8 @@ var table = {
             dropdownToggle: function (value) {
                 var actions = [];
                 actions.push('<div class="btn-group">');
-                actions.push('<button type="button" class="btn btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false">');
-                actions.push('<i class="fa fa-cog"></i>&nbsp;<span class="fa fa-chevron-down"></span></button>');
+                actions.push('<button type="button" class="btn btn-xs dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">');
+                actions.push('<i class="fa-solid fa-cog"></i>&nbsp;<span class="fa-solid fa-chevron-down"></span></button>');
                 actions.push('<ul class="dropdown-menu">');
                 actions.push(value.replace(/<a/g,"<li><a").replace(/<\/a>/g,"</a></li>"));
                 actions.push('</ul>');
@@ -351,7 +351,7 @@ var table = {
                 // blank or self
                 var _target = $.common.isEmpty(target) ? 'self' : target;
                 if ($.common.isNotEmpty(value)) {
-                    return $.common.sprintf("<img class='img-circle img-xs' data-height='%s' data-width='%s' data-target='%s' src='%s'/>", height, width, _target, value);
+                    return $.common.sprintf("<img class='img-circle img-xs' data-height='%s' data-width='%s' data-bs-target='%s' src='%s'/>", height, width, _target, value);
                 } else {
                     return $.common.nullToStr(value);
                 }
@@ -422,7 +422,7 @@ var table = {
                     shade: 0.3,
                     title: '导入' + table.options.modalName + '数据',
                     content: $('#' + currentId).html(),
-                    btn: ['<i class="fa fa-check"></i> 导入', '<i class="fa fa-remove"></i> 取消'],
+                    btn: ['<i class="fa-solid fa-check"></i> 导入', '<i class="fa fa-remove"></i> 取消'],
                     // 弹层外区域关闭
                     shadeClose: true,
                     btn1: function(index, layero) {
@@ -509,7 +509,7 @@ var table = {
             affectedRowIds: function(rows) {
                 var column = $.common.isEmpty(table.options.uniqueId) ? table.options.columns[1].field : table.options.uniqueId;
                 var rowIds;
-                if ($.isArray(rows)) {
+                if (Array.isArray(rows)) {
                     rowIds = $.map(rows, function(row) {
                         return $.common.getItemField(row, column);
                     });
@@ -686,7 +686,7 @@ var table = {
                 if (typeof table.options.onLoadSuccess == "function") {
                     table.options.onLoadSuccess(data);
                 }
-                $(".table [data-toggle='tooltip']").tooltip();
+                $(".table [data-bs-toggle='tooltip']").tooltip();
             },
         },
         // 表单封装处理
@@ -891,7 +891,7 @@ var table = {
                 var _title = $.common.isEmpty(options.title) ? "系统窗口" : options.title; 
                 var _width = $.common.isEmpty(options.width) ? "800" : options.width; 
                 var _height = $.common.isEmpty(options.height) ? ($(window).height() - 50) : options.height;
-                var _btn = ['<i class="fa fa-check"></i> 确认', '<i class="fa fa-close"></i> 关闭'];
+                var _btn = ['<i class="fa-solid fa-check"></i> 确认', '<i class="fa fa-close"></i> 关闭'];
                 // 如果是移动端，就使用自适应大小弹窗
                 if ($.common.isMobile()) {
                     _width = 'auto';
@@ -1440,7 +1440,7 @@ var table = {
                     data: options.data
                 };
                 $.get(options.url, function(data) {
-                    if (!$.isArray(data)) {
+                    if (!Array.isArray(data)) {
                         data = [];
                     }
                     var treeId = $("#treeId").val();

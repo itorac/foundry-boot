@@ -20,25 +20,25 @@
                         <p><a href="javascript:avatar()">修改头像</a></p>
                     </div>
                     <ul class="list-group list-group-striped">
-                        <li class="list-group-item"><i class="fa fa-user"></i>
+                        <li class="list-group-item"><i class="fa-solid fa-user"></i>
                             <b class="font-noraml" th:text="#{ui.cb2a808387}">登录名称：</b>
-                            <p class="pull-right">[[${user.loginName}]]</p>
+                            <p class="float-end">[[${user.loginName}]]</p>
                         </li>
-                        <li class="list-group-item"><i class="fa fa-phone"></i>
+                        <li class="list-group-item"><i class="fa-solid fa-phone"></i>
                             <b  class="font-noraml" th:text="#{ui.67d939e681}">手机号码：</b>
-                            <p class="pull-right">[[${user.phonenumber}]]</p>
+                            <p class="float-end">[[${user.phonenumber}]]</p>
                         </li>
                         <li class="list-group-item" th:if="${user.dept?.deptName != null}"><i class="fa fa-group"></i>
                             <b  class="font-noraml" th:text="#{ui.9f28697c3c}">所属部门：</b>
-                            <p class="pull-right" style="overflow: hidden; white-space: nowrap; text-overflow: ellipsis;width:120px;">[[${user.dept?.deptName}]]</p>
+                            <p class="float-end" style="overflow: hidden; white-space: nowrap; text-overflow: ellipsis;width:120px;">[[${user.dept?.deptName}]]</p>
                         </li>
                         <li class="list-group-item"><i class="fa fa-envelope-o"></i>
                             <b  class="font-noraml" th:text="#{ui.eccfc94958}">邮箱地址：</b>
-                            <p class="pull-right" th:title="${user.email}">[[${#strings.abbreviate(user.email, 16)}]]</p>
+                            <p class="float-end" th:title="${user.email}">[[${#strings.abbreviate(user.email, 16)}]]</p>
                         </li>
                         <li class="list-group-item"><i class="fa fa-calendar"></i>
                             <b  class="font-noraml" th:text="#{ui.312f45014a}">创建时间：</b>
-                            <p class="pull-right">[[${#dates.format(user.createTime, 'yyyy-MM-dd')}]]</p>
+                            <p class="float-end">[[${#dates.format(user.createTime, 'yyyy-MM-dd')}]]</p>
                         </li>
                     </ul>
                 </div>
@@ -53,8 +53,8 @@
                 <div class="ibox-content">
                     <div class="nav-tabs-custom">
                         <ul class="nav nav-tabs">
-                            <li class="active"><a href="#user_info" data-toggle="tab" aria-expanded="true" th:text="#{ui.780989ceb5}">基本资料</a></li>
-                            <li><a href="#modify_password" data-toggle="tab" aria-expanded="false">修改密码</a></li>
+                            <li class="active"><a href="#user_info" data-bs-toggle="tab" aria-expanded="true" th:text="#{ui.780989ceb5}">基本资料</a></li>
+                            <li><a href="#modify_password" data-bs-toggle="tab" aria-expanded="false">修改密码</a></li>
                         </ul>
                         <div class="tab-content">
                             <!--用户信息-->
@@ -95,8 +95,8 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="col-sm-offset-2 col-sm-10">
-                                            <button type="button" class="btn btn-sm btn-primary" onclick="submitUserInfo()"><i class="fa fa-check"></i>保 存</button>&nbsp;
-                                            <button type="button" class="btn btn-sm btn-danger" onclick="closeItem()"><i class="fa fa-reply-all"></i>关 闭 </button>
+                                            <button type="button" class="btn btn-sm btn-primary" onclick="submitUserInfo()"><i class="fa-solid fa-check"></i>保 存</button>&nbsp;
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="closeItem()"><i class="fa-solid fa-reply-all"></i>关 闭 </button>
                                         </div>
                                     </div>
                                 </form>
@@ -118,10 +118,10 @@
                                             <th:block th:with="chrtype=${@config.getKey('sys.account.chrtype')}"> 
 						                        <th:block th:if="${chrtype != '0'}">
 						                            <span class="help-block m-b-none">
-								                        <th:block th:if="${chrtype == '1'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码只能为0-9数字 </th:block>
-								                        <th:block th:if="${chrtype == '2'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码只能为a-z和A-Z字母</th:block>
-								                        <th:block th:if="${chrtype == '3'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字）</th:block>
-								                        <th:block th:if="${chrtype == '4'}"><i class="fa fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字，特殊字符!@#$%^&*()-=_+）</th:block>
+								                        <th:block th:if="${chrtype == '1'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码只能为0-9数字 </th:block>
+								                        <th:block th:if="${chrtype == '2'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码只能为a-z和A-Z字母</th:block>
+								                        <th:block th:if="${chrtype == '3'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字）</th:block>
+								                        <th:block th:if="${chrtype == '4'}"><i class="fa-solid fa-info-circle" style="color: red;"></i>  密码必须包含（字母，数字，特殊字符!@#$%^&*()-=_+）</th:block>
 						                            </span>
                                                 </th:block>
 						                    </th:block>
@@ -135,8 +135,8 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="col-sm-offset-2 col-sm-10">
-                                            <button type="button" class="btn btn-sm btn-primary" onclick="submitChangPassword()"><i class="fa fa-check"></i>保 存</button>&nbsp;
-                                            <button type="button" class="btn btn-sm btn-danger" onclick="closeItem()"><i class="fa fa-reply-all"></i>关 闭 </button>
+                                            <button type="button" class="btn btn-sm btn-primary" onclick="submitChangPassword()"><i class="fa-solid fa-check"></i>保 存</button>&nbsp;
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="closeItem()"><i class="fa-solid fa-reply-all"></i>关 闭 </button>
                                         </div>
                                     </div>
                                 </form>

@@ -38,7 +38,7 @@
 								<input type="text" class="time-input" id="endTime" placeholder="结束时间" th:placeholder="#{ui.f782779e8b}"/>
 							</li>
 							<li>
-								<a class="btn btn-primary btn-rounded btn-sm" onclick="searchPre()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="searchPre()"><i class="fa-solid fa-search"></i>&nbsp;搜索</a>
 								<a class="btn btn-warning btn-rounded btn-sm" onclick="resetPre()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
 							</li>
 						</ul>
@@ -54,7 +54,7 @@
 	                <i class="fa fa-trash"></i> 清空
 	            </a>
 	            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="monitor:operlog:export">
-		            <i class="fa fa-download"></i> 导出
+		            <i class="fa-solid fa-download"></i> 导出
 		        </a>
 	        </div>
 	        
@@ -155,7 +155,7 @@
 		            align: 'center',
 		            formatter: function(value, row, index) {
 		                var actions = [];
-		                actions.push('<a class="btn btn-warning btn-xs ' + detailFlag + '" href="javascript:void(0)" onclick="$.operate.detail(\'' + row.operId + '\')"><i class="fa fa-search"></i>详细</a>');
+		                actions.push('<a class="btn btn-warning btn-xs ' + detailFlag + '" href="javascript:void(0)" onclick="$.operate.detail(\'' + row.operId + '\')"><i class="fa-solid fa-search"></i>详细</a>');
 		                return actions.join('');
 		            }
 		        }]

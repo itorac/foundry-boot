@@ -13,7 +13,7 @@
 		<div class="row">
 			<div class="col-sm-12">
 				<div class="config-tip">
-					<i class="fa fa-info-circle"></i>
+					<i class="fa-solid fa-info-circle"></i>
 					<span><b>登录页文案配置：</b>在这里搜索参数键 <code>login.brand</code>（品牌名）、<code>login.slogan</code>（标语）、<code>login.capabilities</code>（能力列表，每行一条）；英文版在键名后加 <code>.en</code>。修改后无需重启，刷新登录页即可生效。</span>
 				</div>
 			</div>
@@ -40,7 +40,7 @@
 								<input type="text" class="time-input" id="endTime" placeholder="结束时间" th:placeholder="#{ui.f782779e8b}" name="params[endTime]"/>
 							</li>
 							<li>
-								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa-solid fa-search"></i>&nbsp;搜索</a>
 								<a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
 							</li>
 						</ul>
@@ -50,7 +50,7 @@
 			
 	        <div class="btn-group-sm" id="toolbar" role="group">
 		        <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="system:config:add">
-		            <i class="fa fa-plus"></i> 新增
+		            <i class="fa-solid fa-plus"></i> 新增
 		        </a>
 		        <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="system:config:edit">
 		            <i class="fa fa-edit"></i> 修改
@@ -59,7 +59,7 @@
 		            <i class="fa fa-remove"></i> 删除
 		        </a>
 		        <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="system:config:export">
-		            <i class="fa fa-download"></i> 导出
+		            <i class="fa-solid fa-download"></i> 导出
 		        </a>
 		        <a class="btn btn-danger" onclick="refreshCache()" shiro:hasPermission="system:config:remove">
 		            <i class="fa fa-refresh"></i> 刷新缓存

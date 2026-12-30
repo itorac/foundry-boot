@@ -47,7 +47,7 @@ $(function() {
 
 });
 
-$(window).bind("load resize", function() {
+$(window).on("load resize", function() {
     isMobile = $.common.isMobile() || $(window).width() < 769;
     if (isMobile) {
         $('body').addClass('canvas-menu');
@@ -291,7 +291,7 @@ $(function() {
         // 获取标识数据
         var dataUrl = $(this).attr('href'),
         dataIndex = $(this).data('index'),
-        menuName = $.common.escapeHtml($(this).data('title') || $.trim($(this).text())),
+        menuName = $.common.escapeHtml($(this).data('title') || $(this).text().trim()),
         isRefresh = $(this).data("refresh"),
         flag = true;
 
@@ -306,7 +306,7 @@ $(function() {
             $(this).parent("li").addClass("selected");
         }
         setIframeUrl(dataUrl);
-        if (dataUrl == undefined || $.trim(dataUrl).length == 0) return false;
+        if (dataUrl == undefined || dataUrl.trim().length == 0) return false;
 
         // 选项卡菜单已存在
         $('.menuTab').each(function() {
@@ -331,7 +331,7 @@ $(function() {
         });
         // 选项卡菜单不存在
         if (flag) {
-            var str = '<a href="javascript:;" class="active menuTab" data-id="' + dataUrl + '">' + menuName + ' <i class="fa fa-times-circle"></i></a>';
+            var str = '<a href="javascript:;" class="active menuTab" data-id="' + dataUrl + '">' + menuName + ' <i class="fa-solid fa-times-circle"></i></a>';
             $('.menuTab').removeClass('active');
 
             // 添加选项卡对应的iframe
