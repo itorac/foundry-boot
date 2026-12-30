@@ -15,8 +15,13 @@
 .pull-left{float:left!important}
 .center-block{display:block;margin-left:auto;margin-right:auto}
 
-/* 栅格：保留 BS3 col-xs-* 与可见性工具类 */
-.row{margin-left:-15px;margin-right:-15px}
+/* 栅格：BS3 .row 为块级 clearfix + float 列；BS5 .row 的 flex + .row>*{width:100%}
+   会导致查询区与左侧树等高拉伸（大片空白）及页签栏按钮错位，这里恢复 BS3 语义 */
+.row{display:block;flex-wrap:nowrap;margin-left:-15px;margin-right:-15px}
+.row:before,.row:after{content:" ";display:table;clear:both}
+.row>[class*="col-"]{float:left;flex:none}
+.content-tabs>*{padding-left:0;padding-right:0}
+/* 保留 BS3 col-xs-* 与可见性工具类 */
 .col-xs-1,.col-xs-2,.col-xs-3,.col-xs-4,.col-xs-5,.col-xs-6,.col-xs-7,.col-xs-8,.col-xs-9,.col-xs-10,.col-xs-11,.col-xs-12{position:relative;min-height:1px;padding-left:15px;padding-right:15px;flex:0 0 auto;width:100%}
 @media(min-width:576px){.col-xs-1{width:8.33333333%}.col-xs-2{width:16.66666667%}.col-xs-3{width:25%}.col-xs-4{width:33.33333333%}.col-xs-5{width:41.66666667%}.col-xs-6{width:50%}.col-xs-7{width:58.33333333%}.col-xs-8{width:66.66666667%}.col-xs-9{width:75%}.col-xs-10{width:83.33333333%}.col-xs-11{width:91.66666667%}.col-xs-12{width:100%}}
 .hidden-xs,.hidden-sm,.hidden-md,.hidden-lg{display:none!important}

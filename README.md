@@ -73,7 +73,7 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 
 为保护既有后台业务与第三方插件（bootstrap-select、bootstrap-datetimepicker、bootstrap-fileinput、bootstrap-table-tree 等）不因一次性重写而失效，提供两个显式兼容层：
 
-- `css/bootstrap3-compat.css`：在 Bootstrap 5 之上补齐 BS3 组件类名、form-horizontal float 栅格、链接下划线与 metisMenu `.collapse.in` 折叠兼容。
+- `css/bootstrap3-compat.css`：在 Bootstrap 5 之上恢复 BS3 `.row` 块级 clearfix + float 栅格（消除查询区与表格大片空白、页签栏按钮错位），并补齐组件类名、链接下划线与 metisMenu `.collapse.in` 折叠兼容。
 - `js/bootstrap5-bridge.js`：将遗留 `data-*` 自动映射为 `data-bs-*`，为 jQuery 恢复 `$.fn.modal/tab/collapse/dropdown/tooltip/popover` 代理方法，并补回 bootstrap-table 1.28 移除的全局 `TABLE_EVENTS` 常量。
 
 ### BS5 布局兼容修复（回归验证）
@@ -84,7 +84,7 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 - **链接下划线**：BS5 默认给 `<a>` 添加下划线，compat 层恢复 BS3 默认无下划线、hover 显示下划线的行为。
 - **FA6 字体加载**：字体文件置于安全白名单 `/fonts/` 目录，修复登录页图标缺字形（`☒`）；HTTP 回归加入 `wOF2` 魔数校验禁止 302 误判。
 
-**全页面回归（2026-12-31）**：四项目共 93 个页面（全部菜单页、表单页、监控页、门户页与图标选择器）逐一通过宽度溢出（0px）、表单标签/控件并排、链接下划线（0）、FA6 字体加载与 JS 零异常检查；`docs/images/` 与登录分栏、门户配置、个人资料等截图已按最终效果更新。回归用例：构建与单测 4/4、HTTP 46/46、登录/菜单/布局 52/52。
+**全页面回归（2026-12-31）**：四项目共 93 个页面（全部菜单页、表单页、监控页、门户页与图标选择器）逐一通过宽度溢出（0px）、表单标签/控件并排、链接下划线（0）、FA6 字体加载与 JS 零异常检查；`docs/images/` 与登录分栏、门户配置、个人资料等截图已按最终效果更新。回归用例：构建与单测 4/4、HTTP 46/46、登录/菜单/布局 52/52、逐级菜单点击切换 70/70（查询区与表格间距恢复正常）。
 
 > 弹窗内核 `layer 3.7.0` 与多标签 iframe 架构保持稳定，避免高风险交互重构；`docs/images/` 中的系统截图均采集自升级后的真实运行环境。
 
