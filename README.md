@@ -1,6 +1,21 @@
 <h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">铸基 Foundry Boot v1.0.0</h1>
 <h4 align="center">基于 Spring Boot 与 Apache Shiro 的多语言企业级管理后台脚手架</h4>
 
+## 系统截图
+
+> 以下图片均为本地实际运行时的界面截图，原始文件位于 `docs/images/`。
+
+<p align="center">
+  <img src="docs/images/admin-dashboard.png" alt="管理后台首页" width="92%">
+</p>
+<p align="center">铸基 Foundry Boot · 管理后台首页</p>
+
+<p align="center">
+  <img src="docs/images/admin-login.png" alt="后台登录页" width="45%">
+  <img src="docs/images/admin-users.png" alt="用户管理列表" width="45%">
+</p>
+<p align="center">后台登录页 / 用户管理列表</p>
+
 ## 系统简介
 
 铸基（Foundry Boot）是一套面向二次开发的**管理后台脚手架**，基于 Spring Boot 4.2.1 构建，内置用户、角色、部门、菜单、字典、参数、通知公告、登录与操作日志、在线会话与系统监控等基础能力，提供细粒度权限控制、数据范围隔离与完整的多语言支持。
