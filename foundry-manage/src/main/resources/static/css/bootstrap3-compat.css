@@ -43,6 +43,17 @@
 .panel-collapse>.panel-body{border-top:1px solid var(--bs3-border)}
 
 /* 表单 */
+/* BS3 form-horizontal 的列基于 float 布局；BS5 移除 .form-horizontal 后 col-* 在非 flex 容器中堆叠 */
+.form-horizontal .form-group [class*="col-"]{float:left}
+.form-horizontal .form-group .offset-sm-0{margin-left:0}
+.form-horizontal .form-group .offset-sm-2{margin-left:16.66666667%}
+.form-horizontal .form-group .offset-sm-5{margin-left:41.66666667%}
+/* 兼容遗留 col-sm-offset-* 写法（如 JS 动态拼接的 DOM） */
+.col-xs-offset-1{margin-left:8.33333333%}.col-xs-offset-2{margin-left:16.66666667%}
+.col-sm-offset-0{margin-left:0}.col-sm-offset-1{margin-left:8.33333333%}
+.col-sm-offset-2{margin-left:16.66666667%}.col-sm-offset-3{margin-left:25%}
+.col-sm-offset-4{margin-left:33.33333333%}.col-sm-offset-5{margin-left:41.66666667%}
+.col-sm-offset-6{margin-left:50%}
 .form-horizontal .form-group{margin-left:-15px;margin-right:-15px}
 .form-horizontal .form-group:before,.form-horizontal .form-group:after{content:" ";display:table;clear:both}
 .form-horizontal .control-label,.form-horizontal .col-sm-2.control-label,.form-horizontal .col-sm-3.control-label,.form-horizontal .col-sm-4.control-label{padding-top:7px;text-align:right}
