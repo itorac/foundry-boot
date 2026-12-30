@@ -73,8 +73,16 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 
 为保护既有后台业务与第三方插件（bootstrap-select、bootstrap-datetimepicker、bootstrap-fileinput、bootstrap-table-tree 等）不因一次性重写而失效，提供两个显式兼容层：
 
-- `css/bootstrap3-compat.css`：在 Bootstrap 5 之上补齐 BS3 组件类名（panel、well、navbar-default、btn-xs、label-*、col-xs-* 等）。
+- `css/bootstrap3-compat.css`：在 Bootstrap 5 之上补齐 BS3 组件类名、form-horizontal float 栅格、链接下划线与 metisMenu `.collapse.in` 折叠兼容。
 - `js/bootstrap5-bridge.js`：将遗留 `data-*` 自动映射为 `data-bs-*`，为 jQuery 恢复 `$.fn.modal/tab/collapse/dropdown/tooltip/popover` 代理方法，并补回 bootstrap-table 1.28 移除的全局 `TABLE_EVENTS` 常量。
+
+### BS5 布局兼容修复（回归验证）
+
+- **登录分栏**：BS5 `.row` 自带 `flex-wrap: wrap`，与登录主题 `52% + 48%` 再加 `40px` 间距冲突导致两列换行；`login-theme.css` 显式设置 `flex-wrap: nowrap` 与 `flex: 1 1 0`，恢复品牌文字在左、登录卡片在右。
+- **表单栅格**：BS5 移除 `form-horizontal` 且 `col-*` 改为 flex，导致 `.form-group` 内标签与输入框上下堆叠、说明文字粘连；compat 层恢复 `.form-horizontal .form-group [class*="col-"]{float:left}`，并将 `col-sm-offset-*` 批量迁移为 `offset-sm-*`。
+- **侧栏菜单**：BS5 `.nav` 默认 flex 与 `metisMenu` 的 `.collapse.in` 不兼容，compat 层恢复 `#side-menu` 块级布局及 `.collapse.in{display:block}`，修复菜单点击后快速收缩。
+- **链接下划线**：BS5 默认给 `<a>` 添加下划线，compat 层恢复 BS3 默认无下划线、hover 显示下划线的行为。
+- **FA6 字体加载**：字体文件置于安全白名单 `/fonts/` 目录，修复登录页图标缺字形（`☒`）；HTTP 回归加入 `wOF2` 魔数校验禁止 302 误判。
 
 > 弹窗内核 `layer 3.7.0` 与多标签 iframe 架构保持稳定，避免高风险交互重构；`docs/images/` 中的系统截图均采集自升级后的真实运行环境。
 
