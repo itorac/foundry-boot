@@ -7,6 +7,8 @@ import java.util.Date;
 import com.foundry.common.annotation.Excel;
 import com.foundry.common.annotation.Excel.ColumnType;
 import com.foundry.common.core.domain.BaseEntity;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.IdType;
 
 /**
  * 操作日志记录表 oper_log
@@ -21,6 +23,7 @@ public class SysOperLog extends BaseEntity
 
     /** 日志主键 */
     @Excel(name = "操作序号", cellType = ColumnType.NUMERIC)
+    @TableId(value = "oper_id", type = IdType.AUTO)
     private Long operId;
 
     /** 操作模块 */

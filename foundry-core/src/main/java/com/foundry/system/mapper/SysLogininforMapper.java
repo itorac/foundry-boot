@@ -2,13 +2,14 @@ package com.foundry.system.mapper;
 
 import java.util.List;
 import com.foundry.system.domain.SysLogininfor;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 系统访问日志情况信息 数据层
  * 
  * @author itorac
  */
-public interface SysLogininforMapper
+public interface SysLogininforMapper extends BaseMapper<SysLogininfor>
 {
     /**
      * 新增系统登录日志

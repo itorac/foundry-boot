@@ -3,13 +3,14 @@ package com.foundry.system.mapper;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 import com.foundry.common.core.domain.entity.SysDept;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 部门管理 数据层
  * 
  * @author itorac
  */
-public interface SysDeptMapper
+public interface SysDeptMapper extends BaseMapper<SysDept>
 {
     /**
      * 查询下级部门数量

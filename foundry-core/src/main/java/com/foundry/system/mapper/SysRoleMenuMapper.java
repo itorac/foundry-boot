@@ -2,13 +2,14 @@ package com.foundry.system.mapper;
 
 import java.util.List;
 import com.foundry.system.domain.SysRoleMenu;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 角色与菜单关联表 数据层
  * 
  * @author itorac
  */
-public interface SysRoleMenuMapper
+public interface SysRoleMenuMapper extends BaseMapper<SysRoleMenu>
 {
     /**
      * 通过角色ID删除角色和菜单关联

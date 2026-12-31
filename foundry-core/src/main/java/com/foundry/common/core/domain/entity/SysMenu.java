@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import jakarta.validation.constraints.*;
 import jakarta.validation.constraints.Size;
 import com.foundry.common.core.domain.BaseEntity;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.IdType;
 
 /**
  * 菜单权限表 sys_menu
@@ -20,6 +22,7 @@ public class SysMenu extends BaseEntity
     private static final long serialVersionUID = 1L;
 
     /** 菜单ID */
+    @TableId(value = "menu_id", type = IdType.AUTO)
     private Long menuId;
 
     /** 菜单名称 */

@@ -8,6 +8,8 @@ import com.foundry.common.annotation.Excel;
 import com.foundry.common.annotation.Excel.ColumnType;
 import com.foundry.common.constant.UserConstants;
 import com.foundry.common.core.domain.BaseEntity;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.IdType;
 
 /**
  * 字典数据表 sys_dict_data
@@ -22,6 +24,7 @@ public class SysDictData extends BaseEntity
 
     /** 字典编码 */
     @Excel(name = "字典编码", cellType = ColumnType.NUMERIC)
+    @TableId(value = "dict_code", type = IdType.AUTO)
     private Long dictCode;
 
     /** 字典排序 */

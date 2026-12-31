@@ -14,6 +14,8 @@ import com.foundry.common.annotation.Excels;
 import com.foundry.common.core.domain.BaseEntity;
 import com.foundry.common.utils.ShiroUtils;
 import com.foundry.common.xss.Xss;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.IdType;
 
 /**
  * 用户对象 sys_user
@@ -28,6 +30,7 @@ public class SysUser extends BaseEntity
 
     /** 用户ID */
     @Excel(name = "用户序号", type = Type.EXPORT, cellType = ColumnType.NUMERIC, prompt = "用户编号")
+    @TableId(value = "user_id", type = IdType.AUTO)
     private Long userId;
 
     /** 部门ID */

@@ -12,6 +12,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import com.foundry.common.utils.PageUtils;
 
 /**
  * 请求链路 ID 过滤器：写入日志 MDC 与响应头 X-Request-Id，便于问题追踪
@@ -43,6 +44,7 @@ public class TraceIdFilter extends OncePerRequestFilter
         finally
         {
             MDC.remove(TRACE_KEY);
+            PageUtils.clearPage();
         }
     }
 }

@@ -2,13 +2,14 @@ package com.foundry.system.mapper;
 
 import java.util.List;
 import com.foundry.system.domain.SysRoleDept;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 角色与部门关联表 数据层
  * 
  * @author itorac
  */
-public interface SysRoleDeptMapper
+public interface SysRoleDeptMapper extends BaseMapper<SysRoleDept>
 {
     /**
      * 通过角色ID删除角色和部门关联

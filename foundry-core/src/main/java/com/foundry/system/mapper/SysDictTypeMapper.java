@@ -2,13 +2,14 @@ package com.foundry.system.mapper;
 
 import java.util.List;
 import com.foundry.common.core.domain.entity.SysDictType;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 字典表 数据层
  * 
  * @author itorac
  */
-public interface SysDictTypeMapper
+public interface SysDictTypeMapper extends BaseMapper<SysDictType>
 {
     /**
      * 根据条件分页查询字典类型

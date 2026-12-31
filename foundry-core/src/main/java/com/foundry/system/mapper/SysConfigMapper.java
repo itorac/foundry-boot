@@ -2,13 +2,14 @@ package com.foundry.system.mapper;
 
 import java.util.List;
 import com.foundry.system.domain.SysConfig;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 参数配置 数据层
  * 
  * @author itorac
  */
-public interface SysConfigMapper
+public interface SysConfigMapper extends BaseMapper<SysConfig>
 {
     /**
      * 查询参数配置信息

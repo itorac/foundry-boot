@@ -15,11 +15,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.autoconfigure.MybatisPlusAutoConfiguration;
 import com.foundry.common.core.domain.entity.SysUser;
-import com.github.pagehelper.PageHelper;
 
 /**
- * MyBatis-Plus 能力冒烟测试：验证 BaseMapper / LambdaQueryWrapper / 自动装配可用，
- * 同时确认 PageHelper 分页链路保持独立（未启用 MP 分页拦截器）。
+ * MyBatis-Plus 能力测试：验证 BaseMapper / LambdaQueryWrapper / 分页拦截器与自动装配可用。
  */
 class MybatisPlusCapabilityTest
 {
@@ -29,7 +27,9 @@ class MybatisPlusCapabilityTest
         assertNotNull(Class.forName("com.baomidou.mybatisplus.core.mapper.BaseMapper"));
         assertNotNull(Class.forName(MybatisPlusAutoConfiguration.class.getName()));
         assertNotNull(Class.forName("com.baomidou.mybatisplus.extension.plugins.pagination.Page"));
-        assertNotNull(Class.forName(PageHelper.class.getName()));
+        assertNotNull(Class.forName("com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor"));
+        assertNotNull(Class.forName("com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor"));
+        assertNotNull(Class.forName("com.baomidou.mybatisplus.extension.plugins.pagination.Page"));
     }
 
     @Test

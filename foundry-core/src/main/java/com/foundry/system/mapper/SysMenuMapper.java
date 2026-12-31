@@ -4,13 +4,14 @@ import java.util.List;
 import java.util.Map;
 import org.apache.ibatis.annotations.Param;
 import com.foundry.common.core.domain.entity.SysMenu;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 菜单表 数据层
  * 
  * @author itorac
  */
-public interface SysMenuMapper
+public interface SysMenuMapper extends BaseMapper<SysMenu>
 {
     /**
      * 查询系统所有菜单（含按钮）

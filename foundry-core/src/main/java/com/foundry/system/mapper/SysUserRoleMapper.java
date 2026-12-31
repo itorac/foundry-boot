@@ -3,13 +3,14 @@ package com.foundry.system.mapper;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 import com.foundry.system.domain.SysUserRole;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 用户与角色关联表 数据层
  * 
  * @author itorac
  */
-public interface SysUserRoleMapper
+public interface SysUserRoleMapper extends BaseMapper<SysUserRole>
 {
     /**
      * 通过用户ID查询用户和角色关联

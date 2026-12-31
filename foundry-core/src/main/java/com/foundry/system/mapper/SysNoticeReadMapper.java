@@ -5,13 +5,14 @@ import java.util.Map;
 import org.apache.ibatis.annotations.Param;
 import com.foundry.system.domain.SysNotice;
 import com.foundry.system.domain.SysNoticeRead;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 公告已读记录 数据层
  *
  * @author itorac
  */
-public interface SysNoticeReadMapper
+public interface SysNoticeReadMapper extends BaseMapper<SysNotice>
 {
     /**
      * 新增已读记录（忽略重复）

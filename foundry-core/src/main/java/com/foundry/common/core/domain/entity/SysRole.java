@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Size;
 import com.foundry.common.annotation.Excel;
 import com.foundry.common.annotation.Excel.ColumnType;
 import com.foundry.common.core.domain.BaseEntity;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.IdType;
 
 /**
  * 角色表 sys_role
@@ -22,6 +24,7 @@ public class SysRole extends BaseEntity
 
     /** 角色ID */
     @Excel(name = "角色序号", cellType = ColumnType.NUMERIC)
+    @TableId(value = "role_id", type = IdType.AUTO)
     private Long roleId;
 
     /** 角色名称 */

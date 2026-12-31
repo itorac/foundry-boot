@@ -3,13 +3,14 @@ package com.foundry.system.mapper;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 import com.foundry.common.core.domain.entity.SysDictData;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 字典表 数据层
  * 
  * @author itorac
  */
-public interface SysDictDataMapper
+public interface SysDictDataMapper extends BaseMapper<SysDictData>
 {
     /**
      * 根据条件分页查询字典数据

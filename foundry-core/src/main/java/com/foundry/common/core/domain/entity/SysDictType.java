@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Size;
 import com.foundry.common.annotation.Excel;
 import com.foundry.common.annotation.Excel.ColumnType;
 import com.foundry.common.core.domain.BaseEntity;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.IdType;
 
 /**
  * 字典类型表 sys_dict_type
@@ -21,6 +23,7 @@ public class SysDictType extends BaseEntity
 
     /** 字典主键 */
     @Excel(name = "字典主键", cellType = ColumnType.NUMERIC)
+    @TableId(value = "dict_id", type = IdType.AUTO)
     private Long dictId;
 
     /** 字典名称 */

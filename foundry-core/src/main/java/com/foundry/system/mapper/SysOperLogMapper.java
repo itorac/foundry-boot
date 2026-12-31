@@ -2,13 +2,14 @@ package com.foundry.system.mapper;
 
 import java.util.List;
 import com.foundry.system.domain.SysOperLog;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 操作日志 数据层
  * 
  * @author itorac
  */
-public interface SysOperLogMapper
+public interface SysOperLogMapper extends BaseMapper<SysOperLog>
 {
     /**
      * 新增操作日志

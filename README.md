@@ -92,9 +92,9 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 ## Lombok 与 MyBatis-Plus 支持（2026-12-31）
 
 - **Lombok 1.18.48**：四项目统一版本；实体/VO/DTO 使用 `@Data`（继承基类时配 `@EqualsAndHashCode(callSuper = true)`），日志统一 `@Slf4j`；`@Builder` 仅用于代码内构造的 DTO，避免破坏 MyBatis/Jackson 依赖的无参构造。
-- **MyBatis-Plus 3.5.19**：引入 `mybatis-plus-spring-boot4-starter`，提供 `BaseMapper`、`LambdaQueryWrapper`、`@TableName`/`@TableId` 等代码化能力，可在新功能中免写 XML SQL（新实体需标注 `@TableId` 指定主键列）。
-- **与 PageHelper 共存**：存量 80 个 Mapper XML / 725 条 SQL 与 64 处 `startPage()` 分页调用全部保持不变；**未启用 MP 分页拦截器**，分页继续由 PageHelper 负责，避免双拦截器重复改写 SQL。
-- **能力验证**：每项目 `MybatisPlusCapabilityTest`（3 用例）验证自动装配、Lambda 条件构造与 `@TableName`/`@TableId` 映射；四项目 `mvn clean verify` 与 35 项 HTTP/分页、UI 冒烟回归全部通过。
+- **MyBatis-Plus 3.5.19 分页**：已彻底移除 PageHelper（依赖、配置与全部 API 调用），分页改由 `MybatisPlusInterceptor` + `PaginationInnerInterceptor`（MySQL 方言）承担；`PageUtils` 构建 MP `Page`（排序经 `SqlUtil` 校验后转为 `OrderItem`），`PageParamInterceptor` 将线程上下文 `Page` 注入查询参数，`BaseController.getDataTable` 从 `Page.total` 取总数。`pageSize` 上限 500、页码下限 1，非法 `orderByColumn` 以业务异常拒绝。
+- **Mapper 全部继承 BaseMapper**：全部业务 Mapper 接口继承 `BaseMapper<Entity>`，单主键实体已标注 `@TableId`（复合主键关联表除外），新代码可直接使用 `selectById`/`selectList`/`insert`/`updateById`/`deleteById` 与 `LambdaQueryWrapper`，无需编写 XML。
+- **兼容性**：存量 80 个 Mapper XML / 725 条 SQL 与 64 处 `startPage()` 调用保持不变；四项目 `mvn clean verify` 与 35 项 HTTP/分页、38 项分页边界与排序过滤、四项目浏览器 UI 冒烟回归全部通过。
 
 ## 内置功能
 

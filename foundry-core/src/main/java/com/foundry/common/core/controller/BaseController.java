@@ -9,8 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.foundry.common.core.domain.AjaxResult;
 import com.foundry.common.core.domain.AjaxResult.Type;
 import com.foundry.common.exception.ServiceException;
@@ -105,7 +104,7 @@ public class BaseController
         if (StringUtils.isNotEmpty(pageDomain.getOrderBy()))
         {
             String orderBy = SqlUtil.escapeOrderBySql(pageDomain.getOrderBy());
-            PageHelper.orderBy(orderBy);
+            PageUtils.setOrderBy(orderBy);
         }
     }
 
@@ -144,13 +143,18 @@ public class BaseController
     /**
      * 响应请求分页数据
      */
-    @SuppressWarnings({ "rawtypes", "unchecked" })
     protected TableDataInfo getDataTable(List<?> list)
     {
         TableDataInfo rspData = new TableDataInfo();
         rspData.setCode(0);
         rspData.setRows(list);
-        rspData.setTotal(new PageInfo(list).getTotal());
+        Page<?> page = PageUtils.getAndClearPage();
+        long total = page != null ? page.getTotal() : 0L;
+        if (total == 0L && list != null && !list.isEmpty())
+        {
+            total = list.size();
+        }
+        rspData.setTotal(total);
         return rspData;
     }
 

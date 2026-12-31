@@ -7,6 +7,8 @@ import java.util.Date;
 import com.foundry.common.core.domain.BaseEntity;
 import com.foundry.common.core.session.OnlineSession;
 import com.foundry.common.enums.OnlineStatus;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.IdType;
 
 /**
  * 当前在线会话 sys_user_online
@@ -20,6 +22,7 @@ public class SysUserOnline extends BaseEntity
     private static final long serialVersionUID = 1L;
     
     /** 用户会话id */
+    @TableId(value = "sessionId", type = IdType.INPUT)
     private String sessionId;
 
     /** 部门名称 */
