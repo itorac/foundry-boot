@@ -1239,6 +1239,14 @@ input[type="file"]::file-selector-button:hover {
     padding: 14px 18px 16px;
 }
 /* 通用表格（监控页 / 个人中心等非 bootstrap-table 场景） */
+/* BS5 会给 .table 单元格注入 background-color: var(--bs-table-bg)（白色），
+   深色主题下必须透明化，否则监控页等原生表格出现白底灰字 */
+.table {
+    --bs-table-bg: transparent;
+}
+.table > :not(caption) > * > * {
+    background-color: transparent;
+}
 .table > thead > tr > th {
     color: #a9efe2 !important;
     border-bottom: 1px solid rgba(31, 209, 176, .25) !important;

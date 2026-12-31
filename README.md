@@ -51,6 +51,7 @@
 | 后端 | Lombok 统一 **1.18.48**，POJO 全面 `@Data`、日志全面 `@Slf4j`；**MyBatis-Plus 3.5.19** 分页全面替换 PageHelper，全部业务 Mapper 继承 `BaseMapper`，单主键实体补 `@TableId` |
 | 多语言 | 修复 28 处 `th:text` 写在容器标签上覆盖子元素的问题（其中 21 处使列表页搜索条件的 `input` / `select` 被替换成纯文本），恢复筛选控件与错误页按钮显示 |
 | 界面主题 | 管理后台精简为**两套主题**：干净浅色（默认）+ 现有深色科技风；顶栏新增月亮/太阳按钮一键切换并持久化（`localStorage` 键 `admin-theme`），iframe 内容页自动同步；移除旧 15 套皮肤切换页与 `skins.css`；`docs/images/` 后台截图按浅色默认主题重采，并新增深色 / 顶部横向菜单对照图 |
+| 主题 | 修复服务监控 / 个人中心等原生表格在深色主题下白底灰字的问题：BS5 给 `.table` 单元格注入 `background-color: var(--bs-table-bg)`（白色），深色主题未覆盖导致对比度失效；tech CSS 统一透明化单元格背景，深浅两套主题均已校验（170 页巡检 0 失败） |
 | 清理 | 删除无模板、无调用的 `SysRoleController#selectMenuTree` 端点（原请求返回 500）；修复用户新增 / 编辑 / 授权页按钮区 `offset-sm-5 col-sm-10`（5+10 超出 12 列栅格）导致的 383px 横向溢出 |
 | 文档 | `docs/images/` 扩充为整套真实运行截图（后台 9 张，含浅色 / 深色 / 顶部横向菜单对照），README 同步技术栈、分页架构、双主题与回归结论 |
 
