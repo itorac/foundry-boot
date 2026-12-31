@@ -95,6 +95,12 @@
             <artifactId>thymeleaf-extras-shiro</artifactId>
         </dependency>
 
+        <!-- MyBatis-Plus：提供 BaseMapper / LambdaQueryWrapper 能力，存量 XML SQL 保持不变 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+        </dependency>
+
         <!-- pagehelper 分页插件 -->
         <dependency>
             <groupId>com.github.pagehelper</groupId>

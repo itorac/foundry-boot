@@ -89,6 +89,13 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 
 > 弹窗内核 `layer 3.7.0` 与多标签 iframe 架构保持稳定，避免高风险交互重构；`docs/images/` 中的系统截图均采集自升级后的真实运行环境。
 
+## Lombok 与 MyBatis-Plus 支持（2026-12-31）
+
+- **Lombok 1.18.48**：四项目统一版本；实体/VO/DTO 使用 `@Data`（继承基类时配 `@EqualsAndHashCode(callSuper = true)`），日志统一 `@Slf4j`；`@Builder` 仅用于代码内构造的 DTO，避免破坏 MyBatis/Jackson 依赖的无参构造。
+- **MyBatis-Plus 3.5.19**：引入 `mybatis-plus-spring-boot4-starter`，提供 `BaseMapper`、`LambdaQueryWrapper`、`@TableName`/`@TableId` 等代码化能力，可在新功能中免写 XML SQL（新实体需标注 `@TableId` 指定主键列）。
+- **与 PageHelper 共存**：存量 80 个 Mapper XML / 725 条 SQL 与 64 处 `startPage()` 分页调用全部保持不变；**未启用 MP 分页拦截器**，分页继续由 PageHelper 负责，避免双拦截器重复改写 SQL。
+- **能力验证**：每项目 `MybatisPlusCapabilityTest`（3 用例）验证自动装配、Lambda 条件构造与 `@TableName`/`@TableId` 映射；四项目 `mvn clean verify` 与 35 项 HTTP/分页、UI 冒烟回归全部通过。
+
 ## 内置功能
 
 1. 用户管理：账号维护、密码重置、角色授权、个人信息与头像

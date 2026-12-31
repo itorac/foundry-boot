@@ -11,8 +11,7 @@ import java.nio.file.attribute.PosixFilePermission;
 import java.util.Base64;
 import java.util.EnumSet;
 import java.util.Set;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import com.foundry.common.utils.security.CipherUtils;
 
 /**
@@ -22,9 +21,9 @@ import com.foundry.common.utils.security.CipherUtils;
  *
  * @author itorac
  */
+@Slf4j
 public final class LocalRememberMeKeyStore
 {
-    private static final Logger log = LoggerFactory.getLogger(LocalRememberMeKeyStore.class);
 
     private static final String KEY_FILE_PROPERTY = "SHIRO_CIPHER_KEY_FILE";
 
