@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html  lang="zh" xmlns:th="http://www.thymeleaf.org">
 <head>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <!-- BRAND: 换企业部署时修改此处（搜索 BRAND 可定位全部改点） -->
@@ -85,7 +88,5 @@
 <script src="../static/ajax/libs/blockUI/jquery.blockUI.js" th:src="@{/ajax/libs/blockUI/jquery.blockUI.js}"></script>
 <script src="../static/foundry/js/foundry-ui.js" th:src="@{/foundry/js/foundry-ui.js?v=20261224}"></script>
 <script src="../static/foundry/register.js" th:src="@{/foundry/register.js?v=20261113}"></script>
-<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
-<script th:src="@{/foundry/js/i18n-client.js}"></script>
 </body>
 </html>

@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
 <head>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+
 	<th:block th:include="include :: header('登录日志列表')" />
 </head>
 <body class="gray-bg">
@@ -142,7 +145,5 @@
             $.operate.post(prefix + "/unlock?loginName=" + $.table.selectColumns("loginName"));
         }
 	</script>
-<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
-<script th:src="@{/foundry/js/i18n-client.js}"></script>
 </body>
 </html>

@@ -404,17 +404,35 @@ nav.page-tabs {
     transition: all .2s ease;
 }
 .page-tabs a.menuTab {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
     margin: 4px 4px 0 4px;
     height: 31px;
-    line-height: 31px;
-    padding: 0 14px !important;
-    border-right: 0 !important;
-    border-radius: 9px;
-    border: 1px solid transparent;
+    line-height: 1;
+    padding: 0 12px !important;
+    border: 1px solid rgba(255, 255, 255, .10) !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, .04) !important;
+    color: #9fb0cf !important;
+    font-size: 12.5px;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
 .page-tabs a.menuTab:hover {
     color: #e8eefc !important;
-    background: rgba(255, 255, 255, .05) !important;
+    background: rgba(255, 255, 255, .09) !important;
+    border-color: rgba(255, 255, 255, .18) !important;
+}
+.page-tabs a.menuTab i {
+    margin-left: 2px !important;
+    opacity: .72;
+    transition: opacity .2s, color .2s;
+}
+.page-tabs a.menuTab.active i {
+    opacity: 1;
+    color: rgba(4, 19, 26, .68) !important;
 }
 .page-tabs a.menuTab.active {
     color: #04131a !important;

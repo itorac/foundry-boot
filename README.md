@@ -82,9 +82,10 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 - **表单栅格**：BS5 移除 `form-horizontal` 且 `col-*` 改为 flex，导致 `.form-group` 内标签与输入框上下堆叠、说明文字粘连；compat 层恢复 `.form-horizontal .form-group [class*="col-"]{float:left}`，并将 `col-sm-offset-*` 批量迁移为 `offset-sm-*`。
 - **侧栏菜单**：BS5 `.nav` 默认 flex 与 `metisMenu` 的 `.collapse.in` 不兼容，compat 层恢复 `#side-menu` 块级布局及 `.collapse.in{display:block}`，修复菜单点击后快速收缩。
 - **链接下划线**：BS5 默认给 `<a>` 添加下划线，compat 层恢复 BS3 默认无下划线、hover 显示下划线的行为。
-- **FA6 字体加载**：字体文件置于安全白名单 `/fonts/` 目录，修复登录页图标缺字形（`☒`）；HTTP 回归加入 `wOF2` 魔数校验禁止 302 误判。
+- **顶部横向菜单与 tab 栏**：BS5 响应式工具类 `.d-sm-block`（`display:block!important`）覆盖了 `index-topnav.html` 的 `.navbar-toolbar{display:flex}`，导致一级菜单纵向堆叠并溢出到下方页签栏，与 tab 与左右滚动按钮重叠；现改为 `display:flex!important` 并限制 `#navMenu` 高度 50px，同时统一页签胶囊样式与 `*-tech.css?v=20261231` 缓存参数。
+- **i18n 词典顺序**（`foundry-boot`）：将 `window.__I18N_DICT__` 与 `i18n-client.js` 前移至 `<head>`，修复角色新增等页面顶层校验规则在脚本加载前调用 `t()` 的 `ReferenceError`。
 
-**全页面回归（2026-12-31）**：四项目共 93 个页面（全部菜单页、表单页、监控页、门户页与图标选择器）逐一通过宽度溢出（0px）、表单标签/控件并排、链接下划线（0）、FA6 字体加载与 JS 零异常检查；`docs/images/` 与登录分栏、门户配置、个人资料等截图已按最终效果更新。回归用例：构建与单测 4/4、HTTP 46/46、登录/菜单/布局 52/52、逐级菜单点击切换 70/70（查询区与表格间距恢复正常）。
+**全页面回归（2026-12-31 终版）**：四项目共 93 个页面（全部菜单页、表单页、监控页、门户页与图标选择器）逐一通过宽度溢出（0px）、表单标签/控件并排、链接下划线（0）、FA6 字体加载与 JS 零异常检查；`docs/images/` 与登录分栏、门户配置、个人资料等截图已按最终效果更新。回归用例：构建与单测 4/4、HTTP 46/46、登录/菜单/布局 52/52、逐级菜单点击切换 70/70、顶部横向菜单与 tab 专项 46/46、功能与边界（查询/CSRF/layer 弹窗）24/24。
 
 > 弹窗内核 `layer 3.7.0` 与多标签 iframe 架构保持稳定，避免高风险交互重构；`docs/images/` 中的系统截图均采集自升级后的真实运行环境。
 

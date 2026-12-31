@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html th:lang="${adminLocaleTag}" lang="zh" xmlns:th="http://www.thymeleaf.org">
 <head>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta th:content="${session.csrf_token}" name="csrf-token"/>
@@ -18,7 +21,7 @@
     <link th:href="@{/css/style.min.css}" rel="stylesheet"/>
     <link th:href="@{/css/skins.css?v=20200902}" rel="stylesheet"/>
     <link th:href="@{/foundry/css/foundry-ui.css?v=20261224}" rel="stylesheet"/>
-    <link th:href="@{/foundry/css/foundry-tech.css?v=20261230r2}" rel="stylesheet"/>
+    <link th:href="@{/foundry/css/foundry-tech.css?v=20261231r2}" rel="stylesheet"/>
     <style type="text/css">.fixed-sidebar .nav:not(.navbar-toolbar)>li.active{border-left:0px!important;}#noticeItems li a{transition:background .15s;border-radius:2px}#noticeItems li a:hover{background:rgba(31,209,176,.10);text-decoration:none}#noticeItems li a:active{background:rgba(31,209,176,.08)}#noticeItems li a:focus{background:transparent;outline:0}#noticeList .mark-all-read{font-size:12px;color:#5fe3d0;text-decoration:none;padding:2px 8px;border-radius:3px;transition:background 0.15s}#noticeList .mark-all-read:hover{background:rgba(31,209,176,.12);color:#7ff0d8}#noticeList .mark-all-read:active{background:rgba(31,209,176,.12);color:#7ff0d8}#noticeList .mark-all-read:focus{outline:none;background:transparent}
 /* 横向菜单：左侧用户信息压缩为单行，菜单整体上移，固定布局不晃动 */
 #side-menu .user-panel{display:flex;align-items:center;gap:8px;padding:6px 12px;height:44px;overflow:hidden;white-space:nowrap}
@@ -33,9 +36,9 @@
 body.full-height-layout #wrapper{padding-top:50px}
 body .navbar-static-top{position:fixed;top:0;left:0;right:0;height:50px;background:#1a2233;border:0;border-bottom:1px solid rgba(255,255,255,.08);z-index:20}
 body .navbar-static-top .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:50px;padding-left:220px}
-body .navbar-static-top #navMenu{display:flex;align-items:center;flex:1 1 auto;min-width:0}
-body .navbar-static-top #navMenu .navbar-toolbar{display:flex;align-items:center;margin:0;padding:0;list-style:none;flex-wrap:nowrap}
-body .navbar-static-top #navMenu .navbar-toolbar>li{display:block!important;float:none}
+body .navbar-static-top #navMenu{display:flex;align-items:center;flex:1 1 auto;min-width:0;height:50px;overflow:hidden}
+body .navbar-static-top #navMenu .navbar-toolbar{display:flex!important;flex-direction:row;align-items:center;margin:0;padding:0;list-style:none;flex-wrap:nowrap;height:50px;overflow:hidden}
+body .navbar-static-top #navMenu .navbar-toolbar>li{display:block!important;float:none;flex:0 0 auto;height:50px}
 body .navbar-static-top #navMenu .navbar-toolbar>li>a{color:#c7d2e4!important;padding:15px 14px;display:block;white-space:nowrap}
 body .navbar-static-top #navMenu .navbar-toolbar>li.active>a{color:#22d3ee!important;background:rgba(34,211,238,.08)!important}
 body .navbar-static-top #navMenu .navbar-toolbar>li>a:hover{color:#fff!important;background:rgba(255,255,255,.05)!important}
@@ -133,7 +136,7 @@ body.full-height-layout.mini-navbar #wrapper>.footer{margin-left:50px}
     <nav class="navbar-default navbar-static-top" role="navigation" style="margin-bottom:0">
         <div class="topbar-inner">
                 <div id="navMenu">
-                  <ul class="nav navbar-toolbar nav-tabs navbar-left d-none d-sm-block">
+                  <ul class="nav navbar-toolbar nav-tabs navbar-left">
                     
                     <!-- 顶部菜单列表 -->
 	                <th:block th:each="menu : ${menus}">
@@ -519,7 +522,5 @@ function markAllRead() {
 	}
 }
 </script>
-<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
-<script th:src="@{/foundry/js/i18n-client.js}"></script>
 </body>
 </html>

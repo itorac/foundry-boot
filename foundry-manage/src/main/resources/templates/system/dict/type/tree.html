@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh" xmlns:th="http://www.thymeleaf.org" >
 <head>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+
 	<th:block th:include="include :: header('字典树选择')" />
 	<th:block th:include="include :: ztree-css" />
 </head>
@@ -38,7 +41,5 @@
 		    $("#dictType").val(treeNode.title);
 		}
 	</script>
-<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
-<script th:src="@{/foundry/js/i18n-client.js}"></script>
 </body>
 </html>

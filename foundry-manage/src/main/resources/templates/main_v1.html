@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh" xmlns:th="http://www.thymeleaf.org">
 <head>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="#{ui.b2cd8b296f}">Foundry-boot管理系统 - 统计</title>
@@ -334,7 +337,5 @@
 	        $.plot($("#flot-dashboard-chart"), dataset, options);
 	    });
     </script>
-<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
-<script th:src="@{/foundry/js/i18n-client.js}"></script>
 </body>
 </html>

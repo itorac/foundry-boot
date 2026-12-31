@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh" xmlns:th="http://www.thymeleaf.org">
 <head>
+<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
+<script th:src="@{/foundry/js/i18n-client.js}"></script>
+
 	<th:block th:include="include :: header('登录页配置')" />
 	<style>
 		.lp-tip{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25);border-left:3px solid #22d3ee;border-radius:6px;padding:10px 14px;margin-bottom:16px;color:#4a5568;font-size:13px;line-height:1.7}
@@ -71,7 +74,5 @@
 			});
 		});
 	</script>
-<script th:inline="javascript">window.__I18N_DICT__ = /*[[${i18nDict}]]*/ {};</script>
-<script th:src="@{/foundry/js/i18n-client.js}"></script>
 </body>
 </html>
