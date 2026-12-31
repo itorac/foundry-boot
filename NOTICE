@@ -32,7 +32,7 @@ Copyright (c) 2026 itorac
   Ehcache                        2.6.11       Apache-2.0
   thymeleaf-extras-shiro         2.1.0        Apache-2.0
   MyBatis / mybatis-spring-boot  4.1.0        Apache-2.0
-  PageHelper                     2.1.1        Apache-2.0
+  MyBatis-Plus / jsqlparser      3.5.19       Apache-2.0
   Druid                          1.2.28       Apache-2.0
   Fastjson2                      2.0.66       Apache-2.0
   OSHI                           7.7.3        Apache-2.0
@@ -40,16 +40,14 @@ Copyright (c) 2026 itorac
   Apache POI                     6.0.0        Apache-2.0
   Yauaa                          8.3.0        Apache-2.0
   Thymeleaf / Flyway / Caffeine  (Spring Boot 管理)  Apache-2.0
-  Lombok                         1.18.42      MIT
+  Lombok                         1.18.48      MIT
   Kaptcha                        2.3.3        见上游随附许可
 
 [前端静态资源]
-  jQuery                         3.7.1        MIT（(c) OpenJS Foundation）
-  Bootstrap                      3.4.1        MIT（(c) 2011-2019 Twitter, Inc.）
-  jQuery UI                      1.10.4       MIT
-  jQuery Templates Plugin        1.0.0pre     MIT 或 GPLv2（双许可）
-  three.js                       r53          MIT
-  jQuery ContextMenu             -            见文件头与上游许可
+  jQuery                         3.8.0        MIT（(c) OpenJS Foundation）
+  Bootstrap                      5.3.9        MIT（(c) 2011-2026 The Bootstrap Authors）
+  Font Awesome Free              6.7.2        SIL OFL 1.1（字体）/ MIT（样式代码）
+  jQuery ContextMenu             2.x          见文件头与上游许可
 
 ================================================================================
 分发与贡献

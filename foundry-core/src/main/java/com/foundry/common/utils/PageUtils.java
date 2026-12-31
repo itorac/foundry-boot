@@ -50,7 +50,7 @@ public class PageUtils
     }
 
     /**
-     * 仅设置排序（对应原 PageHelper.orderBy 语义）
+     * 仅设置排序（兼容旧版 orderBy 参数语义）
      */
     public static void setOrderBy(String orderBy)
     {

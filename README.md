@@ -22,28 +22,28 @@
 
 仓库仅包含后台管理端，业务模块可按脚手架约定直接扩展。
 
+## 近期更新（2026-12-31）
+
+| 类别 | 更新内容 |
+|------|----------|
+| 运行时 | 保持 **JDK 21 LTS**（虚拟线程），与 `foundry` 一致；`bastion-boot` 使用 JDK 25 LTS |
+| 前端 A 层 | jQuery 3.8.0、jQuery Validation 1.22.1、Layui 2.14.0、bootstrap-table 1.28.0、ECharts 6.1.0、Summernote 0.10.2、Select2 4.2.0 |
+| 前端 B 层 | Bootstrap 3.4.1 → **5.3.9**、Font Awesome 4.7.0 → **6.7.2 LTS**，模板/JS/CSS 批量迁移 `data-bs-*` 与 BS5 类名，图标选择器升级为 1390 个 FA6 图标 |
+| 兼容层 | 新增 `bootstrap3-compat.css` 与 `bootstrap5-bridge.js`，修复登录左右分栏、表单栅格、侧栏菜单折叠、顶部横向菜单与 tab 栏重叠等布局问题 |
+| 后端 | Lombok 统一 **1.18.48**，POJO 全面 `@Data`、日志全面 `@Slf4j`；**MyBatis-Plus 3.5.19** 分页全面替换 PageHelper，全部业务 Mapper 继承 `BaseMapper`，单主键实体补 `@TableId` |
+| 文档 | `docs/images/` 更新为升级后真实运行截图，README 同步技术栈、分页架构与回归结论 |
+
 ## 技术选型
 
 | 层次 | 技术 |
 |------|------|
-| 核心框架 | Spring Boot 4.2.1 / Spring Framework 7 / Tomcat 11（Java 21，虚拟线程） |
+| 核心框架 | Spring Boot 4.2.1 / Spring Framework 7 / Tomcat 11（Java 21 LTS，虚拟线程） |
 | 安全框架 | Apache Shiro 3.0.2（原生 Jakarta EE / Spring Boot 4 支持，Session + RememberMe + 验证码 + 踢出/在线会话控制） |
 | 模板引擎 | Thymeleaf（含 Shiro 方言） |
-| 持久层 | MyBatis 4.1.0 + PageHelper + Druid 连接池 |
+| 持久层 | MyBatis 3.5.19（`mybatis-spring-boot-starter` 4.1.0）+ MyBatis-Plus 3.5.19（`mybatis-plus-spring-boot4-starter`，分页 / `BaseMapper` / `LambdaQueryWrapper`）+ Druid 连接池 |
 | 数据库 | MySQL 8.0+ |
 | 缓存 | Ehcache（Shiro 权限/会话，经 EhcacheCacheManager 桥接 Shiro 3 CacheManager 接口）；Redis Starter 已内置，供业务扩展 |
-| 对象映射 | Lombok |
-
-## 模块结构
-
-```
-foundry-boot (com.foundry:foundry-boot，父 POM)
-├── foundry-core     核心底座：通用工具 + 框架层(Shiro/AOP/配置/i18n) + 系统业务(domain/mapper/service)
-├── foundry-manage   后台管理：后台 Controller + 后台模板 + 静态资源
-└── foundry-app      启动入口：唯一启动类 + 全局配置，聚合 manage
-```
-
-依赖关系：`app → manage → core`，MySQL 驱动仅打包在 `foundry-app`。`groupId` 与 Java 包名沿用 `com.foundry`，仅根 `artifactId`/`<name>` 与目录名统一为 `foundry-boot`。
+| 对象映射 | Lombok 1.18.48（`@Data` / `@Slf4j`） |
 
 ## 前端技术栈升级（2026-12-31）
 
@@ -92,9 +92,21 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 ## Lombok 与 MyBatis-Plus 支持（2026-12-31）
 
 - **Lombok 1.18.48**：四项目统一版本；实体/VO/DTO 使用 `@Data`（继承基类时配 `@EqualsAndHashCode(callSuper = true)`），日志统一 `@Slf4j`；`@Builder` 仅用于代码内构造的 DTO，避免破坏 MyBatis/Jackson 依赖的无参构造。
-- **MyBatis-Plus 3.5.19 分页**：已彻底移除 PageHelper（依赖、配置与全部 API 调用），分页改由 `MybatisPlusInterceptor` + `PaginationInnerInterceptor`（MySQL 方言）承担；`PageUtils` 构建 MP `Page`（排序经 `SqlUtil` 校验后转为 `OrderItem`），`PageParamInterceptor` 将线程上下文 `Page` 注入查询参数，`BaseController.getDataTable` 从 `Page.total` 取总数。`pageSize` 上限 500、页码下限 1，非法 `orderByColumn` 以业务异常拒绝。
-- **Mapper 全部继承 BaseMapper**：全部业务 Mapper 接口继承 `BaseMapper<Entity>`，单主键实体已标注 `@TableId`（复合主键关联表除外），新代码可直接使用 `selectById`/`selectList`/`insert`/`updateById`/`deleteById` 与 `LambdaQueryWrapper`，无需编写 XML。
-- **兼容性**：存量 80 个 Mapper XML / 725 条 SQL 与 64 处 `startPage()` 调用保持不变；四项目 `mvn clean verify` 与 35 项 HTTP/分页、38 项分页边界与排序过滤、四项目浏览器 UI 冒烟回归全部通过。
+- **MyBatis-Plus 3.5.19 分页**：已彻底移除 PageHelper（依赖、配置与全部 API 调用），分页改由 `MybatisPlusInterceptor` + `PaginationInnerInterceptor`（MySQL 方言，`maxLimit=500`）承担；`PageUtils` 构建 MP `Page`（排序经 `SqlUtil` 校验后转为 `OrderItem`），`PageParamInterceptor` 将线程上下文 `Page` 注入查询参数，`BaseController.getDataTable` 从 `Page.total` 取总数。`pageSize` 上限 500、页码下限 1，非法 `orderByColumn` 以业务异常拒绝。
+- **Mapper 全部继承 BaseMapper**：本项目 **15 个业务 Mapper** 全部继承 `BaseMapper<Entity>`，**11 个单主键实体**标注 `@TableId`（复合主键关联表除外）；新代码可直接使用 `selectById` / `selectList` / `insert` / `updateById` / `deleteById` 与 `LambdaQueryWrapper`，无需编写 XML。
+- **兼容性**：存量 **15 个 Mapper XML / 128 条 SQL / 15 处 `startPage()`** 调用零改动，分页、排序、条件过滤与注入防护行为均已回归验证。
+
+新功能推荐写法（无需 XML）：
+
+```java
+// 实体：@Data + @TableName("biz_xxx") + 主键 @TableId(value = "id", type = IdType.AUTO)
+// Mapper：public interface BizXxxMapper extends BaseMapper<BizXxx> {}
+
+Page<BizXxx> page = new Page<>(1, 10);
+bizXxxMapper.selectPage(page, Wrappers.<BizXxx>lambdaQuery()
+        .like(BizXxx::getName, keyword)
+        .orderByDesc(BizXxx::getCreateTime));
+```
 
 ## 内置功能
 
@@ -110,11 +122,22 @@ foundry-boot (com.foundry:foundry-boot，父 POM)
 10. 在线用户：活跃会话监控与强制下线
 11. 服务监控、缓存监控、连接池监控：CPU/内存/磁盘/JVM、缓存与 Druid 状态
 
+## 模块结构
+
+```
+foundry-boot (com.foundry:foundry-boot，父 POM)
+├── foundry-core     核心底座：通用工具 + 框架层(Shiro/AOP/配置/i18n) + 系统业务(domain/mapper/service)
+├── foundry-manage   后台管理：后台 Controller + 后台模板 + 静态资源
+└── foundry-app      启动入口：唯一启动类 + 全局配置，聚合 manage
+```
+
+依赖关系：`app → manage → core`，MySQL 驱动仅打包在 `foundry-app`。`groupId` 与 Java 包名沿用 `com.foundry`，仅根 `artifactId`/`<name>` 与目录名统一为 `foundry-boot`。
+
 ## 快速开始
 
 ### 环境要求
 
-- JDK 21+、Maven 3.6+、MySQL 8.0+（Redis 非必需）
+- JDK 21 LTS（已在 `21.0.13.1` 完成 `mvn clean verify` 全量构建、单元测试与启动/页面回归验证）、Maven 3.6+、MySQL 8.0+（Redis 非必需）
 
 ### 初始化数据库
 
@@ -206,8 +229,30 @@ java -jar foundry-app/target/foundry-app.jar
   ```
 - **Actuator 健康检查**：仅暴露 `/actuator/health`（匿名可访问供容器探活，`show-details: never`）。
 - **TraceId 与日志**：`TraceIdFilter` 为每个请求生成/透传 `X-Request-Id` 写入日志 MDC；`logback-spring.xml` 日志目录由 `FOUNDRY_LOG_PATH` 配置（默认 `./logs`），INFO/ERROR/审计分文件并按天滚动（含磁盘容量上限）。
-- **单元测试**：覆盖密码哈希升级、IP 限流、DataScope 白名单、CSRF 校验、生产配置自检与 i18n 词条完整性。执行 `mvn clean verify` 即可构建并运行测试。
+- **单元测试**：9 个测试类 / 19 个用例，覆盖密码哈希升级、IP 限流、DataScope 白名单、CSRF 校验、生产配置自检、i18n 词条完整性、Lombok POJO 行为、RememberMe 密钥存储与 MyBatis-Plus 能力。执行 `mvn clean verify` 即可构建并运行测试。
 - **容器化加固**：Dockerfile 非 root 用户运行、内置 `HEALTHCHECK` 探测 `/actuator/health`、JVM OOM 退出参数。
+
+## 验证与测试
+
+最近一次完整验证（2026-12-31，JDK 21 LTS `21.0.13.1`）：
+
+| 用例组 | 覆盖内容 | 结果 |
+|--------|----------|------|
+| 构建与单元测试 | `mvn -o -B clean verify`（9 个测试类 / 19 个用例，含 `LombokPojoBehaviorTest`、`MybatisPlusCapabilityTest`） | 通过 |
+| 启动冒烟 | fat jar 启动，日志 `Started FoundryApplication`，`/actuator/health` 返回 `UP` | 通过 |
+| HTTP 与分页 | 健康检查、库版本特征、FA6 `wOF2` 字体魔数、列表接口真实分页（`total`/`rows`） | 46/46 + 35/35（四项目合计） |
+| 登录与菜单 | 登录、验证码、CSRF、表单校验、左右分栏、菜单展开/折叠、无下划线 | 52/52（四项目合计） |
+| 全页面巡检 | 本项目 16 个页面（全部菜单页、表单页、监控页与图标选择器）宽度溢出、表单对齐、FA6 字体、JS 零异常 | 16/16（BAD=0） |
+| 逐级菜单点击 | 真实点击切换 12 个功能菜单 | 70/70（四项目合计） |
+| 顶部横向菜单与 tab | 单行 flex、不溢出、多 tab 切换、滚动按钮边界 | 46/46（四项目合计） |
+| 功能与边界 | 表格加载、查询边界、CSRF、layer 弹窗、`pageNum`/`pageSize` 边界、排序注入拒绝 | 24/24 + 38/38（四项目合计） |
+
+快速验证命令：
+
+```bash
+mvn -o -B clean verify                       # 编译 + 单元测试
+java -jar foundry-app/target/foundry-app.jar # 启动后访问 http://127.0.0.1:8080/actuator/health
+```
 
 ## 环境变量速查
 
@@ -241,6 +286,6 @@ java -jar foundry-app/target/foundry-app.jar
 
 - 项目仓库：<https://github.com/itorac/foundry-boot>
 - Maven 元数据：`pom.xml` 已声明 `<inceptionYear>`、`<url>`、`<licenses>`、`<developers>`、`<scm>`，发布至仓库时会自动携带 MIT 许可信息。
-- 第三方依赖：Spring Boot、Apache Shiro、MyBatis、Druid、Ehcache、jQuery、Bootstrap 等依赖各自遵循其原始许可（多为 Apache-2.0 / MIT），详见 `NOTICE` 及各依赖随附许可；本项目 MIT 许可不覆盖第三方组件。
+- 第三方依赖：Spring Boot、Apache Shiro、MyBatis、MyBatis-Plus、Druid、Ehcache、jQuery、Bootstrap 等依赖各自遵循其原始许可（多为 Apache-2.0 / MIT），详见 `NOTICE` 及各依赖随附许可；本项目 MIT 许可不覆盖第三方组件。
 - 项目来源：`foundry-boot` 由 `itorac` 独立创作与维护；其演进版本 `bastion-boot` 见 <https://github.com/itorac/bastion-boot>。
 - 如需更换版权主体，同步修改 `LICENSE`、`NOTICE`、`README.md` 与 `pom.xml` 四处。
