@@ -14,16 +14,17 @@
  	<meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link th:href="@{/favicon.ico}" rel="shortcut icon"/>
     <link th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
-    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20270101}" rel="stylesheet"/>
     <link th:href="@{/css/jquery.contextMenu.min.css}" rel="stylesheet"/>
     <link th:href="@{/css/font-awesome.min.css?v=6.7.2}" rel="stylesheet"/>
     <link th:href="@{/css/animate.min.css}" rel="stylesheet"/>
     <link th:href="@{/css/style.min.css}" rel="stylesheet"/>
-    <link th:href="@{/css/skins.css}" rel="stylesheet"/>
     <link th:href="@{/foundry/css/foundry-ui.css?v=20261224}" rel="stylesheet"/>
     <link th:href="@{/foundry/css/foundry-tech.css?v=20261231r2}" rel="stylesheet"/>
     <style type="text/css">#noticeItems li a{transition:background .15s;border-radius:2px}#noticeItems li a:hover{background:rgba(31,209,176,.10);text-decoration:none}#noticeItems li a:active{background:rgba(31,209,176,.08)}#noticeItems li a:focus{background:transparent;outline:0}#noticeList .mark-all-read{font-size:12px;color:#5fe3d0;text-decoration:none;padding:2px 8px;border-radius:3px;transition:background 0.15s}#noticeList .mark-all-read:hover{background:rgba(31,209,176,.12);color:#7ff0d8}#noticeList .mark-all-read:active{background:rgba(31,209,176,.12);color:#7ff0d8}#noticeList .mark-all-read:focus{outline:none;background:transparent}
 </style>
+    <link th:href="@{/css/admin-theme.css?v=20270101}" rel="stylesheet"/>
+    <script th:src="@{/js/admin-theme.js?v=20270101}"></script>
 </head>
 <body class="fixed-sidebar full-height-layout gray-bg" th:classappend="${isMobile} ? 'canvas-menu'" style="overflow: hidden">
 <div id="wrapper">
@@ -105,6 +106,7 @@
                     </li>
                     <li><a data-bs-toggle="tooltip" data-trigger="hover" data-bs-placement="bottom" title="锁定屏幕" href="javascript:;" id="lockScreen"><i class="fa-solid fa-lock"></i> 锁屏</a></li>
 	                <li><a data-bs-toggle="tooltip" data-trigger="hover" data-bs-placement="bottom" title="全屏显示" href="javascript:;" id="fullScreen"><i class="fa fa-arrows-alt"></i> 全屏</a></li>
+                    <li><a href="javascript:;" id="themeToggle" class="theme-toggle" title="切换深浅主题" aria-label="切换主题" onclick="window.AdminTheme && AdminTheme.toggle();"><i class="fa-solid fa-moon"></i></a></li>
                     <li class="dropdown" id="noticeDropdown">
                         <a href="javascript:void(0)" class="dropdown-toggle" style="position:relative;" data-hover="dropdown">
                             <i class="fa fa-bell-o"></i> 消息
@@ -131,10 +133,6 @@
 							<li>
 								<a onclick="resetPwd()">
 								<i class="fa-solid fa-key"></i> 修改密码</a>
-							</li>
-							<li>
-								<a onclick="switchSkin()">
-								<i class="fa fa-dashboard"></i> 切换主题</a>
 							</li>
 							<li>
 								<a onclick="toggleMenu()">
@@ -181,7 +179,7 @@
 <!-- 全局js -->
 <script th:src="@{/js/jquery.min.js?v=3.8.0}"></script>
 <script th:src="@{/js/bootstrap.min.js?v=5.3.9}"></script>
-<script th:src="@{/js/bootstrap5-bridge.js?v=20261231}"></script>
+<script th:src="@{/js/bootstrap5-bridge.js?v=20270101}"></script>
 <script th:src="@{/js/plugins/metisMenu/jquery.metisMenu.js}"></script>
 <script th:src="@{/js/plugins/slimscroll/jquery.slimscroll.min.js}"></script>
 <script th:src="@{/js/jquery.contextMenu.min.js}"></script>
@@ -196,8 +194,6 @@ window.history.forward(1);
 var ctx = [[@{/}]]; 
 var lockscreen = [[${session.lockscreen}]]; 
 if(lockscreen){window.top.location=ctx+"manage/lockscreen";}
-// 皮肤缓存
-var skin = storage.get("skin");
 // history（表示去掉地址的#）否则地址以"#"形式展示
 var mode = "history";
 // 历史访问路径缓存
@@ -207,30 +203,10 @@ var isLinkage = true;
 // 是否页签切换滚动到顶部
 var isScrollToTop = true;
 
-// 本地主题优先，未设置取系统配置
-if($.common.isNotEmpty(skin)){
-	$("body").addClass(skin.split('|')[0]);
-	$("body").addClass(skin.split('|')[1]);
-} else {
-	$("body").addClass([[${sideTheme}]]);
-	$("body").addClass([[${skinName}]]);
-}
-
 /* 用户管理-重置密码 */
 function resetPwd() {
     var url = ctx + 'manage/system/user/profile/resetPwd';
     $.modal.open(t("重置密码"), url, '770', '380');
-}
-
-/* 切换主题 */
-function switchSkin() {
-    layer.open({
-		type : 2,
-		shadeClose : true,
-		title : t("切换主题"),
-		area : ["530px", "386px"],
-		content : [ctx + "manage/system/switchSkin", 'no']
-	})
 }
 
 /* 切换菜单 */

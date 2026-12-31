@@ -40,11 +40,9 @@
 								<li>
 									登录名称：<input type="text" name="loginName"/>
 								</li>
-								<li th:text="#{ui.67d939e681}">
-									手机号码：<input type="text" name="phonenumber"/>
+								<li><span th:text="#{ui.67d939e681}">手机号码：</span><input type="text" name="phonenumber"/>
 								</li>
-								<li th:text="#{ui.195e5d79a6}">
-									用户状态：<select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
+								<li><span th:text="#{ui.195e5d79a6}">用户状态：</span><select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
 										<option value="" th:text="#{ui.9a7b52fc86}">所有</option>
 										<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 									</select>

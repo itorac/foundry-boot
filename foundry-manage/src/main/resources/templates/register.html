@@ -11,7 +11,7 @@
     <!-- BRAND: 换企业部署时修改此处（搜索 BRAND 可定位全部改点） -->
     <meta name="description" content="Foundry 管理平台">
     <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
-    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20270101}" rel="stylesheet"/>
     <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css?v=6.7.2}" rel="stylesheet"/>
     <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
     <link href="../static/css/login.min.css" th:href="@{/css/login.min.css}" rel="stylesheet"/>
@@ -42,7 +42,7 @@
                     <ul class="m-b capability-list">
                         <li th:each="item : ${loginCapabilities}"><i class="fa fa-check-circle-o m-r-xs"></i> <span th:text="${item}"></span></li>
                     </ul>
-                    <strong th:text="#{ui.93a7c372fa}">已经注册过? <a th:href="@{/manage/login}">直接登录&raquo;</a></strong>
+                    <strong><span th:text="#{ui.93a7c372fa}">已经注册过?</span><a th:href="@{/manage/login}">直接登录&raquo;</a></strong>
                 </div>
             </div>
             <div class="col-sm-5">

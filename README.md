@@ -3,12 +3,18 @@
 
 ## 系统截图
 
-> 以下图片均为前端升级后（Bootstrap 5.3.9 / Font Awesome 6.7.2）本地实际运行时的界面截图，原始文件位于 `docs/images/`。
+> 以下图片均为本地真实运行环境截图（Bootstrap 5.3.9 / Font Awesome 6.7.2，管理后台为默认浅色主题），原始文件位于 `docs/images/`，每张图下方附对应页面说明。
 
 <p align="center">
-  <img src="docs/images/admin-dashboard.png" alt="管理后台首页" width="92%">
+  <img src="docs/images/admin-dashboard-light.png" alt="管理后台首页 · 浅色主题" width="92%">
 </p>
-<p align="center">铸基 Foundry Boot · 管理后台首页</p>
+<p align="center">管理后台首页 · 干净浅色主题（默认）</p>
+
+<p align="center">
+  <img src="docs/images/admin-dashboard-dark.png" alt="管理后台首页 · 深色主题" width="45%">
+  <img src="docs/images/admin-topnav-light.png" alt="顶部横向菜单模式" width="45%">
+</p>
+<p align="center">深色科技风主题（顶栏太阳按钮切换） / 顶部横向菜单模式</p>
 
 <p align="center">
   <img src="docs/images/admin-login.png" alt="后台登录页" width="45%">
@@ -16,22 +22,37 @@
 </p>
 <p align="center">后台登录页 / 用户管理列表</p>
 
+<p align="center">
+  <img src="docs/images/admin-dict.png" alt="字典管理" width="45%">
+  <img src="docs/images/admin-server.png" alt="服务监控" width="45%">
+</p>
+<p align="center">字典管理 / 服务监控</p>
+
+<p align="center">
+  <img src="docs/images/admin-menu.png" alt="菜单管理" width="45%">
+  <img src="docs/images/admin-profile.png" alt="个人资料" width="45%">
+</p>
+<p align="center">菜单管理 / 个人资料</p>
+
 ## 系统简介
 
 铸基（Foundry Boot）是一套面向二次开发的**管理后台脚手架**，基于 Spring Boot 4.2.1 构建，内置用户、角色、部门、菜单、字典、参数、通知公告、登录与操作日志、在线会话与系统监控等基础能力，提供细粒度权限控制、数据范围隔离与完整的多语言支持。
 
 仓库仅包含后台管理端，业务模块可按脚手架约定直接扩展。
 
-## 近期更新（2026-12-31）
+## 近期更新（2027-01-01）
 
 | 类别 | 更新内容 |
 |------|----------|
 | 运行时 | 保持 **JDK 21 LTS**（虚拟线程），与 `foundry` 一致；`bastion-boot` 使用 JDK 25 LTS |
 | 前端 A 层 | jQuery 3.8.0、jQuery Validation 1.22.1、Layui 2.14.0、bootstrap-table 1.28.0、ECharts 6.1.0、Summernote 0.10.2、Select2 4.2.0 |
 | 前端 B 层 | Bootstrap 3.4.1 → **5.3.9**、Font Awesome 4.7.0 → **6.7.2 LTS**，模板/JS/CSS 批量迁移 `data-bs-*` 与 BS5 类名，图标选择器升级为 1390 个 FA6 图标 |
-| 兼容层 | 新增 `bootstrap3-compat.css` 与 `bootstrap5-bridge.js`，修复登录左右分栏、表单栅格、侧栏菜单折叠、顶部横向菜单与 tab 栏重叠等布局问题 |
+| 兼容层 | 新增 `bootstrap3-compat.css` 与 `bootstrap5-bridge.js`，修复登录左右分栏、表单栅格、侧栏菜单折叠、顶部横向菜单与 tab 栏重叠等布局问题；`bootstrap5-bridge.js` 1.2.0 将 bootstrap-table 1.28 默认的 Bootstrap Icons 工具栏按钮改为 Font Awesome 6，`bootstrap3-compat.css` 补齐 262 条 glyphicon 内容定义，修复表格树工具栏等残留图标空白 |
 | 后端 | Lombok 统一 **1.18.48**，POJO 全面 `@Data`、日志全面 `@Slf4j`；**MyBatis-Plus 3.5.19** 分页全面替换 PageHelper，全部业务 Mapper 继承 `BaseMapper`，单主键实体补 `@TableId` |
-| 文档 | `docs/images/` 更新为升级后真实运行截图，README 同步技术栈、分页架构与回归结论 |
+| 多语言 | 修复 28 处 `th:text` 写在容器标签上覆盖子元素的问题（其中 21 处使列表页搜索条件的 `input` / `select` 被替换成纯文本），恢复筛选控件与错误页按钮显示 |
+| 界面主题 | 管理后台精简为**两套主题**：干净浅色（默认）+ 现有深色科技风；顶栏新增月亮/太阳按钮一键切换并持久化（`localStorage` 键 `admin-theme`），iframe 内容页自动同步；移除旧 15 套皮肤切换页与 `skins.css`；`docs/images/` 后台截图按浅色默认主题重采，并新增深色 / 顶部横向菜单对照图 |
+| 清理 | 删除无模板、无调用的 `SysRoleController#selectMenuTree` 端点（原请求返回 500）；修复用户新增 / 编辑 / 授权页按钮区 `offset-sm-5 col-sm-10`（5+10 超出 12 列栅格）导致的 383px 横向溢出 |
+| 文档 | `docs/images/` 扩充为整套真实运行截图（后台 9 张，含浅色 / 深色 / 顶部横向菜单对照），README 同步技术栈、分页架构、双主题与回归结论 |
 
 ## 技术选型
 

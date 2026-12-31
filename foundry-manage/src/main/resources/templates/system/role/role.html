@@ -16,11 +16,9 @@
 							<li>
 								角色名称：<input type="text" name="roleName"/>
 							</li>
-							<li th:text="#{ui.e0c72ac9fa}">
-								权限字符：<input type="text" name="roleKey"/>
+							<li><span th:text="#{ui.e0c72ac9fa}">权限字符：</span><input type="text" name="roleKey"/>
 							</li>
-							<li th:text="#{ui.83f42f992b}">
-								角色状态：<select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
+							<li><span th:text="#{ui.83f42f992b}">角色状态：</span><select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
 									<option value="" th:text="#{ui.9a7b52fc86}">所有</option>
 									<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 								</select>

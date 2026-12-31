@@ -16,11 +16,9 @@
 							<li>
 								公告标题：<input type="text" name="noticeTitle"/>
 							</li>
-							<li th:text="#{ui.a73518701c}">
-								操作人员：<input type="text" name="createBy"/>
+							<li><span th:text="#{ui.a73518701c}">操作人员：</span><input type="text" name="createBy"/>
 							</li>
-							<li th:text="#{ui.f450c75696}">
-								公告类型：<select name="noticeType" th:with="type=${@dict.getType('sys_notice_type')}">
+							<li><span th:text="#{ui.f450c75696}">公告类型：</span><select name="noticeType" th:with="type=${@dict.getType('sys_notice_type')}">
 									<option value="" th:text="#{ui.9a7b52fc86}">所有</option>
 									<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 								</select>

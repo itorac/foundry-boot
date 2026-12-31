@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Foundry-boot管理系统 - 500</title>
 	<link th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
-    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20270101}" rel="stylesheet"/>
     <link th:href="@{/css/animate.min.css}" rel="stylesheet"/>
     <link th:href="@{/css/style.min.css}" rel="stylesheet"/>
 </head>
@@ -17,9 +17,7 @@
         <h1>500</h1>
         <h3 class="font-bold" th:text="#{ui.273529f3f1}">内部服务器错误！</h3>
 
-        <div class="error-desc" th:text="#{ui.2487619e14}">
-                                服务器遇到意外事件，不允许完成请求。我们抱歉。您可以返回主页面。
-            <a href="javascript:index()" class="btn btn-primary m-t">主页</a>
+        <div class="error-desc"><span th:text="#{ui.2487619e14}">服务器遇到意外事件，不允许完成请求。我们抱歉。您可以返回主页面。</span><a href="javascript:index()" class="btn btn-primary m-t">主页</a>
         </div>
     </div>
     <script th:inline="javascript">

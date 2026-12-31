@@ -16,8 +16,7 @@
 							<li>
 								菜单名称：<input type="text" name="menuName"/>
 							</li>
-							<li th:text="#{ui.52d517dead}">
-								菜单状态：<select name="visible" th:with="type=${@dict.getType('sys_show_hide')}">
+							<li><span th:text="#{ui.52d517dead}">菜单状态：</span><select name="visible" th:with="type=${@dict.getType('sys_show_hide')}">
 									<option value="" th:text="#{ui.9a7b52fc86}">所有</option>
 									<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 								</select>

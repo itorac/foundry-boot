@@ -24,14 +24,11 @@
 				<form id="config-form">
 					<div class="select-list">
 						<ul>
-							<li th:text="#{ui.43e18aafec}">
-								参数名称：<input type="text" name="configName"/>
+							<li><span th:text="#{ui.43e18aafec}">参数名称：</span><input type="text" name="configName"/>
 							</li>
-							<li th:text="#{ui.c0074871b4}">
-								参数键名：<input type="text" name="configKey"/>
+							<li><span th:text="#{ui.c0074871b4}">参数键名：</span><input type="text" name="configKey"/>
 							</li>
-							<li th:text="#{ui.70b89f0c39}">
-								系统内置：<select name="configType" th:with="type=${@dict.getType('sys_yes_no')}">
+							<li><span th:text="#{ui.70b89f0c39}">系统内置：</span><select name="configType" th:with="type=${@dict.getType('sys_yes_no')}">
 									<option value="" th:text="#{ui.9a7b52fc86}">所有</option>
 									<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 								</select>

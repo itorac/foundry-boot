@@ -19,11 +19,9 @@
 					                <option th:each="dict : ${dictList}" th:text="${dict['dictName']}" th:value="${dict['dictType']}" th:field="*{dict.dictType}"></option>
 								</select>
 							</li>
-							<li th:text="#{ui.990041ede8}">
-								字典标签：<input type="text" name="dictLabel"/>
+							<li><span th:text="#{ui.990041ede8}">字典标签：</span><input type="text" name="dictLabel"/>
 							</li>
-							<li th:text="#{ui.bca7d5f753}">
-								数据状态：<select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
+							<li><span th:text="#{ui.bca7d5f753}">数据状态：</span><select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
 									      <option value="" th:text="#{ui.9a7b52fc86}">所有</option>
 									      <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 								      </select>

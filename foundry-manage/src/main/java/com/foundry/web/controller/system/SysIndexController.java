@@ -68,8 +68,6 @@ public class SysIndexController extends BaseController
         List<SysMenu> menus = menuService.selectMenusByUser(user);
         mmap.put("menus", menus);
         mmap.put("user", user);
-        mmap.put("sideTheme", configService.selectConfigByKey("sys.index.sideTheme"));
-        mmap.put("skinName", configService.selectConfigByKey("sys.index.skinName"));
         // 后台浏览器 tab 标题，可在“系统管理-参数设置”中修改 sys.index.title
         String adminTitle = configService.selectConfigByKey("sys.index.title");
         mmap.put("adminTitle", StringUtils.isEmpty(adminTitle) ? "Foundry-boot管理系统" : adminTitle);
@@ -141,19 +139,6 @@ public class SysIndexController extends BaseController
             return AjaxResult.success();
         }
         return AjaxResult.error(MessageUtils.message("msg.3"));
-    }
-
-    // 切换主题
-    /**
-     * switchSkin
-     *
-     * <p>请求方式：HTTP　路径：/system/switchSkin</p>
-     * @return 视图名称
-     */
-    @GetMapping("/system/switchSkin")
-    public String switchSkin()
-    {
-        return "skin";
     }
 
     // 切换菜单

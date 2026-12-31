@@ -10,7 +10,7 @@
     <title th:text="#{ui.bb0721f109}">Foundry-boot管理系统 - 首页</title>
     <link rel="shortcut icon" href="/favicon.ico">
     <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
-    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20270101}" rel="stylesheet"/>
     <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css?v=6.7.2}" rel="stylesheet"/>
     <style>
         :root {
@@ -251,6 +251,8 @@
             .fg-orb, .fg-hero::after, .fg-tag .fg-dot { animation: none; }
         }
     </style>
+    <link th:href="@{/css/admin-theme.css?v=20270101}" rel="stylesheet"/>
+    <script th:src="@{/js/admin-theme.js?v=20270101}"></script>
 </head>
 
 <body>
@@ -323,7 +325,7 @@
             </div>
             <a class="fg-card fg-card-link" th:href="@{/manage/system/config}">
                 <div class="fg-icon"><i class="fa-solid fa-cogs"></i></div>
-                <h3 th:text="#{ui.9e4ab3933a}">参数设置 <i class="fa fa-external-link" style="font-size:12px;opacity:.7;margin-left:4px"></i></h3>
+                <h3><span th:text="#{ui.9e4ab3933a}">参数设置</span><i class="fa fa-external-link" style="font-size:12px;opacity:.7;margin-left:4px"></i></h3>
                 <p th:text="#{ui.84f232bca0}">系统运行参数统一配置，在线修改即时生效。登录页品牌、标语、能力列表也在此配置（参数键 login.*）。</p>
             </a>
             <div class="fg-card">
@@ -365,7 +367,7 @@
 
 <script th:src="@{/js/jquery.min.js?v=3.8.0}"></script>
 <script th:src="@{/js/bootstrap.min.js?v=5.3.9}"></script>
-<script th:src="@{/js/bootstrap5-bridge.js?v=20261231}"></script>
+<script th:src="@{/js/bootstrap5-bridge.js?v=20270101}"></script>
 <script>
     (function () {
         // 1) Hero 鼠标跟随光晕

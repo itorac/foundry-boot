@@ -109,7 +109,32 @@
     };
   }
 
-  function init() { patchAttributes(document); }
+  // bootstrap-table 1.28 在 bootstrap5 主题下默认使用 Bootstrap Icons（bi-*）渲染工具栏按钮，
+  // 而项目整体使用 Font Awesome 6，未加载 bootstrap-icons 字体，按钮会显示为空白方块。
+  // 这里统一改为 FA6 图标，函数幂等，可在任何时机重复调用。
+  var FA_TABLE_ICONS = {
+    paginationSwitchDown: 'fa-square-caret-down',
+    paginationSwitchUp: 'fa-square-caret-up',
+    refresh: 'fa-rotate-right',
+    toggleOff: 'fa-list',
+    toggleOn: 'fa-table-cells-large',
+    columns: 'fa-table-list',
+    detailOpen: 'fa-plus',
+    detailClose: 'fa-minus',
+    fullscreen: 'fa-expand',
+    search: 'fa-magnifying-glass',
+    clearSearch: 'fa-trash',
+    sort: 'fa-sort'
+  };
+  function patchTableIcons() {
+    var bt = $.fn.bootstrapTable;
+    if (!bt || !bt.defaults) return;
+    bt.defaults.iconsPrefix = 'fa-solid';
+    bt.defaults.icons = $.extend({}, bt.defaults.icons, FA_TABLE_ICONS);
+  }
+  patchTableIcons();
+
+  function init() { patchTableIcons(); patchAttributes(document); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
@@ -117,5 +142,5 @@
   }
   // 动态注入的 iframe / layer 弹窗内容
   $(document).on('ajaxComplete ready', function () { init(); });
-  window.__BS3_BS5_BRIDGE_VERSION__ = '1.1.0';
+  window.__BS3_BS5_BRIDGE_VERSION__ = '1.2.0';
 })(window, document);

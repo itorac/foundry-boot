@@ -285,18 +285,6 @@ public class SysRoleController extends BaseController
     }
 
     /**
-     * 选择菜单树
-      *
-      * <p>请求方式：HTTP　路径：/selectMenuTree</p>
-      * @return 视图名称
-     */
-    @GetMapping("/selectMenuTree")
-    public String selectMenuTree()
-    {
-        return prefix + "/tree";
-    }
-
-    /**
      * 角色状态修改
       *
       * <p>请求方式：HTTP　路径：/changeStatus</p>

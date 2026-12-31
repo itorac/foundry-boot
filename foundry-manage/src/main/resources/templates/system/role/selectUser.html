@@ -15,11 +15,9 @@
 				    <input type="hidden" id="roleId" name="roleId" th:value="${role.roleId}">
 					<div class="select-list">
 						<ul>
-							<li th:text="#{ui.cb2a808387}">
-								登录名称：<input type="text" name="loginName"/>
+							<li><span th:text="#{ui.cb2a808387}">登录名称：</span><input type="text" name="loginName"/>
 							</li>
-							<li th:text="#{ui.67d939e681}">
-								手机号码：<input type="text" name="phonenumber"/>
+							<li><span th:text="#{ui.67d939e681}">手机号码：</span><input type="text" name="phonenumber"/>
 							</li>
 							<li>
 								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa-solid fa-search"></i>&nbsp;搜索</a>

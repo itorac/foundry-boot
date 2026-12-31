@@ -16,8 +16,7 @@
 							<li>
 								部门名称：<input type="text" name="deptName"/>
 							</li>
-							<li th:text="#{ui.ee733fcf7c}">
-								部门状态：<select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
+							<li><span th:text="#{ui.ee733fcf7c}">部门状态：</span><select name="status" th:with="type=${@dict.getType('sys_normal_disable')}">
 									<option value="" th:text="#{ui.9a7b52fc86}">所有</option>
 									<option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
 								</select>

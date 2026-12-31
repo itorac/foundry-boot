@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Foundry-boot管理系统 - 403</title>
 	<link th:href="@{/css/bootstrap.min.css?v=5.3.9}" rel="stylesheet"/>
-    <link th:href="@{/css/bootstrap3-compat.css?v=20261231}" rel="stylesheet"/>
+    <link th:href="@{/css/bootstrap3-compat.css?v=20270101}" rel="stylesheet"/>
     <link th:href="@{/css/animate.min.css}" rel="stylesheet"/>
     <link th:href="@{/css/style.min.css}" rel="stylesheet"/>
 </head>
@@ -17,9 +17,7 @@
         <h1>403</h1>
         <h3 class="font-bold" th:text="#{ui.186354b1ef}">您没有访问权限！</h3>
 
-        <div class="error-desc" th:text="#{ui.4d3f30d672}">
-                                对不起，您没有访问权限，请不要进行非法操作！您可以返回主页面
-            <a href="javascript:index()" class="btn btn-outline btn-primary btn-xs">返回主页</a>
+        <div class="error-desc"><span th:text="#{ui.4d3f30d672}">对不起，您没有访问权限，请不要进行非法操作！您可以返回主页面</span><a href="javascript:index()" class="btn btn-outline btn-primary btn-xs">返回主页</a>
         </div>
     </div>
     <script th:inline="javascript">
