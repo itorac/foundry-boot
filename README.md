@@ -55,6 +55,7 @@
 | 清理 | 删除无模板、无调用的 `SysRoleController#selectMenuTree` 端点（原请求返回 500）；修复用户新增 / 编辑 / 授权页按钮区 `offset-sm-5 col-sm-10`（5+10 超出 12 列栅格）导致的 383px 横向溢出 |
 | 文档 | `docs/images/` 扩充为整套真实运行截图（后台 9 张，含浅色 / 深色 / 顶部横向菜单对照），README 同步技术栈、分页架构、双主题与回归结论 |
 | 模块 | 模块目录与 `artifactId` 统一加 `boot` 前缀：`foundry-app` / `foundry-core` / `foundry-manage` → `foundry-boot-starter` / `foundry-boot-core` / `foundry-boot-manage`，与 `foundry` 仓库保持同构命名；可执行 JAR（`foundry-boot-starter.jar`）、日志文件名、Docker/脚本/README 同步更新 |
+| 认证 | RememberMe Cookie 更名为 `foundry-boot-rememberMe`（与 `foundry` 隔离，避免同域 localhost 互相覆盖）；本地密钥文件迁至 `~/.foundry-boot/remember-me.key`；`CustomCookieRememberMeManager` 捕获 `CryptoException` 后仅记一行 WARN 并清除无效 Cookie |
 
 ## 技术选型
 
@@ -290,7 +291,7 @@ java -jar foundry-boot-starter/target/foundry-boot-starter.jar # 启动后访问
 | `FOUNDRY_HSTS_ENABLED` | `false` | HTTPS 环境 HSTS 开关 |
 | `DRUID_STAT_VIEW_ENABLED` / `DRUID_ALLOW` | `true` / `127.0.0.1` | Druid 监控台开关与 IP 白名单 |
 | `DRUID_USERNAME` / `DRUID_PASSWORD` | `foundry` / 见配置 | Druid 登录凭据（生产必改） |
-| `SHIRO_CIPHER_KEY` | 空（自动生成并持久化到本地） | RememberMe AES 密钥（未设置时在 `~/.foundry/remember-me.key` 生成并复用，可用 `SHIRO_CIPHER_KEY_FILE` 指定路径，避免重启后 Cookie 解密报 `Tag mismatch`；prod 必须显式设置，`openssl rand -base64 16` 生成） |
+| `SHIRO_CIPHER_KEY` | 空（自动生成并持久化到本地） | RememberMe AES 密钥（未设置时在 `~/.foundry-boot/remember-me.key` 生成并复用，可用 `SHIRO_CIPHER_KEY_FILE` 指定路径，避免重启后 Cookie 解密报 `Tag mismatch`；prod 必须显式设置，`openssl rand -base64 16` 生成） |
 | `THYMELEAF_CACHE` | `true` | 模板缓存开关，开发可设 `false` |
 
 ## 许可

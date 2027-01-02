@@ -27,7 +27,7 @@ public final class LocalRememberMeKeyStore
 
     private static final String KEY_FILE_PROPERTY = "SHIRO_CIPHER_KEY_FILE";
 
-    private static final String DEFAULT_RELATIVE_PATH = ".foundry/remember-me.key";
+    private static final String DEFAULT_RELATIVE_PATH = ".foundry-boot/remember-me.key";
 
     private LocalRememberMeKeyStore()
     {

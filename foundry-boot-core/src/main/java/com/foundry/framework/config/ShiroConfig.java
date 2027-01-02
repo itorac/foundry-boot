@@ -390,7 +390,7 @@ public class ShiroConfig
      */
     public SimpleCookie rememberMeCookie()
     {
-        SimpleCookie cookie = new SimpleCookie("rememberMe");
+        SimpleCookie cookie = new SimpleCookie("foundry-boot-rememberMe");
         cookie.setDomain(domain);
         cookie.setPath(path);
         cookie.setHttpOnly(httpOnly);
