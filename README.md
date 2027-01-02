@@ -56,6 +56,27 @@
 | 文档 | `docs/images/` 扩充为整套真实运行截图（后台 9 张，含浅色 / 深色 / 顶部横向菜单对照），README 同步技术栈、分页架构、双主题与回归结论 |
 | 模块 | 模块目录与 `artifactId` 统一加 `boot` 前缀：`foundry-app` / `foundry-core` / `foundry-manage` → `foundry-boot-starter` / `foundry-boot-core` / `foundry-boot-manage`，与 `foundry` 仓库保持同构命名；可执行 JAR（`foundry-boot-starter.jar`）、日志文件名、Docker/脚本/README 同步更新 |
 | 认证 | RememberMe Cookie 更名为 `foundry-boot-rememberMe`（与 `foundry` 隔离，避免同域 localhost 互相覆盖）；本地密钥文件迁至 `~/.foundry-boot/remember-me.key`；`CustomCookieRememberMeManager` 捕获 `CryptoException` 后仅记一行 WARN 并清除无效 Cookie |
+| 前端分离接口 | 新增 `/manage/api/**` 只增不改接口（`auth/info`、`auth/csrf`、`menu/routers`、`dict/{type}`、`dict/batch`）与仅作用于该包的 `ApiExceptionAdvice`；未登录 / 无权限 / CSRF 失败返回标准 401 / 403 JSON；旧后台模板、旧接口与 `sys_menu` 数据全部保留；登录页支持 `?redirect=` 站内回跳 |
+
+## 前端分离预留接口（/manage/api）
+
+为后续 Vue 等独立前端预留的同源接口层，**只新增不修改**：旧后台 Thymeleaf 页面与原有 `/manage/**` 接口全部保留并继续可用，两者共用同一会话（Cookie）、同一 `sys_menu` 菜单与权限点。
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/manage/api/auth/info` | GET | 当前登录用户、角色、权限码（`permissions`，管理员为 `*:*:*`）、界面配置（标题/页脚/标签页/菜单风格）、密码过期与锁屏状态 |
+| `/manage/api/auth/csrf` | GET | 当前会话 CSRF 令牌（`X-CSRF-Token`），与旧页面共用 |
+| `/manage/api/menu/routers` | GET | 当前用户菜单树（`selectMenusByUser`，含多语言翻译），菜单 `url` 仍为 `/manage/...` |
+| `/manage/api/dict/{dictType}` | GET | 按类型取字典数据（带缓存） |
+| `/manage/api/dict/batch?types=a,b` | GET | 批量取字典数据 |
+
+约定：
+
+- 返回结构沿用 `AjaxResult`：成功 `{"code":0,"msg":"操作成功","data":...}`（与旧接口一致）；业务异常 HTTP 200 + `code:500`。
+- `/manage/api/**` 未登录 → HTTP 401 `{"code":401,...}`（旧路径仍按原逻辑跳转登录页）；无权限 → HTTP 403；CSRF 校验失败（开启 CSRF 校验时）→ HTTP 403；参数校验失败 → HTTP 400。
+- 仅作用于 `/manage/api/**` 的 `ApiExceptionAdvice` 位于 `web.controller.api` 包，旧 `GlobalExceptionHandler` 行为不变。
+- 登录页支持 `?redirect=/ui/...` 登录后回跳（仅站内绝对路径），未传时保持原 `/manage/index`。
+- 前端独立部署时，Nginx 同源反代即可（`/manage/**` 与 `/manage/api/**` 转发到后端，`/ui/**` 指向 Vue 构建产物并做 `index.html` 回退），无需改认证与 CORS。
 
 ## 技术选型
 

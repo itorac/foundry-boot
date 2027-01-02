@@ -31,6 +31,7 @@ import com.foundry.framework.shiro.rememberMe.LocalRememberMeKeyStore;
 import com.foundry.framework.shiro.session.OnlineSessionDAO;
 import com.foundry.framework.shiro.session.OnlineSessionFactory;
 import com.foundry.framework.shiro.web.CustomShiroFilterFactoryBean;
+import com.foundry.framework.shiro.web.filter.ApiAuthFilter;
 import com.foundry.framework.shiro.web.filter.LogoutFilter;
 import com.foundry.framework.shiro.web.filter.captcha.CaptchaValidateFilter;
 import com.foundry.framework.shiro.web.filter.csrf.CsrfValidateFilter;
@@ -342,10 +343,14 @@ public class ShiroConfig
         filters.put("captchaValidate", captchaValidateFilter());
         filters.put("csrfValidateFilter", csrfValidateFilter());
         filters.put("kickout", kickoutSessionFilter());
+        // 前端分离接口鉴权：未登录返回 401 JSON，不重定向登录页
+        filters.put("apiAuth", new ApiAuthFilter());
         // 注销成功，则跳转到指定页面
         filters.put("logout", logoutFilter());
         shiroFilterFactoryBean.setFilters(filters);
 
+        // 前端分离接口（/manage/api/**）：未登录 401 JSON；其余在线会话 / 踢人 / CSRF 校验与旧后台一致
+        filterChainDefinitionMap.put("/manage/api/**", "apiAuth,kickout,onlineSession,syncOnlineSession,csrfValidateFilter");
         // 所有请求需要认证
         filterChainDefinitionMap.put("/**", "user,kickout,onlineSession,syncOnlineSession,csrfValidateFilter");
         shiroFilterFactoryBean.setFilterChainDefinitionMap(filterChainDefinitionMap);

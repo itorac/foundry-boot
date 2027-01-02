@@ -31,7 +31,9 @@ function login() {
         },
         success: function(r) {
             if (r.code == web_status.SUCCESS) {
-                location.href = ctx + 'manage/index';
+                // 支持 Vue 等站内入口通过 ?redirect=/ui/... 登录后回跳；未传时保持原有跳转
+                var redirect = safeRedirect();
+                location.href = redirect ? redirect : ctx + 'manage/index';
             } else {
                 $('.imgcode').click();
                 $(".code").val("");
@@ -94,5 +96,24 @@ function getParam(paramName) {
     var reg = new RegExp("(^|&)" + paramName + "=([^&]*)(&|$)");
     var r = window.location.search.substr(1).match(reg);
     if (r != null) return decodeURI(r[2]);
+    return null;
+}
+
+/**
+ * 解析登录页 redirect 参数：仅允许站内绝对路径（以单个 / 开头），防止开放重定向。
+ */
+function safeRedirect() {
+    var reg = new RegExp("(^|&)redirect=([^&]*)(&|$)");
+    var r = window.location.search.substr(1).match(reg);
+    if (r == null) return null;
+    var target = "";
+    try {
+        target = decodeURIComponent(r[2]);
+    } catch (e) {
+        return null;
+    }
+    if (/^\/(?![\/\\])/.test(target)) {
+        return target;
+    }
     return null;
 }
