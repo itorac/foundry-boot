@@ -57,6 +57,22 @@
 | 模块 | 模块目录与 `artifactId` 统一加 `boot` 前缀：`foundry-app` / `foundry-core` / `foundry-manage` → `foundry-boot-starter` / `foundry-boot-core` / `foundry-boot-manage`，与 `foundry` 仓库保持同构命名；可执行 JAR（`foundry-boot-starter.jar`）、日志文件名、Docker/脚本/README 同步更新 |
 | 认证 | RememberMe Cookie 更名为 `foundry-boot-rememberMe`（与 `foundry` 隔离，避免同域 localhost 互相覆盖）；本地密钥文件迁至 `~/.foundry-boot/remember-me.key`；`CustomCookieRememberMeManager` 捕获 `CryptoException` 后仅记一行 WARN 并清除无效 Cookie |
 | 前端分离接口 | 新增 `/manage/api/**` 只增不改接口（`auth/info`、`auth/csrf`、`menu/routers`、`dict/{type}`、`dict/batch`）与仅作用于该包的 `ApiExceptionAdvice`；未登录 / 无权限 / CSRF 失败返回标准 401 / 403 JSON；旧后台模板、旧接口与 `sys_menu` 数据全部保留；登录页支持 `?redirect=` 站内回跳 |
+| 基线 | 新增 Phase 0 基线：`docs/ui-baseline.md`（`sys_menu` 菜单 / 权限清单）、`docs/api-baseline.md`（既有 JSON 接口 / 页面视图 / `/manage/api/**` 清单）与 `scripts/regression/` 回归脚本（接口冒烟 + 旧页面巡检，仅依赖 Python 标准库） |
+
+## Phase 0 基线文件与回归脚本
+
+| 文件 | 说明 |
+|------|------|
+| `docs/ui-baseline.md` | 界面功能基线：运行库 `sys_menu` 导出的目录 / 菜单 / 按钮权限清单，作为 Vue 迁移的功能对照清单 |
+| `docs/api-baseline.md` | 接口基线：既有 JSON 接口、Thymeleaf 页面视图与 `/manage/api/**` 新增接口清单，作为契约冻结与回归依据 |
+| `scripts/regression/api_smoke.py` | 预留接口 + 旧接口回归冒烟（15 项，仅用 Python 标准库） |
+| `scripts/regression/page_crawl.py` | 旧后台页面巡检（登录后逐页校验 HTTP 200 / HTML / 未跳登录页） |
+
+```bash
+# 启动服务时需关闭验证码（bastion 系：BASTION_CAPTCHA_ENABLED=false；foundry 系：--shiro.user.captchaEnabled=false）
+python scripts/regression/api_smoke.py --base-url http://127.0.0.1:18082
+python scripts/regression/page_crawl.py --base-url http://127.0.0.1:18082 --with-cms --portal
+```
 
 ## 前端分离预留接口（/manage/api）
 
