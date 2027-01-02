@@ -178,21 +178,21 @@
             <!-- 核心底座-->
             <dependency>
                 <groupId>com.foundry</groupId>
-                <artifactId>foundry-core</artifactId>
+                <artifactId>foundry-boot-core</artifactId>
                 <version>${foundry.version}</version>
             </dependency>
 
             <!-- 后台管理模块-->
             <dependency>
                 <groupId>com.foundry</groupId>
-                <artifactId>foundry-manage</artifactId>
+                <artifactId>foundry-boot-manage</artifactId>
                 <version>${foundry.version}</version>
             </dependency>
 
             <!-- 启动入口-->
             <dependency>
                 <groupId>com.foundry</groupId>
-                <artifactId>foundry-app</artifactId>
+                <artifactId>foundry-boot-starter</artifactId>
                 <version>${foundry.version}</version>
             </dependency>
 
@@ -200,9 +200,9 @@
     </dependencyManagement>
 
     <modules>
-        <module>foundry-core</module>
-        <module>foundry-manage</module>
-        <module>foundry-app</module>
+        <module>foundry-boot-core</module>
+        <module>foundry-boot-manage</module>
+        <module>foundry-boot-starter</module>
     </modules>
     <packaging>pom</packaging>
 

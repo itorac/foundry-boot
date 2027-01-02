@@ -14,8 +14,8 @@ RUN mkdir -p /app/upload /app/logs \
 
 WORKDIR /app
 
-# 构建后把 foundry-app/target/foundry-app.jar 复制到 build context 即可
-ARG JAR_FILE=foundry-app/target/foundry-app.jar
+# 构建后把 foundry-boot-starter/target/foundry-boot-starter.jar 复制到 build context 即可
+ARG JAR_FILE=foundry-boot-starter/target/foundry-boot-starter.jar
 COPY ${JAR_FILE} app.jar
 
 RUN chown -R app:app /app

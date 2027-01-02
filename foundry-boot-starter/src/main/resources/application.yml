@@ -84,7 +84,7 @@ spring:
     cache: ${THYMELEAF_CACHE:true}
   # 资源信息
   messages:
-    # 国际化资源文件路径（位于 foundry-core/src/main/resources/i18n/）
+    # 国际化资源文件路径（位于 foundry-boot-core/src/main/resources/i18n/）
     basename: i18n/messages
     encoding: UTF-8
     # 未匹配当前语言时回退到默认资源文件（中文消息），不跟随操作系统语言

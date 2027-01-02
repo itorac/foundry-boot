@@ -54,6 +54,7 @@
 | 主题 | 修复服务监控 / 个人中心等原生表格在深色主题下白底灰字的问题：BS5 给 `.table` 单元格注入 `background-color: var(--bs-table-bg)`（白色），深色主题未覆盖导致对比度失效；tech CSS 统一透明化单元格背景，深浅两套主题均已校验（170 页巡检 0 失败） |
 | 清理 | 删除无模板、无调用的 `SysRoleController#selectMenuTree` 端点（原请求返回 500）；修复用户新增 / 编辑 / 授权页按钮区 `offset-sm-5 col-sm-10`（5+10 超出 12 列栅格）导致的 383px 横向溢出 |
 | 文档 | `docs/images/` 扩充为整套真实运行截图（后台 9 张，含浅色 / 深色 / 顶部横向菜单对照），README 同步技术栈、分页架构、双主题与回归结论 |
+| 模块 | 模块目录与 `artifactId` 统一加 `boot` 前缀：`foundry-app` / `foundry-core` / `foundry-manage` → `foundry-boot-starter` / `foundry-boot-core` / `foundry-boot-manage`，与 `foundry` 仓库保持同构命名；可执行 JAR（`foundry-boot-starter.jar`）、日志文件名、Docker/脚本/README 同步更新 |
 
 ## 技术选型
 
@@ -148,12 +149,12 @@ bizXxxMapper.selectPage(page, Wrappers.<BizXxx>lambdaQuery()
 
 ```
 foundry-boot (com.foundry:foundry-boot，父 POM)
-├── foundry-core     核心底座：通用工具 + 框架层(Shiro/AOP/配置/i18n) + 系统业务(domain/mapper/service)
-├── foundry-manage   后台管理：后台 Controller + 后台模板 + 静态资源
-└── foundry-app      启动入口：唯一启动类 + 全局配置，聚合 manage
+├── foundry-boot-core      核心底座：通用工具 + 框架层(Shiro/AOP/配置/i18n) + 系统业务(domain/mapper/service)
+├── foundry-boot-manage    后台管理：后台 Controller + 后台模板 + 静态资源
+└── foundry-boot-starter   启动入口：唯一启动类 + 全局配置，聚合 foundry-boot-manage
 ```
 
-依赖关系：`app → manage → core`，MySQL 驱动仅打包在 `foundry-app`。`groupId` 与 Java 包名沿用 `com.foundry`，仅根 `artifactId`/`<name>` 与目录名统一为 `foundry-boot`。
+依赖关系：`foundry-boot-starter → foundry-boot-manage → foundry-boot-core`，MySQL 驱动仅打包在 `foundry-boot-starter`。`groupId` 与 Java 包名沿用 `com.foundry`，模块目录与 `artifactId` 统一采用 `foundry-boot-*` 命名。
 
 ## 快速开始
 
@@ -184,14 +185,14 @@ export DRUID_PASSWORD=your_strong_password
 export SHIRO_CIPHER_KEY=your_base64_128bit_aes_key
 
 mvn clean package -DskipTests
-java -jar foundry-app/target/foundry-app.jar
+java -jar foundry-boot-starter/target/foundry-boot-starter.jar
 ```
 
 默认账号：`admin / 123456`（生产请立即修改）。
 
 | 方式 | 命令 / 入口 |
 |------|-------------|
-| 可执行 JAR | `java -jar foundry-app/target/foundry-app.jar` |
+| 可执行 JAR | `java -jar foundry-boot-starter/target/foundry-boot-starter.jar` |
 | Linux 脚本 | `./foundry.sh {start\|stop\|restart\|status}` |
 | Windows 脚本 | `foundry.bat` |
 | Docker Compose | `./install.sh init` 或 `docker compose up -d --build` |
@@ -204,13 +205,13 @@ java -jar foundry-app/target/foundry-app.jar
 
 - **语言识别顺序**：`?lang=zh|en` > Session > Cookie `foundry_lang` > 浏览器 `Accept-Language` > 网关国家地区请求头 > 服务器默认 Locale > 默认语言。
 - **切换方式**：登录页与后台顶栏的语言切换器；显式选择会写入 Session 与 Cookie，跨页面保持。
-- **实现方式**：Thymeleaf 模板统一使用 `#{key}` 从 `foundry-core/src/main/resources/i18n/messages[_xx].properties` 读取文案；菜单名称由 `sys_menu_i18n` 表按当前语言在服务端替换；后台 Java 提示通过 `MessageUtils.message(key)` 读取；未命中翻译时回退中文。
+- **实现方式**：Thymeleaf 模板统一使用 `#{key}` 从 `foundry-boot-core/src/main/resources/i18n/messages[_xx].properties` 读取文案；菜单名称由 `sys_menu_i18n` 表按当前语言在服务端替换；后台 Java 提示通过 `MessageUtils.message(key)` 读取；未命中翻译时回退中文。
 - **登录页文案**：在后台「系统管理 → 参数设置」中按 `login.<字段>.<lang>` 配置，未配置时回退 `LoginPageService` 内置默认值。
 
 ### 新增一种语言（如日语 ja）
 
-1. `foundry-app/src/main/resources/application.yml` 的 `foundry.i18n.locales` 追加一项（`code: ja`、`tag: ja-JP`、`label: 日本語`）；
-2. 新增 `foundry-core/src/main/resources/i18n/messages_ja.properties`，复制 `messages_en.properties` 并翻译；
+1. `foundry-boot-starter/src/main/resources/application.yml` 的 `foundry.i18n.locales` 追加一项（`code: ja`、`tag: ja-JP`、`label: 日本語`）；
+2. 新增 `foundry-boot-core/src/main/resources/i18n/messages_ja.properties`，复制 `messages_en.properties` 并翻译；
 3. 在 `sys_menu_i18n` 中录入该语言的菜单翻译（`lang='ja'`）。
 
 无需改动 Java 代码或表结构，语言切换器与语言识别自动生效。
@@ -241,13 +242,13 @@ java -jar foundry-app/target/foundry-app.jar
 
 ## 生产级工程能力
 
-- **Flyway 数据库版本迁移**：`foundry-app/src/main/resources/db/migration/V1__init.sql`（全新空库建 16 张系统表与初始化数据）与 `V2__bcrypt_password.sql`（密码列扩容至 `varchar(100)`）。启动自动执行；对已有非空库配置 `baseline-on-migrate=true`、`baseline-version=1`，只会补跑 V2 增量。手动脚本 `sql/foundry_schema.sql` / `sql/foundry_data.sql` 已去掉 `drop table`，改为 `create table if not exists` 并在末尾恢复 `FOREIGN_KEY_CHECKS=1`。
+- **Flyway 数据库版本迁移**：`foundry-boot-starter/src/main/resources/db/migration/V1__init.sql`（全新空库建 16 张系统表与初始化数据）与 `V2__bcrypt_password.sql`（密码列扩容至 `varchar(100)`）。启动自动执行；对已有非空库配置 `baseline-on-migrate=true`、`baseline-version=1`，只会补跑 V2 增量。手动脚本 `sql/foundry_schema.sql` / `sql/foundry_data.sql` 已去掉 `drop table`，改为 `create table if not exists` 并在末尾恢复 `FOREIGN_KEY_CHECKS=1`。
 - **生产 profile 启动自检（fail-fast）**：激活 `prod` 时，`ProductionSecurityInitializer` 在 Bean/数据源创建前校验 `DB_PASSWORD`（非空且非弱口令）和 `SHIRO_CIPHER_KEY`（非空固定密钥），不合规立即以非零退出码退出。
   ```bash
   # 注意必须带上 druid（否则会覆盖默认 spring.profiles.active=druid 导致数据源配置不加载）
   export DB_PASSWORD='your_strong_password'
   export SHIRO_CIPHER_KEY='your_base64_128bit_aes_key'
-  java -jar foundry-app/target/foundry-app.jar --spring.profiles.active=druid,prod
+  java -jar foundry-boot-starter/target/foundry-boot-starter.jar --spring.profiles.active=druid,prod
   ```
 - **Actuator 健康检查**：仅暴露 `/actuator/health`（匿名可访问供容器探活，`show-details: never`）。
 - **TraceId 与日志**：`TraceIdFilter` 为每个请求生成/透传 `X-Request-Id` 写入日志 MDC；`logback-spring.xml` 日志目录由 `FOUNDRY_LOG_PATH` 配置（默认 `./logs`），INFO/ERROR/审计分文件并按天滚动（含磁盘容量上限）。
@@ -273,7 +274,7 @@ java -jar foundry-app/target/foundry-app.jar
 
 ```bash
 mvn -o -B clean verify                       # 编译 + 单元测试
-java -jar foundry-app/target/foundry-app.jar # 启动后访问 http://127.0.0.1:8080/actuator/health
+java -jar foundry-boot-starter/target/foundry-boot-starter.jar # 启动后访问 http://127.0.0.1:8080/actuator/health
 ```
 
 ## 环境变量速查

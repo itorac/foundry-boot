@@ -1,7 +1,7 @@
 @echo off
 
 rem jar平级目录
-set AppName=foundry-app.jar
+set AppName=foundry-boot-starter.jar
 
 rem JVM参数
 set JVM_OPTS=-Dname=%AppName% -Duser.timezone=Asia/Shanghai -Xms1024m -Xmx1024m -XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:+HeapDumpOnOutOfMemoryError -XX:+ExitOnOutOfMemoryError -XX:+DisableExplicitGC -Djava.security.egd=file:/dev/./urandom

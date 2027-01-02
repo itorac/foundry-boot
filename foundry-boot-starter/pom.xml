@@ -10,7 +10,7 @@
     <modelVersion>4.0.0</modelVersion>
     <packaging>jar</packaging>
 
-    <artifactId>foundry-app</artifactId>
+    <artifactId>foundry-boot-starter</artifactId>
 
     <description>
         启动入口（唯一启动类 + 全局配置，聚合 manage）
@@ -21,7 +21,7 @@
         <!-- 后台管理模块 -->
         <dependency>
             <groupId>com.foundry</groupId>
-            <artifactId>foundry-manage</artifactId>
+            <artifactId>foundry-boot-manage</artifactId>
         </dependency>
 
         <!-- Actuator 健康检查（仅暴露 /actuator/health） -->

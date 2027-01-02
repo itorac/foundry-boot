@@ -9,7 +9,7 @@
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>foundry-core</artifactId>
+    <artifactId>foundry-boot-core</artifactId>
 
     <description>
         core框架底座（通用工具 + 安全/AOP/配置框架层）
